@@ -4,6 +4,7 @@ import {
   AppointmentForm, AboutTabs, TreatmentDirectoryButton, DoctorCards,
   TeamButton, HospitalLocations, Testimonials, AppDetailsButton,
   InsuranceButton, ArticleButton, PolicyButton, MobileMenu, MainNavigation,
+  FaqAccordion,
 } from "@/components/home-interactions";
 
 const treatments = [
@@ -76,17 +77,7 @@ export default function Home() {
 
         <section className="app-section" id="app"><div><Eyebrow>Eye care at your fingertips</Eyebrow><h2>Appointments And<br />Reports, Easier To Access.</h2><p>Use the Nethradhama app to manage appointments, access reports and stay connected to your eye care.</p><AppDetailsButton>Learn about the app &nbsp; →</AppDetailsButton><h3>DOWNLOAD THE APP</h3><div className="store-buttons"><AppDetailsButton className="store-button" platform="App Store"><Image src="/images/app-store.webp" alt="Download it from App Store" width={264} height={83} /></AppDetailsButton><AppDetailsButton className="store-button" platform="Play Store"><Image src="/images/play-store.webp" alt="Download it from Play Store" width={265} height={83} /></AppDetailsButton></div></div><Image className="app-illustration" src="/App%20showcase.png" alt="Nethradhama app preview showing appointment booking, reports and video consultation" width={2328} height={2140} sizes="(max-width: 900px) 100vw, 45vw" /></section>
 
-        <section className="faq-section" id="faq"><div><Eyebrow>Before your visit</Eyebrow><h2>Answers That Help<br />You Arrive Prepared.</h2><p>Practical information about appointments, insurance, surgery and recovery.</p><div className="insurance-card" id="insurance"><div className="insurance-row"><Image className="shield-icon" src="/images/insurance.webp" alt="" width={69} height={69} /><div className="insurance-copy"><b>Insurance &amp; cashless support</b><span>Check eligibility and required documentation before your appointment.</span><InsuranceButton>View insurance information →</InsuranceButton></div></div></div></div><div className="faq-list" aria-label="Frequently asked questions">
-            {faqs.map(([question, answer], index) => (
-              <details key={question} name="patient-faq" open={index === 0}>
-                <summary>
-                  <span>{question}</span>
-                  <i className="faq-icon" aria-hidden="true" />
-                </summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div></section>
+        <section className="faq-section" id="faq"><div><Eyebrow>Before your visit</Eyebrow><h2>Answers That Help<br />You Arrive Prepared.</h2><p>Practical information about appointments, insurance, surgery and recovery.</p><div className="insurance-card" id="insurance"><div className="insurance-row"><Image className="shield-icon" src="/images/insurance.webp" alt="" width={69} height={69} /><div className="insurance-copy"><b>Insurance &amp; cashless support</b><span>Check eligibility and required documentation before your appointment.</span><InsuranceButton>View insurance information →</InsuranceButton></div></div></div></div><FaqAccordion items={faqs} /></section>
       </main>
       <footer className="site-footer"><div className="footer-brand"><a className="hospital-logo" href="#top"><Image src="/images/logo-white.webp" alt="Nethradhama Super Speciality Eye Hospital" width={362} height={49} /></a><p>Specialist eye care across Karnataka, guided by the mission &apos;Vision care par excellence.&apos;</p><p><a href="mailto:care@nethradhama.org">✉ &nbsp; care@nethradhama.org</a></p><p><a href="tel:+918026088000">☎ &nbsp; 080 2608 8000</a></p></div><div><h3>Treatments</h3><BookingLink treatment="Cataract care">Cataract</BookingLink><BookingLink treatment="LASIK & SMILE">LASIK &amp; SMILE</BookingLink><BookingLink treatment="Retina">Retina</BookingLink><BookingLink treatment="Glaucoma">Glaucoma</BookingLink><BookingLink treatment="Children's eye care">Children&apos;s eye care</BookingLink></div><div><h3>Plan your visit</h3><a href="#doctors">Find a doctor</a><a href="#locations">Find a hospital</a><a href="#appointment">Book appointment</a><InsuranceButton>Insurance &amp; cashless</InsuranceButton><a href="#emergency">Emergency eye care</a></div><div><h3>Nethradhama</h3><a href="#about">About</a><ContactButton title="Awards">Awards</ContactButton><ContactButton title="Education &amp; research">Education &amp; research</ContactButton><ContactButton title="Careers">Careers</ContactButton><ContactButton title="Contact">Contact</ContactButton></div><div className="footer-bottom">© 2026 Nethradhama. Homepage redesign concept. <div className="footer-legal"><ContactButton title="Social channels">Social channels</ContactButton><PolicyButton policy="Privacy" /><PolicyButton policy="Terms" /></div></div></footer>
     </div></HomeInteractions>

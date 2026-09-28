@@ -212,6 +212,30 @@ export function Testimonials() {
   </div>;
 }
 
+export function FaqAccordion({ items }: { items: string[][] }) {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const base = useId();
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  return <div className="faq-list" aria-label="Frequently asked questions">
+    {items.map(([question, answer], index) => {
+      const isOpen = openIndex === index;
+      const triggerId = `${base}-trigger-${index}`;
+      const panelId = `${base}-panel-${index}`;
+      return <div className="faq-item" key={question}>
+        <h3>
+          <button type="button" className="faq-trigger" id={triggerId} aria-expanded={isOpen} aria-controls={panelId} ref={(element) => { refs.current[index] = element; }} onClick={() => setOpenIndex(isOpen ? null : index)} onKeyDown={(event) => {
+            const next = event.key === "ArrowDown" ? (index + 1) % items.length : event.key === "ArrowUp" ? (index + items.length - 1) % items.length : event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : null;
+            if (next === null) return; event.preventDefault(); refs.current[next]?.focus();
+          }}><span>{question}</span><i className="faq-icon" aria-hidden="true" /></button>
+        </h3>
+        <div className="faq-panel" id={panelId} role="region" aria-labelledby={triggerId} data-open={isOpen || undefined}>
+          <div className="faq-panel-inner"><p>{answer}</p></div>
+        </div>
+      </div>;
+    })}
+  </div>;
+}
+
 export function AppDetailsButton({ children, className = "app-button", platform }: { children: ReactNode; className?: string; platform?: string }) {
   return <InfoButton className={className} title={platform ? `${platform} download` : "The Nethradhama app"} content={<><p>The app preview includes appointment booking, reports and video consultations.</p><p>{platform ? `The ${platform} download link has not been provided yet.` : "App download links are not available yet."} Contact the care team for app access.</p><ContactLinks /></>}>{children}</InfoButton>;
 }

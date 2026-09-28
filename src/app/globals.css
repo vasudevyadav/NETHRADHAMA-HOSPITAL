@@ -191,16 +191,19 @@ em { color: var(--orange); font-style: normal; }
 .insurance-copy span { font-size: 14px; line-height: 1.5; color: #e0e8ef; }
 .insurance-copy a { font-size: 14px; font-weight: 700; }
 .faq-list { min-width: 0; align-self: start; }
-.faq-list details { margin-bottom: 16px; padding-inline: 24px; border-radius: 17px; background: white; overflow: hidden; }
-.faq-list details:last-child { margin-bottom: 0; }
-.faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; list-style: none; font-size: 19px; font-weight: 700; line-height: 1.3; }
-.faq-list summary::-webkit-details-marker { display: none; }
-.faq-list details[open] summary { padding-bottom: 18px; }
-.faq-list details p { color: #7d8595; font-size: 17px; line-height: 1.55; margin: 0; padding-bottom: 26px; }
+.faq-item { margin-bottom: 16px; padding-inline: 24px; border-radius: 17px; background: white; overflow: hidden; }
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item h3 { margin: 0; font: inherit; }
+.faq-trigger { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; padding: 24px 0; border: 0; background: none; font: inherit; font-size: 19px; font-weight: 700; line-height: 1.3; color: inherit; text-align: left; cursor: pointer; }
+.faq-trigger[aria-expanded="true"] { padding-bottom: 18px; }
+.faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s ease; }
+.faq-panel[data-open] { grid-template-rows: 1fr; }
+.faq-panel-inner { min-height: 0; overflow: hidden; }
+.faq-panel p { color: #7d8595; font-size: 17px; line-height: 1.55; margin: 0; padding-bottom: 26px; }
 .faq-icon { position: relative; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex-shrink: 0; }
 .faq-icon::before, .faq-icon::after { content: ''; position: absolute; width: 10px; height: 2px; background: var(--orange); }
 .faq-icon::after { transform: rotate(90deg); transition: transform .18s; }
-.faq-list details[open] .faq-icon::after { transform: rotate(0); }
+.faq-trigger[aria-expanded="true"] .faq-icon::after { transform: rotate(0); }
 .site-footer { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 48px; padding: 70px var(--page-gutter) 65px; background: #041628; color: #929daa; font-size: 15px; }
 .site-footer .hospital-logo img { width: 254px; }
 .site-footer p { line-height: 1.4; margin-top: 20px; }
@@ -209,7 +212,7 @@ em { color: var(--orange); font-style: normal; }
 .site-footer > div:not(.footer-brand):not(.footer-bottom) a { display: block; margin-bottom: 12px; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 24px; grid-column: 1 / -1; border-top: 1px solid #ffffff15; padding-top: 36px; font-size: 13px; }
 a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
-.faq-list summary:focus-visible { outline-offset: -3px; border-radius: 6px; }
+.faq-trigger:focus-visible { outline-offset: -3px; border-radius: 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 1150px) {
   .main-header nav { gap: 16px; }.main-header nav a { font-size: 12px; }.header-appointment { font-size: 12px; padding-inline: 16px; margin-left: 0; }.hospital-logo img { width: 185px; }
@@ -235,7 +238,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .appointment-section { gap: 28px; }.appointment-form { padding: 24px 18px; border-radius: 20px; }.appointment-form h3 { font-size: 20px; }.form-grid { grid-template-columns: 1fr; }.form-submit { width: 100%; padding: 16px 10px; font-size: 16px; }
   .about-tabs > * { font-size: 16px; padding: 0 8px 16px; }.about-tabs > :first-child { padding-right: 25px; }.about-stats { gap: 22px; flex-wrap: wrap; }.about-stats strong { font-size: 18px; }.about-grid h2 { font-size: 34px; }.chairman-image { max-width: 520px; margin-inline: auto; }
   .treatment-grid, .doctor-grid, .location-grid, .stories-grid, .insight-grid { grid-template-columns: 1fr; }.treatment-grid { margin-top: 28px; }.treatment-card p { min-height: auto; }.why-stats article { padding: 22px 16px; }.why-stats strong { font-size: 32px; }.doctor-grid { gap: 28px; }.doctor-card { height: 430px; }.doctor-card > div { left: 8%; width: 88%; bottom: 20px; padding: 16px; }.doctor-card b { font-size: 17px; }.doctor-card span { font-size: 14px; }.location-filter { gap: 8px; flex-wrap: wrap; }.location-filter > * { padding: 9px 14px; }.location-card > div:first-child { min-height: 240px; }.location-card > div:last-child { padding: 22px; }.location-card footer a { padding: 10px 14px; }.stories-grid article { min-height: 340px; padding: 26px; }.stories-grid .story-video { min-height: 420px; }.stories-grid p { font-size: 16px; }
-  .emergency-section { display: flex; flex-direction: column; align-items: start; }.emergency-icon { width: 110px; }.emergency-section h2 { font-size: 30px; }.emergency-actions { width: 100%; flex-direction: column; }.emergency-actions a { font-size: 16px; }.insight-grid article > div:first-child { height: 220px; }.insight-grid h3 { font-size: 22px; min-height: 0; }.insight-grid small { font-size: 13px; }.insight-grid p { font-size: 15px; }.app-section { gap: 30px; }.app-section h2 { font-size: 34px; }.store-buttons { gap: 14px; }.store-buttons img { width: calc(50% - 7px); }.faq-section { gap: 30px; }.faq-section h2 { font-size: 34px; }.faq-list details { padding-inline: 20px; border-radius: 14px; }.faq-list summary { font-size: 17px; gap: 16px; padding-block: 22px; }.faq-list details p { font-size: 15px; }.insurance-card { padding: 22px 18px; }.insurance-copy b { font-size: 17px; }
+  .emergency-section { display: flex; flex-direction: column; align-items: start; }.emergency-icon { width: 110px; }.emergency-section h2 { font-size: 30px; }.emergency-actions { width: 100%; flex-direction: column; }.emergency-actions a { font-size: 16px; }.insight-grid article > div:first-child { height: 220px; }.insight-grid h3 { font-size: 22px; min-height: 0; }.insight-grid small { font-size: 13px; }.insight-grid p { font-size: 15px; }.app-section { gap: 30px; }.app-section h2 { font-size: 34px; }.store-buttons { gap: 14px; }.store-buttons img { width: calc(50% - 7px); }.faq-section { gap: 30px; }.faq-section h2 { font-size: 34px; }.faq-item { padding-inline: 20px; border-radius: 14px; }.faq-trigger { font-size: 17px; gap: 16px; padding-block: 22px; }.faq-panel p { font-size: 15px; }.insurance-card { padding: 22px 18px; }.insurance-copy b { font-size: 17px; }
   .site-footer { grid-template-columns: 1fr 1fr; padding-block: 50px; }.footer-bottom { flex-direction: column; line-height: 1.6; }.site-footer > div:nth-child(4) { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
@@ -304,7 +307,7 @@ button, a, .quick-actions a, .doctor-card, .location-card, .why-stats article, .
   .store-button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px #0003; }
   .app-button:hover { background: #eaf1f6; transform: translateY(-2px); }
   .emergency-actions a:hover { transform: translateY(-2px); box-shadow: 0 8px 18px #00244320; }
-  .faq-list summary:hover { color: #b54700; }
+  .faq-trigger:hover { color: #b54700; }
   .video-preview-button:hover { background: #ffffff10; }
 }
 button:active, .arrow-button:active { transform: translateY(1px); }
