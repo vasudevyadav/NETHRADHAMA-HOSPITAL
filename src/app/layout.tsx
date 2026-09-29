@@ -20,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${asap.variable} h-full antialiased`}
+      className={`${asap.variable} h-full antialiased scroll-smooth motion-reduce:scroll-auto`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
