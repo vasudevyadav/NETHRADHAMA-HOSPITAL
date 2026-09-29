@@ -7,16 +7,49 @@ import { arrowButtonClass } from "@/components/shared/arrow-button";
 const navLinks: [string, string][] = [["Treatments", "treatments"], ["Doctors", "doctors"], ["Locations", "locations"], ["Patient information", "faq"], ["About", "about"]];
 
 function MobileMenu() {
-  const ref = useRef<HTMLDetailsElement>(null);
+  const [open, setOpen] = useState(false);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", escape);
+    requestAnimationFrame(() => closeButton.current?.focus());
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener("keydown", escape); };
+  }, [open]);
   return (
-    <details ref={ref} className="hidden max-tablet:block relative" onKeyDown={(event) => { if (event.key === "Escape") { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); } }}>
-      <summary aria-label="Open navigation menu" className="text-2xl list-none p-2">☰</summary>
-      <div className="absolute right-0 top-full w-[230px] p-3.5 rounded-xl bg-white shadow-[0_12px_30px_#00244320]">
-        {[...navLinks, ["Book appointment", "appointment"]].map(([label, id]) => (
-          <a key={id} className="block p-3" href={`#${id}`} onClick={() => { if (ref.current) ref.current.open = false; }}>{label}</a>
-        ))}
+    <div className="hidden max-tablet:block">
+      <button type="button" aria-label="Open navigation menu" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(true)} className="group grid h-11 w-11 place-items-center rounded-xl border border-[#dbe4ec] bg-[#f7f9fb] text-navy shadow-[0_5px_16px_#00244312] transition-colors hover:border-orange hover:bg-white">
+        <span className="sr-only">Open menu</span>
+        <span className="grid gap-1.25" aria-hidden="true"><i className="block h-0.5 w-5 bg-current" /><i className="block h-0.5 w-5 bg-current" /><i className="block h-0.5 w-5 bg-current" /></span>
+      </button>
+      <div className={`fixed inset-0 z-50 transition-visibility duration-300 ${open ? "visible" : "invisible"}`} aria-hidden={!open}>
+        <button type="button" tabIndex={open ? 0 : -1} aria-label="Close navigation menu" onClick={() => setOpen(false)} className={`absolute inset-0 border-0 bg-[#03182bb3] backdrop-blur-[3px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} />
+        <aside id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Mobile navigation" className={`absolute right-0 top-0 flex h-full w-[min(88vw,370px)] flex-col overflow-y-auto bg-[#f8fafc] shadow-[-20px_0_60px_#001a3540] transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"}`}>
+          <div className="relative flex items-center justify-between overflow-hidden bg-white px-5 py-5 shadow-[0_1px_0_#dfe7ee] before:absolute before:inset-x-0 before:bottom-0 before:h-0.5 before:bg-[linear-gradient(90deg,#fe6700_0_28%,#002345_28%_100%)]">
+            <Image src="/images/logo.webp" alt="Nethradhama" width={430} height={62} className="h-auto w-[176px]" />
+            <button ref={closeButton} type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-9 w-9 place-items-center rounded-xl border border-[#dce4eb] bg-ice text-2xl font-light leading-none text-navy transition-colors hover:border-orange hover:bg-orange hover:text-white">×</button>
+          </div>
+          <nav className="flex flex-1 flex-col px-4 py-5" aria-label="Mobile navigation">
+            <p className="mb-3 px-2 text-[10px] font-bold uppercase tracking-[.18em] text-orange">Explore Nethradhama</p>
+            <div className="grid gap-2">
+            {navLinks.map(([label, id], index) => (
+              <a key={id} className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]" href={`#${id}`} onClick={() => setOpen(false)}>
+                <span className="flex items-center"><small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">0{index + 1}</small>{label}</span><span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">→</span>
+              </a>
+            ))}
+            </div>
+            <a className="mt-5 flex items-center justify-center rounded-xl bg-orange px-5 py-3.5 text-[14px] font-bold text-white shadow-[0_10px_24px_#ff690035] transition-transform hover:-translate-y-0.5" href="#appointment" onClick={() => setOpen(false)}>▣ &nbsp; Book an appointment</a>
+            <div className="mt-auto pt-7">
+              <p className="mb-2 px-1 text-[10px] font-bold uppercase tracking-[.15em] text-[#7d8c9c]">24-hour eye emergency</p>
+              <a href="tel:+919845195898" className="flex items-center justify-between rounded-xl bg-[linear-gradient(135deg,#002345,#0c3b63)] px-4 py-3.5 text-[14px] font-bold text-white shadow-[0_10px_24px_#00234524]"><span>☎ &nbsp; +91 98451 95898</span><span className="grid h-7 w-7 place-items-center rounded-lg bg-white/10">→</span></a>
+              <p className="mb-0 mt-4 px-1 text-[11px] leading-[1.55] text-[#7d8c9c]">Specialist eye care across Karnataka since 1994.</p>
+            </div>
+          </nav>
+        </aside>
       </div>
-    </details>
+    </div>
   );
 }
 
