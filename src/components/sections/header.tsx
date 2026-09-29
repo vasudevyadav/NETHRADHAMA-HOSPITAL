@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { arrowButtonClass } from "@/components/shared/arrow-button";
 
 const navLinks: [string, string][] = [["Treatments", "treatments"], ["Doctors", "doctors"], ["Locations", "locations"], ["Patient information", "faq"], ["About", "about"]];
+const mobileNavLinks: [string, string][] = [["About Nethradhama", "about"], ["Specialist Services", "treatments"], ["Know Your Doctor", "doctors"], ["Our Hospitals", "locations"], ["Patient Guides & Blog", "insights"], ["Patient Information", "faq"]];
 
 function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -34,7 +35,7 @@ function MobileMenu() {
           <nav className="flex flex-1 flex-col px-4 py-5" aria-label="Mobile navigation">
             <p className="mb-3 px-2 text-[10px] font-bold uppercase tracking-[.18em] text-orange">Explore Nethradhama</p>
             <div className="grid gap-2">
-            {navLinks.map(([label, id], index) => (
+            {mobileNavLinks.map(([label, id], index) => (
               <a key={id} className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]" href={`#${id}`} onClick={() => setOpen(false)}>
                 <span className="flex items-center"><small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">0{index + 1}</small>{label}</span><span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">→</span>
               </a>

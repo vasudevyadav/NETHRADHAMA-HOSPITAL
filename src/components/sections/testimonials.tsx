@@ -64,7 +64,7 @@ export function Testimonials() {
           </div>
         </div>
         <div
-          className="stories-grid grid grid-cols-3 gap-5 mt-10.5 min-[621px]:max-tablet:grid-cols-1 min-[621px]:max-tablet:max-w-[600px] min-[621px]:max-tablet:mx-auto max-narrow:min-h-[465px] max-narrow:mt-7"
+          className="stories-grid grid grid-cols-3 gap-5 mt-10.5 max-tablet:grid-cols-1 max-tablet:max-w-[600px] max-tablet:mx-auto max-narrow:min-h-[420px] max-narrow:mt-7"
           onTouchStart={(event) => { touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
           onTouchCancel={() => { touchStart.current = null; }}
           onTouchEnd={(event) => { if (!touchStart.current) return; const dx = event.changedTouches[0].clientX - touchStart.current.x; const dy = event.changedTouches[0].clientY - touchStart.current.y; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1); touchStart.current = null; }}

@@ -61,9 +61,9 @@ export function Why() {
           </div>
         </div>
       </div>
-      <div className="relative z-2 mx-auto -mt-12 grid w-[min(1060px,calc(100%-48px))] grid-cols-4 rounded-[18px] bg-orange px-7 py-7 text-white shadow-[0_14px_30px_#172c3f25] max-tablet:grid-cols-2 max-narrow:w-[calc(100%-40px)] max-narrow:grid-cols-1 max-narrow:gap-5">
-        {stats.map(([icon, value, label]) => <div className="flex items-center justify-center gap-5 border-r border-[#ffffff45] last:border-0 max-tablet:border-0" key={String(label)}>
-          <span className="grid shrink-0 place-items-center">{icon}</span><strong className="text-[35px] leading-none">{value}<small className="mt-1.5 block text-[13px] font-normal">{label}</small></strong>
+      <div className="relative z-2 mx-auto -mt-12 grid w-[min(1060px,calc(100%-48px))] grid-cols-4 rounded-[18px] bg-orange px-7 py-7 text-white shadow-[0_14px_30px_#172c3f25] max-tablet:grid-cols-2 max-narrow:w-[calc(100%-40px)] max-narrow:gap-0 max-narrow:px-3 max-narrow:py-4">
+        {stats.map(([icon, value, label]) => <div className="flex items-center justify-center gap-5 border-r border-[#ffffff45] last:border-0 max-tablet:border-0 max-narrow:min-w-0 max-narrow:justify-start max-narrow:gap-2.5 max-narrow:px-2 max-narrow:py-3" key={String(label)}>
+          <span className="grid shrink-0 place-items-center max-narrow:[&_svg]:h-8 max-narrow:[&_svg]:w-8">{icon}</span><strong className="text-[35px] leading-none max-narrow:text-[27px]">{value}<small className="mt-1.5 block text-[13px] font-normal max-narrow:text-[10px] max-narrow:leading-[1.2]">{label}</small></strong>
         </div>)}
       </div>
     </section>
