@@ -18,17 +18,17 @@ const icons = {
 };
 
 const reasons = [
-  [icons.plus, "Qualified Doctors", "Highly trained ophthalmologists delivering trusted care across every eye specialty."],
-  [icons.equipment, "Modern Equipment", "Advanced diagnostics and surgical technology for precise, safer treatment."],
-  [icons.phone, "Emergency Help", "Prompt support for urgent eye concerns when every moment matters."],
-  [icons.person, "Individual Approach", "Personalised care plans shaped around your vision, comfort and lifestyle."],
+  [icons.plus, "NABH Accredited", "First eye hospital in India to receive NABH accreditation in 2008."],
+  [icons.equipment, "Vision Correction Options", "LASIK, SMILE Pro, PRK and more, matched to your eyes."],
+  [icons.phone, "24/7 Emergency Care", "For chemical splashes, injuries or sudden loss of vision."],
+  [icons.person, "Cashless Insurance Support", "Cashless and reimbursement claims for eligible policies, subject to insurer or TPA approval."],
 ];
 
 const stats = [
-  [<LineIcon size={48} key="doctor"><circle cx="12" cy="7" r="4" /><path d="M5 22v-3a7 7 0 0 1 14 0v3" /></LineIcon>, <CountUp key="doctors" value={90} suffix="+" />, "Expert Doctors"],
-  [icons.smile, <CountUp key="patients" value={10} suffix="L+" />, "Happy Patients"],
-  [icons.calendar, <CountUp key="experience" value={31} suffix="+" />, "Years Experience"],
-  [icons.award, <CountUp key="awards" value={10} suffix="+" />, "Awards Won"],
+  [icons.calendar, <CountUp key="experience" value={31} suffix="+" />, "Years of Experience"],
+  [<LineIcon size={48} key="cataract"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /></LineIcon>, <CountUp key="cataract" value={5} suffix="L+" />, "Cataract Surgeries"],
+  [icons.smile, <CountUp key="refractive" value={1} suffix="L+" />, "Refractive Surgeries"],
+  [icons.award, <CountUp key="branches" value={8} />, "Branches Across Karnataka"],
 ];
 
 export function Why() {
@@ -50,9 +50,9 @@ export function Why() {
           </button>}
         </div>
         <div className="relative z-1 -ml-16 flex flex-col justify-center bg-navy px-[clamp(70px,8vw,125px)] py-12 [clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)] max-tablet:ml-0 max-tablet:[clip-path:none] max-tablet:px-[var(--page-gutter)] max-narrow:px-5">
-          <p className="mb-5 flex items-center gap-3 text-[14px] font-bold uppercase tracking-[.08em] text-orange"><span className="h-0.5 w-5 bg-orange" /> Why choose</p>
-          <h2 className="mb-4 text-[clamp(30px,3vw,43px)] leading-[1.15]">Great Reasons For People<br />Choose Nethradhama</h2>
-          <p className="mb-6 max-w-[620px] text-[16px] leading-[1.7] text-[#c4d2df]">For more than three decades, Nethradhama has combined clinical expertise, compassionate care and advanced technology to protect every patient&apos;s sight.</p>
+          <p className="mb-5 flex items-center gap-3 text-[14px] font-bold uppercase tracking-[.08em] text-orange"><span className="h-0.5 w-5 bg-orange" /> Why Nethradhama</p>
+          <h2 className="mb-4 text-[clamp(30px,3vw,43px)] leading-[1.15]">Why We Are The Best Eye<br />Hospital In Bangalore?</h2>
+          <p className="mb-6 max-w-[620px] text-[16px] leading-[1.7] text-[#c4d2df]">Accreditation, home-grown innovation, and a genuine choice of technology—these are the reasons patients trust Nethradhama for cataract, LASIK and every stage of eye care in between.</p>
           <div className="grid grid-cols-2 gap-x-10 gap-y-6 max-narrow:grid-cols-1">
             {reasons.map(([icon, title, copy]) => <article key={String(title)} className="grid grid-cols-[24px_1fr] gap-x-3">
               <span className="text-white">{icon}</span><b className="text-[17px]">{title}</b>

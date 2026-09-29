@@ -20,8 +20,8 @@ export function Locations() {
       <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
         <div className="min-w-0">
           <Eyebrow className="max-tablet:mb-5">Our hospitals</Eyebrow>
-          <h2 className="mb-4">Find Nethradhama Near You.</h2>
-          <p className="text-[#555c62] text-base max-w-[720px]">Compare operating hours, contact details and directions before you visit.</p>
+          <h2 className="mb-4">Find a Nethradhama Hospital Near You</h2>
+          <p className="text-[#555c62] text-base max-w-[760px]">Visit us in Jayanagar, Rajajinagar, Indiranagar, Whitefield, Yelahanka, Mysuru, Mangaluru or Davangere.</p>
         </div>
         <div className="flex items-center gap-3 shrink-0 max-narrow:gap-2 max-narrow:flex-wrap" role="group" aria-label="Filter hospitals">
           {["All", "Bengaluru", "Other cities"].map((city) => (

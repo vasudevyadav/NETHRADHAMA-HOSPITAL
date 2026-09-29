@@ -1,11 +1,33 @@
-import Image from "next/image";
+import { ArrowButton } from "@/components/shared/arrow-button";
 
 export function Hero() {
   return (
-    <section className="relative p-0" aria-labelledby="hero-title">
-      <Image src="/Eye-care-hero.png" alt="Eye specialist explaining an examination to a patient and her family" width={5760} height={2700} priority sizes="100vw" className="block h-auto w-full" />
-      <h1 id="hero-title" className="sr-only">Advanced Eye Care, Built Around Your Life.</h1>
-      <a href="#locations" aria-label="Find a nearby hospital" className="absolute bottom-[20%] left-[8%] h-[8%] w-[19%] rounded-full focus-visible:outline focus-visible:outline-4 focus-visible:outline-orange max-narrow:bottom-[17%]" />
+    <section
+      className="relative min-h-[670px] w-full bg-[url('/Eye-care-hero.png')] bg-cover bg-center bg-no-repeat p-0 max-narrow:min-h-[620px] max-narrow:bg-[position:68%_center]"
+      aria-labelledby="hero-title"
+    >
+      <div className="relative z-1 flex min-h-[670px] w-[52%] flex-col justify-center px-[var(--page-gutter)] py-16 [text-shadow:0_1px_10px_#fff,0_1px_4px_#fff] max-tablet:w-[65%] max-narrow:min-h-[620px] max-narrow:w-full max-narrow:justify-end max-narrow:bg-[#eef5fadd] max-narrow:pb-20">
+        <p className="mb-5 text-[13px] font-bold uppercase tracking-[.12em] text-orange">
+          Trusted for 31+ Years · Super Speciality Eye Hospital in Bangalore
+          &amp; Across Karnataka
+        </p>
+        <h1
+          id="hero-title"
+          className="mb-7 text-[clamp(40px,4vw,45px)] leading-[1.14] text-[#112d56]"
+        >
+          Your Vision, <em> Restored. Your </em> Fears, Answered.
+        </h1>
+        <p className="mb-2 text-[18px] font-bold text-navy">
+          Same-Day Consultation | Cashless Approval Under 2 Hours
+        </p>
+        <p className="max-w-[680px] text-[16px] font-medium text-[#294563]">
+          Since 1994. 8 Hospitals in Karnataka. 10 Vision Centers. 60+ National
+          &amp; International Awards.
+        </p>
+        <ArrowButton light href="#appointment" className="mt-7 w-fit">
+          Book An Appointment
+        </ArrowButton>
+      </div>
     </section>
   );
 }

@@ -57,7 +57,7 @@ export function Testimonials() {
         onKeyDown={(event) => { if (event.altKey || event.ctrlKey || event.metaKey) return; if (event.key === "ArrowRight") { event.preventDefault(); move(1); } if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); } }}
       >
         <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
-          <div className="min-w-0"><h2 className="text-[clamp(30px,2.6vw,38px)]">What Personalised Eye Care Looks Like.</h2></div>
+          <div className="min-w-0"><h2 className="text-[clamp(30px,2.6vw,38px)]">What Patients Say About Their Care &amp; Experience.</h2></div>
           <div className="flex gap-3 text-[26px]">
             <button type="button" aria-label="Previous testimonial" onClick={() => move(-1)} className="grid place-items-center w-11.5 h-11.5 border border-[#eaf2f9] rounded-full text-white bg-transparent text-[25px] [@media(hover:hover)]:hover:bg-orange [@media(hover:hover)]:hover:border-orange max-narrow:w-11 max-narrow:h-11">←</button>
             <button type="button" aria-label="Next testimonial" onClick={() => move(1)} className="grid place-items-center w-11.5 h-11.5 border border-[#eaf2f9] rounded-full text-white bg-transparent text-[25px] [@media(hover:hover)]:hover:bg-orange [@media(hover:hover)]:hover:border-orange max-narrow:w-11 max-narrow:h-11">→</button>

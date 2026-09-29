@@ -14,9 +14,9 @@ export function Insights() {
     <section className="py-18 px-[var(--page-gutter)] bg-white scroll-mt-6" id="insights">
       <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
         <div className="min-w-0">
-          <Eyebrow className="max-tablet:mb-5">Latest insights</Eyebrow>
-          <h2 className="mb-4">Resources To Keep You Informed.</h2>
-          <p className="text-[#555c62] text-base max-w-[720px]">Expert articles on eye health, treatments and patient care from our specialists.</p>
+          <Eyebrow className="max-tablet:mb-5">Patient guides</Eyebrow>
+          <h2 className="mb-4">Latest Eye Health Resources to Keep You Informed.</h2>
+          <p className="text-[#555c62] text-base max-w-[720px]">Articles on eye symptoms, conditions, eye treatments and recovery, reviewed by Nethradhama ophthalmologists.</p>
         </div>
         <InfoButton
           className={`${arrowButtonClass(false)} shrink-0 whitespace-nowrap`}
