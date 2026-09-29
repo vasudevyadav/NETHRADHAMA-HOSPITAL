@@ -103,7 +103,7 @@ export function PolicyButton({ policy, className }: { policy: "Privacy" | "Terms
 }
 
 export function DetailDirectory({ children }: { children: ReactNode }) {
-  return <div className="grid gap-[18px]">{children}</div>;
+  return <div className="grid gap-4.5">{children}</div>;
 }
 export function DetailArticle({ title, children }: { title: string; children: ReactNode }) {
   return <article className="p-5 border border-[#dbe3ed] rounded-2xl"><h3 className="text-xl mb-2">{title}</h3>{children}</article>;

@@ -5,6 +5,6 @@ export const arrowButtonClass = (light = false, compact = false) =>
     ? "bg-navy [@media(hover:hover)]:hover:bg-[#164769]"
     : "bg-orange [@media(hover:hover)]:hover:bg-[#d95300] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[0_8px_18px_#ff69002b]"}`;
 
-export function ArrowButton({ children, light = false, compact = false, href = "#appointment" }: { children: ReactNode; light?: boolean; compact?: boolean; href?: string }) {
-  return <a href={href} className={arrowButtonClass(light, compact)}>{children}<b className="text-[22px] leading-none font-normal">→</b></a>;
+export function ArrowButton({ children, light = false, compact = false, href = "#appointment", className = "" }: { children: ReactNode; light?: boolean; compact?: boolean; href?: string; className?: string }) {
+  return <a href={href} className={`${arrowButtonClass(light, compact)} ${className}`}>{children}<b className="text-[22px] leading-none font-normal">→</b></a>;
 }

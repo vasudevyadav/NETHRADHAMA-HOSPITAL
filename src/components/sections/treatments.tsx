@@ -1,0 +1,43 @@
+import Image from "next/image";
+import { Eyebrow } from "@/components/shared/eyebrow";
+import { BookingLink, DetailDirectory, DetailArticle, InfoButton } from "@/components/shared/interaction-provider";
+import { arrowButtonClass } from "@/components/shared/arrow-button";
+import { outlineButtonClass } from "@/components/shared/outline-button";
+
+const treatments: [string, string, string, string][] = [
+  ["01", "Cataract care", "Evaluation, lens counselling and advanced cataract surgery options.", "cataract"],
+  ["02", "LASIK & SMILE", "Personalised assessment for laser vision-correction procedures.", "lasik"],
+  ["03", "Retina", "Diagnosis and specialist management for retinal conditions.", "retina"],
+  ["04", "Glaucoma", "Screening, monitoring and treatment designed to protect sight.", "retina"],
+  ["05", "Cornea", "Specialist care for corneal disease, injury and transplantation.", "cornea"],
+  ["06", "Children's eye care", "Gentle diagnosis and treatment for paediatric and squint conditions.", "paediatric"],
+];
+
+export function Treatments() {
+  return (
+    <section className="py-18 px-[var(--page-gutter)] scroll-mt-6" id="treatments">
+      <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
+        <div className="min-w-0">
+          <Eyebrow className="max-tablet:mb-5">Specialist services</Eyebrow>
+          <h2 className="mb-4">Care For Every Stage Of Your Vision.</h2>
+        </div>
+        <InfoButton className={`${arrowButtonClass(false)} shrink-0 whitespace-nowrap`} title="Explore our treatments" content={<DetailDirectory>{treatments.map(([, title, description]) => <DetailArticle title={title} key={title}><p>{description}</p><BookingLink className={outlineButtonClass} treatment={title}>Enquire about {title}</BookingLink></DetailArticle>)}</DetailDirectory>}>View all treatments <b>→</b></InfoButton>
+      </div>
+      <div className="grid grid-cols-3 gap-4.5 mt-11.5 max-tablet:grid-cols-2 max-narrow:grid-cols-1 max-narrow:mt-7">
+        {treatments.map(([num, title, desc, icon], index) => (
+          <BookingLink
+            className="group block relative p-5.75 border border-[#dbe3ed] rounded-[18px] bg-white shadow-[0_8px_20px_#082c4705] transition-[transform,background-color,color,border-color] duration-200 focus-visible:bg-navy focus-visible:text-white focus-visible:border-navy [@media(hover:hover)]:hover:bg-navy [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:border-navy [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_14px_26px_#00244325] motion-reduce:transition-none"
+            treatment={title}
+            key={title}
+          >
+            <span className="float-right text-[#8797aa] text-[13px] tracking-[0.1em] font-bold group-focus-visible:text-[#b6c9da] [@media(hover:hover)]:group-hover:text-[#b6c9da]">{num}</span>
+            <Image className="block w-12 h-12 rounded-[13px] [@media(hover:hover)]:group-hover:-translate-y-0.75 transition-transform duration-250 motion-reduce:transition-none" src={`/images/${icon}.webp`} alt="" width={48} height={48} />
+            <h3 className="text-[23px] mt-5 mb-3">{title}</h3>
+            <p className="text-[#7a899e] text-sm leading-[1.5] mb-5 min-h-10.5 group-focus-visible:text-[#b6c9da] [@media(hover:hover)]:group-hover:text-[#b6c9da] max-narrow:min-h-0 transition-colors duration-250 motion-reduce:transition-none">{desc}</p>
+            <b className="inline-block bg-ice text-ink rounded-3xl px-3 py-2.25 text-sm group-focus-visible:bg-[#193b59] group-focus-visible:text-white [@media(hover:hover)]:group-hover:bg-[#193b59] [@media(hover:hover)]:group-hover:text-white transition-colors duration-250 motion-reduce:transition-none">{index === 0 ? "Explore cataract care" : index === 1 ? "Explore vision correction" : index === 5 ? "Explore paediatric care" : `Explore ${title.toLowerCase()} care`} &nbsp; →</b>
+          </BookingLink>
+        ))}
+      </div>
+    </section>
+  );
+}
