@@ -3,18 +3,18 @@
 import { useState } from "react";
 import { Eyebrow } from "@/components/shared/eyebrow";
 import { BookingLink } from "@/components/shared/interaction-provider";
-import { outlineButtonClass } from "@/components/shared/outline-button";
 
 const locations: [string, string, string, string, string][] = [
   ["Centre of excellence", "Jayanagar", "256/14, Kanakapura Main Road, 7th Block, Jayanagar, Bangalore, Karnataka - 560070.", "Mon-Sat, 8:00 AM-9:00 PM", "/Hospital%20photo.png"],
   ["Bengaluru", "Rajajinagar", "30, 19th Main Road, 2nd Block Rajajinagar, Bangalore, Karnataka - 560010.", "Mon-Sat, 9:00 AM-8:00 PM", "/Hospital%20photo%20%281%29.png"],
   ["Bengaluru", "Indiranagar", "29, 80 Feet Road, HAL 3rd STAGE, Indiranagar, Bangalore, Karnataka, India, 560075", "Mon-Sat, 8:30 AM-8:00 PM", "/images/indiranagar.webp"],
   ["Bengaluru", "Whitefield", "over A Ground Floor, 97, Survey No. 152, Road no 2, EPIP Industrial Area, Whitefield, Bengaluru", "Mon-Sat, 8:30 AM-8:00 PM", "/images/whitefield.webp"],
+  ["Chamarajapuram", "Mysuru", "No. 1118, Geetha Rd, Chamarajapuram, Mysuru, Karnataka - 570005.", "Mon-Sat, 8:30 AM-8:00 PM", "/Hospital%20photo.png"],
 ];
 
 export function Locations() {
   const [filter, setFilter] = useState("All");
-  const filtered = filter === "Other cities" ? [] : locations;
+  const filtered = filter === "Bengaluru" ? locations.slice(0, 4) : filter === "Other cities" ? locations.slice(4) : locations;
   return (
     <section className="py-18 px-[var(--page-gutter)] scroll-mt-6" id="locations">
       <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
@@ -53,14 +53,15 @@ export function Locations() {
             </div>
           </article>
         ))}
+        {filter === "All" && <article className="grid grid-cols-[.85fr_1.15fr] border border-[#e1e6ed] rounded-[22px] bg-white overflow-hidden max-tablet:grid-cols-1">
+          <div role="img" aria-label="Nethradhama hospital entrance" className="min-h-[215px] bg-[url('/images/rajajinagar.webp')] bg-cover bg-center max-tablet:min-h-[220px]" />
+          <div className="flex flex-col items-start justify-center p-6">
+            <b className="inline-block px-2.75 py-1.5 rounded-[20px] bg-navy text-white uppercase text-[10px]">Karnataka</b>
+            <h3 className="my-5 text-[21px]">More locations</h3>
+            <button type="button" className="rounded-full bg-orange px-4 py-3 text-xs font-bold text-white" onClick={() => setFilter("Other cities")}>⌖ &nbsp; View All Location</button>
+          </div>
+        </article>}
       </div>
-      {!filtered.length && (
-        <div className="mt-6 p-9 rounded-[20px] bg-white border border-[#dbe3ed]">
-          <h3 className="text-2xl">No other-city hospitals are listed yet.</h3>
-          <p className="text-muted">The current directory contains four Bengaluru locations. Contact the team for help finding a centre.</p>
-          <button type="button" className={outlineButtonClass} onClick={() => setFilter("All")}>Show all hospitals</button>
-        </div>
-      )}
     </section>
   );
 }

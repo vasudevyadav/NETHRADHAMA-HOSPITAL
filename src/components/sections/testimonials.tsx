@@ -84,7 +84,8 @@ export function Testimonials() {
               >
                 {story.video ? (
                   <button type="button" className="block absolute inset-0 w-full border-0 rounded-[inherit] bg-transparent cursor-pointer [@media(hover:hover)]:hover:bg-[#ffffff10]" aria-label="Open Priya's video preview" onClick={() => open({ title: "Priya S. — video preview", content: <><Image className="block mx-auto mb-5 w-auto h-[min(45dvh,380px)] max-w-full object-contain rounded-[14px]" src="/images/patient-story.webp" alt="Priya's patient story preview" width={538} height={568} /><p>The testimonial video is not available yet. This is the supplied preview image.</p></> })}>
-                    <span className="absolute top-4 left-4 px-3 py-1.75 bg-[#002345cc] text-white border border-[#ffffff70] rounded-[20px] text-xs">Video preview</span>
+                    <span className="absolute inset-0 m-auto grid h-16 w-16 place-items-center rounded-full bg-[#ffffff55] text-3xl text-white backdrop-blur-sm">▷</span>
+                    <span className="absolute bottom-5 left-5 text-left text-white"><b className="block text-[17px]">Priya S.</b><small className="text-[13px]">45 years</small></span>
                   </button>
                 ) : (
                   <>
@@ -101,17 +102,7 @@ export function Testimonials() {
             );
           })}
         </div>
-        <div className="flex justify-center items-center gap-4.5 mt-7 max-narrow:gap-2.5 max-narrow:flex-wrap">
-          <div className="flex gap-2.25" role="group" aria-label="Choose a testimonial">
-            {stories.map((story, index) => (
-              <button type="button" key={story.name} aria-label={`Show ${story.name}'s testimonial`} aria-pressed={active === index} onClick={() => { setAutoplay(false); setActive(index); }} className="w-7 h-7 p-2 border-0 rounded-full bg-transparent grid place-items-center">
-                <span className={`block w-3 h-3 rounded-full ${active === index ? "bg-orange" : "bg-[#7d98ae]"}`} />
-              </button>
-            ))}
-          </div>
-          <span className="text-[13px] text-[#bdd0df] tabular-nums" aria-live={autoplay ? "off" : "polite"}>{active + 1} / {stories.length}</span>
-          <button type="button" className="border border-[#7290a9] rounded-3xl px-3.5 py-2.25 bg-transparent text-white text-xs [@media(hover:hover)]:hover:bg-orange [@media(hover:hover)]:hover:border-orange" aria-pressed={autoplay} disabled={reducedMotion} onClick={() => setAutoplay(!autoplay)}>{autoplay ? "Pause slideshow" : "Play slideshow"}</button>
-        </div>
+        <span className="sr-only" aria-live="polite">Showing testimonial {active + 1} of {stories.length}</span>
       </div>
     </section>
   );

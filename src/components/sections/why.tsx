@@ -1,35 +1,44 @@
 import Image from "next/image";
-import { Eyebrow } from "@/components/shared/eyebrow";
-import { InfoButton, ContactButton } from "@/components/shared/interaction-provider";
-import { arrowButtonClass } from "@/components/shared/arrow-button";
-import { outlineButtonClass } from "@/components/shared/outline-button";
 import { CountUp } from "@/components/shared/count-up";
 
-const stats: [string, string, React.ReactNode][] = [
-  ["/images/stat-experience.webp", "Years Providing high quality eyecare services", <CountUp key="a" value={30} suffix="+" />],
-  ["/images/stat-award.webp", "First NABH Accredited Eye Hospital in India", "NABH"],
-  ["/images/stat-shield.webp", "National & Global Installations of several cutting edge technologies through the years", <CountUp key="b" value={1} suffix="st" />],
-  ["/images/stat-location.webp", "National and International Awards", <CountUp key="c" value={60} suffix="+" />],
+const reasons = [
+  ["＋", "Qualified Doctors", "Highly trained ophthalmologists delivering trusted care across every eye specialty."],
+  ["⚙", "Modern Equipment", "Advanced diagnostics and surgical technology for precise, safer treatment."],
+  ["♧", "Emergency Help", "Prompt support for urgent eye concerns when every moment matters."],
+  ["♙", "Individual Approach", "Personalised care plans shaped around your vision, comfort and lifestyle."],
+];
+
+const stats = [
+  ["♙", <CountUp key="doctors" value={90} suffix="+" />, "Expert Doctors"],
+  ["◌", <CountUp key="patients" value={10} suffix="L+" />, "Happy Patients"],
+  ["▣", <CountUp key="experience" value={31} suffix="+" />, "Years Experience"],
+  ["♧", <CountUp key="awards" value={10} suffix="+" />, "Awards Won"],
 ];
 
 export function Why() {
   return (
-    <section className="grid grid-cols-[1.25fr_1fr] gap-18.75 py-20 px-[var(--page-gutter)] bg-navy text-white scroll-mt-6 max-wide:gap-8.75 max-tablet:grid-cols-1">
-      <div className="min-w-0">
-        <Eyebrow>Why Nethradhama</Eyebrow>
-        <h2 className="text-[clamp(30px,2.5vw,36px)]">Built on specialist expertise, quality systems and compassionate care.</h2>
-        <p className="text-[#d5e0e9] text-base leading-[1.75]">Nethradhama&apos;s public record highlights a history of clinical education, quality improvement and investment in advanced eye-care technology.</p>
-        <InfoButton className={`${arrowButtonClass(false)} mt-9`} title="Our story and quality journey" content={<><p>Nethradhama has served patients since 1994, with a focus on clinical education, quality improvement and advanced eye-care technology.</p><p>Contact the hospital for current accreditation details and its quality journey.</p><ContactButton className={outlineButtonClass}>Contact the team →</ContactButton></>}>▣ &nbsp; Our story and quality journey →</InfoButton>
-        <small className="block text-[#7894ab] text-[11px] mt-5.5">*Accreditation and count claims must be revalidated by Nethradhama before production launch.</small>
+    <section className="relative bg-cream pb-17.5">
+      <div className="relative grid grid-cols-2 min-h-[485px] bg-navy text-white max-tablet:grid-cols-1">
+        <div className="relative min-h-[485px] overflow-hidden max-narrow:min-h-[340px]">
+          <Image src="/images/hero.webp" alt="Nethradhama specialist caring for a patient" fill sizes="(max-width: 900px) 100vw, 50vw" className="object-cover" />
+          <span className="absolute inset-0 m-auto grid h-16 w-16 place-items-center rounded-full border-2 border-white bg-[#ffffff18] text-2xl">▷</span>
+        </div>
+        <div className="relative z-1 -ml-16 flex flex-col justify-center bg-navy px-[clamp(70px,8vw,125px)] py-12 [clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)] max-tablet:ml-0 max-tablet:[clip-path:none] max-tablet:px-[var(--page-gutter)] max-narrow:px-5">
+          <p className="mb-5 flex items-center gap-3 text-[14px] font-bold uppercase tracking-[.08em] text-orange"><span className="h-0.5 w-5 bg-orange" /> Why choose</p>
+          <h2 className="mb-4 text-[clamp(30px,3vw,43px)] leading-[1.15]">Great Reasons For People<br />Choose Nethradhama</h2>
+          <p className="mb-6 max-w-[620px] text-[16px] leading-[1.7] text-[#c4d2df]">For more than three decades, Nethradhama has combined clinical expertise, compassionate care and advanced technology to protect every patient&apos;s sight.</p>
+          <div className="grid grid-cols-2 gap-x-10 gap-y-6 max-narrow:grid-cols-1">
+            {reasons.map(([icon, title, copy]) => <article key={title} className="grid grid-cols-[20px_1fr] gap-x-2">
+              <span className="text-xl leading-none">{icon}</span><b className="text-[17px]">{title}</b>
+              <p className="col-start-2 mb-0 mt-2 text-[15px] leading-[1.55] text-[#c3d1de]">{copy}</p>
+            </article>)}
+          </div>
+        </div>
       </div>
-      <div className="grid grid-cols-2 bg-ice text-[#294765] rounded-3xl overflow-hidden">
-        {stats.map(([icon, label, value]) => (
-          <article key={label} className="border border-[#dce4ed] p-6.5 [@media(hover:hover)]:hover:bg-[#e6edf5] transition-colors duration-200 motion-reduce:transition-none max-tablet:min-h-40 max-narrow:px-4 max-narrow:py-5.5">
-            <Image className="float-right w-10.5 h-10.5 rounded-xl mb-3 ml-2.5" src={icon} alt="" width={42} height={42} />
-            <strong className="block text-[38px] text-orange mb-5.5 leading-none max-narrow:text-[clamp(25px,8vw,32px)]">{value}</strong>
-            <span className="block text-sm leading-[1.4] max-narrow:break-words">{label}</span>
-          </article>
-        ))}
+      <div className="relative z-2 mx-auto -mt-12 grid w-[min(1060px,calc(100%-48px))] grid-cols-4 rounded-[18px] bg-orange px-7 py-7 text-white shadow-[0_14px_30px_#172c3f25] max-tablet:grid-cols-2 max-narrow:w-[calc(100%-40px)] max-narrow:grid-cols-1 max-narrow:gap-5">
+        {stats.map(([icon, value, label]) => <div className="flex items-center justify-center gap-5 border-r border-[#ffffff30] last:border-0 max-tablet:border-0" key={String(label)}>
+          <span className="text-4xl font-normal">{icon}</span><strong className="text-[35px] leading-none">{value}<small className="mt-1.5 block text-[12px] font-normal">{label}</small></strong>
+        </div>)}
       </div>
     </section>
   );
