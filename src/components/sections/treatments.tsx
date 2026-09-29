@@ -5,12 +5,14 @@ import { arrowButtonClass } from "@/components/shared/arrow-button";
 import { outlineButtonClass } from "@/components/shared/outline-button";
 
 const treatments: [string, string, string, string][] = [
-  ["01", "Cataract care", "Evaluation, lens counselling and advanced cataract surgery options.", "cataract"],
-  ["02", "LASIK & SMILE", "Personalised assessment for laser vision-correction procedures.", "lasik"],
-  ["03", "Retina", "Diagnosis and specialist management for retinal conditions.", "retina"],
-  ["04", "Glaucoma", "Screening, monitoring and treatment designed to protect sight.", "retina"],
-  ["05", "Cornea", "Specialist care for corneal disease, injury and transplantation.", "cornea"],
-  ["06", "Children's eye care", "Gentle diagnosis and treatment for paediatric and squint conditions.", "paediatric"],
+  ["01", "Cataract Surgery", "Micro-incision and laser-assisted surgery, with premium IOL options.", "cataract"],
+  ["02", "LASIK & SMILE Pro", "Bladeless options, including SMILE Pro on the ZEISS VISUMAX 800.", "lasik"],
+  ["03", "Retina & Diabetic Eye Care", "Regular eye checkups, so damage is caught while it is still treatable.", "retina"],
+  ["04", "Glaucoma", "Early detection and management, to protect vision for the long term.", "retina"],
+  ["05", "Cornea Clinic", "Transplants and treatment, backed by our own eye bank.", "cornea"],
+  ["06", "Uvea Clinic", "Diagnosis and treatment for inflammation deep inside the eye.", "cornea"],
+  ["07", "Paediatric & Squint", "Vision screening and correction, by a team that treats children specifically.", "paediatric"],
+  ["08", "Computer Vision Syndrome Clinic", "Relief for eyes strained by screens, not just age.", "lasik"],
 ];
 
 export function Treatments() {
@@ -19,7 +21,7 @@ export function Treatments() {
       <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
         <div className="min-w-0">
           <Eyebrow className="max-tablet:mb-5">Specialist services</Eyebrow>
-          <h2 className="mb-4">Care For Every Stage Of Your Vision.</h2>
+          <h2 className="mb-4">Eye Treatments For Adults &amp; Children</h2>
         </div>
         <InfoButton className={`${arrowButtonClass(false)} shrink-0 whitespace-nowrap`} title="Explore our treatments" content={<DetailDirectory>{treatments.map(([, title, description]) => <DetailArticle title={title} key={title}><p>{description}</p><BookingLink className={outlineButtonClass} treatment={title}>Enquire about {title}</BookingLink></DetailArticle>)}</DetailDirectory>}>View all treatments <b>→</b></InfoButton>
       </div>
@@ -34,7 +36,7 @@ export function Treatments() {
             <Image className="block w-12 h-12 rounded-[13px] [@media(hover:hover)]:group-hover:-translate-y-0.75 transition-transform duration-250 motion-reduce:transition-none" src={`/images/${icon}.webp`} alt="" width={48} height={48} />
             <h3 className="text-[23px] mt-5 mb-3">{title}</h3>
             <p className="text-[#7a899e] text-sm leading-[1.5] mb-5 min-h-10.5 group-focus-visible:text-[#b6c9da] [@media(hover:hover)]:group-hover:text-[#b6c9da] max-narrow:min-h-0 transition-colors duration-250 motion-reduce:transition-none">{desc}</p>
-            <b className="inline-block bg-ice text-ink rounded-3xl px-3 py-2.25 text-sm group-focus-visible:bg-[#193b59] group-focus-visible:text-white [@media(hover:hover)]:group-hover:bg-[#193b59] [@media(hover:hover)]:group-hover:text-white transition-colors duration-250 motion-reduce:transition-none">{index === 0 ? "Explore cataract care" : index === 1 ? "Explore vision correction" : index === 5 ? "Explore paediatric care" : `Explore ${title.toLowerCase()} care`} &nbsp; →</b>
+            <b className="inline-block bg-ice text-ink rounded-3xl px-3 py-2.25 text-sm group-focus-visible:bg-[#193b59] group-focus-visible:text-white [@media(hover:hover)]:group-hover:bg-[#193b59] [@media(hover:hover)]:group-hover:text-white transition-colors duration-250 motion-reduce:transition-none">{index === 0 ? "Explore cataract surgery" : index === 1 ? "Explore vision correction" : index === 6 ? "Explore paediatric care" : `Explore ${title.toLowerCase()}`} &nbsp; →</b>
           </BookingLink>
         ))}
       </div>

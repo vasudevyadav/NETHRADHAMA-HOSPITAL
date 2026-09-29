@@ -1,9 +1,9 @@
 import Image from "next/image";
 
 const actions: [string, string, string, string][] = [
-  ["/images/quick-treatment.webp", "Explore a treatment", "Understand your care options", "#treatments"],
-  ["/images/quick-doctor.webp", "Find a specialist", "Search by concern and location", "#doctors"],
-  ["/images/quick-urgent.webp", "I need urgent eye care", "Call the emergency team", "#emergency"],
+  ["/images/quick-treatment.webp", "Book An Appointment", "Choose branch & time that suits", "#appointment"],
+  ["/images/quick-doctor.webp", "Find a Specialist", "Search by eye condition or branch", "#doctors"],
+  ["/images/quick-urgent.webp", "24-Hour Eye Emergency", "Call for urgent eye care", "#emergency"],
 ];
 
 export function QuickActions() {

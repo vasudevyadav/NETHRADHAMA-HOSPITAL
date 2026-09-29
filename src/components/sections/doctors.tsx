@@ -6,9 +6,9 @@ import { InfoButton, BookingLink, DetailDirectory, DetailArticle, useInteraction
 import { arrowButtonClass } from "@/components/shared/arrow-button";
 
 const doctors = [
-  { name: "Prof. Dr. Sri Ganesh", role: "Chairman & Managing Director, Phaco & Refractive Consultant", image: "/portrait.png", concern: "Cataract care", theme: "light" as const },
-  { name: "Dr. Suman Shree Ramaswamy", role: "CEO & Director, HOD Anaesthesiology", image: "/portrait%20(1).png", concern: "I am not sure", theme: "light" as const },
-  { name: "Dr. Supriya Sriganesh", role: "Executive Director, Phaco & Refractive Surgeon", image: "/portrait%20(2).png", concern: "LASIK & SMILE", theme: "dark" as const },
+  { name: "Prof. Dr. Sri Ganesh", role: "Chairman & MD · Phaco & Refractive Surgery · Inventor of GG Cystitome Maker", image: "/portrait.png", concern: "Cataract care" },
+  { name: "Dr. Suman Shree Ramaswamy", role: "CEO & Director · Anaesthesiology", image: "/portrait%20(1).png", concern: "I am not sure" },
+  { name: "Dr. Supriya Sriganesh", role: "Executive Director · Phaco & Refractive Surgery", image: "/portrait%20(2).png", concern: "LASIK & SMILE" },
 ];
 
 function DoctorDetails({ doctor }: { doctor: typeof doctors[number] }) {
@@ -57,12 +57,12 @@ function TeamButton() {
 
 export function Doctors() {
   return (
-    <section className="bg-cream pt-15 pb-19 px-[var(--page-gutter)] scroll-mt-6" id="doctors">
+    <section className="bg-cream pt-10 pb-10 px-[var(--page-gutter)] scroll-mt-6" id="doctors">
       <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
         <div className="min-w-0">
-          <Eyebrow className="max-tablet:mb-5">Meet the specialists</Eyebrow>
-          <h2 className="mb-4">Find Expertise For Your Specific Eye Concern.</h2>
-          <p className="text-[#555c62] text-base max-w-[720px]">Get personalized eye care plans from our experienced ophthalmologists with ongoing support from our specialist team to protect and restore your vision.</p>
+          <Eyebrow className="max-tablet:mb-5">Meet the ophthalmologists</Eyebrow>
+          <h2 className="mb-4">Know Your Doctor Before You Visit</h2>
+          <p className="text-[#555c62] text-base max-w-[720px]">Meet Nethradhama&apos;s leadership and specialist ophthalmologists before choosing your doctor and branch.</p>
         </div>
         <TeamButton />
       </div>
