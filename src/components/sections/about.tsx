@@ -71,7 +71,7 @@ export function About() {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const content = tabContent[active];
   return (
-    <section className="bg-cream pt-13.75 pb-20 px-[var(--page-gutter)] scroll-mt-6 max-narrow:pt-8 max-narrow:pb-12" id="about">
+    <section className="bg-cream pt-13.75 pb-20 px-[var(--page-gutter)] scroll-mt-6 max-narrow:pt-8 max-narrow:pb-8" id="about">
       <AboutTabsBar active={active} setActive={setActive} base={base} refs={refs} />
       <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${active}`}>
         <div className="grid grid-cols-[1.15fr_1fr] gap-16.25 mt-16.25 items-center max-tablet:grid-cols-1 max-tablet:mt-10 max-narrow:mt-8 max-narrow:gap-9">

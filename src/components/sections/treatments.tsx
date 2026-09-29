@@ -17,7 +17,7 @@ const treatments: [string, string, string, string][] = [
 
 export function Treatments() {
   return (
-    <section className="py-18 px-[var(--page-gutter)] scroll-mt-6" id="treatments">
+    <section className="lg:py-18 py-10 max-narrow:pb-4 px-[var(--page-gutter)] scroll-mt-6" id="treatments">
       <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
         <div className="min-w-0">
           <Eyebrow className="max-tablet:mb-5">Specialist services</Eyebrow>
@@ -25,10 +25,10 @@ export function Treatments() {
         </div>
         <InfoButton className={`${arrowButtonClass(false)} shrink-0 whitespace-nowrap`} title="Explore our treatments" content={<DetailDirectory>{treatments.map(([, title, description]) => <DetailArticle title={title} key={title}><p>{description}</p><BookingLink className={outlineButtonClass} treatment={title}>Enquire about {title}</BookingLink></DetailArticle>)}</DetailDirectory>}>View all treatments <b>→</b></InfoButton>
       </div>
-      <div className="grid grid-cols-3 gap-4.5 mt-11.5 max-tablet:grid-cols-2 max-narrow:grid-cols-1 max-narrow:mt-7">
+      <div className="grid grid-cols-3 gap-4.5 mt-11.5 max-tablet:grid-cols-2 max-narrow:mt-7 max-narrow:grid-flow-col max-narrow:grid-cols-none max-narrow:auto-cols-[100%] max-narrow:items-start max-narrow:overflow-x-auto max-narrow:overscroll-x-contain max-narrow:snap-x max-narrow:snap-mandatory max-narrow:pb-1 max-narrow:pr-0 max-narrow:[scrollbar-width:none] max-narrow:[&::-webkit-scrollbar]:hidden" role="region" aria-label="Specialist services. Swipe horizontally to view more treatments.">
         {treatments.map(([num, title, desc, icon], index) => (
           <BookingLink
-            className="group block relative p-5.75 border border-[#dbe3ed] rounded-[18px] bg-white shadow-[0_8px_20px_#082c4705] transition-[transform,background-color,color,border-color] duration-200 focus-visible:bg-navy focus-visible:text-white focus-visible:border-navy [@media(hover:hover)]:hover:bg-navy [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:border-navy [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_14px_26px_#00244325] motion-reduce:transition-none"
+            className="group block relative p-5.75 border border-[#dbe3ed] rounded-[18px] bg-white shadow-[0_8px_20px_#082c4705] transition-[transform,background-color,color,border-color] duration-200 focus-visible:bg-navy focus-visible:text-white focus-visible:border-navy [@media(hover:hover)]:hover:bg-navy [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:border-navy [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_14px_26px_#00244325] motion-reduce:transition-none max-narrow:snap-start max-narrow:snap-always"
             treatment={title}
             key={title}
           >

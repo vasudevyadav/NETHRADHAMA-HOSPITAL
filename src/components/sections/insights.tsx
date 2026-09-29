@@ -11,7 +11,7 @@ const articles: [string, string, string][] = [
 
 export function Insights() {
   return (
-    <section className="py-18 px-[var(--page-gutter)] bg-white scroll-mt-6" id="insights">
+    <section className="lg:py-18 py-10 px-[var(--page-gutter)] bg-white scroll-mt-6" id="insights">
       <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
         <div className="min-w-0">
           <Eyebrow className="max-tablet:mb-5">Patient guides</Eyebrow>
@@ -24,7 +24,7 @@ export function Insights() {
           content={<DetailDirectory>{articles.map(([title]) => <article key={title} className="p-5 border border-[#dbe3ed] rounded-2xl"><h3 className="text-xl mb-2">{title}</h3><ArticleButton className={outlineButtonClass} title={title}>Open article preview →</ArticleButton></article>)}</DetailDirectory>}
         >View all articles →</InfoButton>
       </div>
-      <div className="grid grid-cols-3 gap-10.5 mt-7 max-tablet:gap-4.5 max-narrow:grid-cols-1 min-[621px]:max-tablet:grid-cols-2">
+      <div className="mobile-card-scroll grid grid-cols-3 gap-10.5 mt-7 max-tablet:gap-4.5 max-narrow:grid-cols-1 min-[621px]:max-tablet:grid-cols-2" role="region" aria-label="Patient guides — swipe to explore" tabIndex={0}>
         {articles.map(([title, tag, image]) => (
           <article key={title} className="rounded-2xl border border-[#e9e4e0] shadow-[0_12px_24px_#00244308] overflow-hidden transition-transform duration-200 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_14px_28px_#00244314] motion-reduce:transition-none">
             <div style={{ backgroundImage: `url(${image})` }} className="h-56.25 bg-center bg-cover max-tablet:h-55" />

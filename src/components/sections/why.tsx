@@ -39,7 +39,7 @@ export function Why() {
     try { await video.current.play(); setPlaying(true); } catch { video.current.controls = true; }
   };
   return (
-    <section className="relative bg-cream pb-17.5">
+    <section className="relative bg-cream lg:pb-14 pb-4">
       <div className="relative grid grid-cols-2 min-h-[485px] bg-navy text-white max-tablet:grid-cols-1">
         <div className="relative min-h-[485px] overflow-hidden bg-black max-narrow:min-h-[340px]">
           <video ref={video} className="absolute inset-0 h-full w-full object-cover" poster="/images/hero.webp" preload="metadata" playsInline controls={playing} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}>
