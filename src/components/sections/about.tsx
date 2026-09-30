@@ -114,7 +114,7 @@ export function About() {
               ))}
             </div>
           </div>
-          <Image className="block w-full h-auto self-center object-contain max-tablet:min-h-0 max-tablet:w-[min(100%,580px)] max-tablet:justify-self-center max-narrow:max-w-[410px] max-narrow:mx-auto" src="/Doctor%20visual.png" alt="Prof. Dr. Sri Ganesh, Chairman and Managing Director" width={2380} height={2376} sizes="(max-width: 900px) 100vw, 45vw" />
+          <Image className="block w-full h-auto self-center justify-self-end object-contain max-tablet:min-h-0 max-tablet:w-[min(100%,580px)] max-tablet:ml-auto max-narrow:max-w-[410px] max-narrow:justify-self-center max-narrow:mx-auto" src="/Doctor-visual-1.webp" alt="Prof. Dr. Sri Ganesh, Chairman and Managing Director" width={1659} height={1902} sizes="(max-width: 900px) 100vw, 45vw" />
         </div>
       </div>
     </section>
