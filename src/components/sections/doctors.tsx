@@ -71,8 +71,12 @@ export function Doctors() {
       <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
         <div className="min-w-0">
           <Eyebrow className="max-tablet:mb-5">Meet the ophthalmologists</Eyebrow>
-          <h2 className="mb-4">Know Your Doctor Before You Visit</h2>
-          <p className="text-[#555c62] text-base max-w-[720px]">Meet Nethradhama&apos;s leadership and specialist ophthalmologists before choosing your doctor and branch.</p>
+        
+            <h2 className="mb-2 text-[clamp(23px,3vw,38px)]">
+           Know Your Doctor
+            <span className="text-orange"> Before You Visit </span>
+          </h2>
+          {/* <p className="text-[#555c62] text-base max-w-[720px]">Meet Nethradhama&apos;s leadership and specialist ophthalmologists before choosing your doctor and branch.</p> */}
         </div>
         <TeamButton />
       </div>

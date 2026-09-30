@@ -80,7 +80,7 @@ export function Appointment() {
         <Eyebrow>Appointments</Eyebrow>
         <h2 className="text-[clamp(28px,2.85vw,40px)]">Book With the Eye Specialist<br />In a Few Simple Steps.</h2>
         <p className="text-base text-[#dbe4ec] max-w-[530px] max-tablet:max-w-none">Cataract, LASIK, retina, glaucoma, cornea or children&apos;s eye care. Choose the specialist, the branch and a time that suits you.</p>
-        <div className="flex gap-3.5 items-center mt-5 pt-4.5 border-t border-[#ffffff20] text-[#44caca]">ⓘ <span className="text-xs leading-[1.45] text-[#92a9bc]">Choose your preferences to prepare an enquiry. The care team will confirm availability and your appointment.</span></div>
+        {/* <div className="flex gap-3.5 items-center mt-5 pt-4.5 border-t border-[#ffffff20] text-[#44caca]">ⓘ <span className="text-xs leading-[1.45] text-[#92a9bc]">Choose your preferences to prepare an enquiry. The care team will confirm availability and your appointment.</span></div> */}
       </div>
       <AppointmentForm />
     </section>

@@ -21,7 +21,7 @@ const reasons = [
   [icons.plus, "NABH Accredited", "First eye hospital in India to receive NABH accreditation in 2008."],
   [icons.equipment, "Vision Correction Options", "LASIK, SMILE Pro, PRK and more, matched to your eyes."],
   [icons.phone, "24/7 Emergency Care", "For chemical splashes, injuries or sudden loss of vision."],
-  [icons.person, "Cashless Insurance Support", "Cashless and reimbursement claims for eligible policies, subject to insurer or TPA approval."],
+  [icons.person, "Cashless Insurance Support", "Reimbursement claims for eligible policies, subject to insurer/TPA approval. "],
 ];
 
 const stats = [
@@ -53,10 +53,10 @@ export function Why() {
           <p className="mb-5 flex items-center gap-3 text-[14px] font-bold uppercase tracking-[.08em] text-orange"><span className="h-0.5 w-5 bg-orange" /> Why Nethradhama</p>
           <h2 className="mb-4 text-[clamp(30px,3vw,43px)] leading-[1.15]">Why We Are The Best Eye<br />Hospital In Bangalore?</h2>
           <p className="mb-6 max-w-[620px] text-[16px] leading-[1.7] text-[#c4d2df]">Accreditation, home-grown innovation, and a genuine choice of technology—these are the reasons patients trust Nethradhama for cataract, LASIK and every stage of eye care in between.</p>
-          <div className="grid grid-cols-2 gap-x-10 gap-y-6 max-narrow:grid-cols-1">
+          <div className="grid grid-cols-2 gap-x-10 gap-y-6 max-narrow:grid-cols-1 mb-8">
             {reasons.map(([icon, title, copy]) => <article key={String(title)} className="grid grid-cols-[24px_1fr] gap-x-3">
               <span className="text-white">{icon}</span><b className="text-[17px]">{title}</b>
-              <p className="col-start-2 mt-2 text-[15px] leading-[1.55] text-[#c3d1de] lg:mb-0 mb-6">{copy}</p>
+              <p className="col-start-2 mt-2 text-[13px] leading-[1.55] text-[#c3d1de] lg:mb-0 mb-6">{copy}</p>
             </article>)}
           </div>
         </div>

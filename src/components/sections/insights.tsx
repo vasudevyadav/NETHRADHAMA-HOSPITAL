@@ -15,7 +15,12 @@ export function Insights() {
       <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
         <div className="min-w-0">
           <Eyebrow className="max-tablet:mb-5">Patient guides</Eyebrow>
-          <h2 className="mb-4">Latest Eye Health Resources to Keep You Informed.</h2>
+        
+            <h2 className="mb-2 text-[clamp(23px,3vw,38px)]">
+          Latest Eye Health Resources
+            <span className="text-orange"> to Keep You Informed. </span>
+          </h2>
+
           <p className="text-[#555c62] text-base max-w-[720px]">Articles on eye symptoms, conditions, eye treatments and recovery, reviewed by Nethradhama ophthalmologists.</p>
         </div>
         <InfoButton
