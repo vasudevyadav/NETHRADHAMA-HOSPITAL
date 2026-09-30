@@ -42,7 +42,7 @@ const tabContent = [
 
 function AboutTabsBar({ active, setActive, base, refs }: { active: number; setActive: (index: number) => void; base: string; refs: React.MutableRefObject<(HTMLButtonElement | null)[]> }) {
   return (
-    <div className="flex justify-between max-w-[600px] border-b border-[#292929] max-narrow:flex-wrap" role="tablist" aria-label="About Nethradhama">
+    <div className="flex max-w-[600px] overflow-x-auto border-b border-[#292929] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label="About Nethradhama">
       {tabLabels.map((tab, index) => (
         <button
           type="button"
@@ -58,7 +58,7 @@ function AboutTabsBar({ active, setActive, base, refs }: { active: number; setAc
             const next = event.key === "ArrowRight" ? (index + 1) % tabLabels.length : event.key === "ArrowLeft" ? (index + tabLabels.length - 1) % tabLabels.length : event.key === "Home" ? 0 : event.key === "End" ? tabLabels.length - 1 : null;
             if (next === null) return; event.preventDefault(); setActive(next); refs.current[next]?.focus();
           }}
-          className="text-[21px] px-[35px] pb-5 font-normal border-0 border-b-4 border-transparent bg-transparent text-navy cursor-pointer aria-selected:border-orange aria-selected:text-orange aria-selected:font-bold first:pl-0 first:pr-16.5 max-narrow:text-base max-narrow:px-2"
+          className="min-w-[33.333%] shrink-0 whitespace-nowrap border-0 border-b-4 border-transparent bg-transparent px-7 pb-5 text-[21px] font-normal text-navy cursor-pointer aria-selected:border-orange aria-selected:text-orange aria-selected:font-bold first:pl-0 max-narrow:min-w-auto max-narrow:flex-1 max-narrow:px-3 max-narrow:pb-3.5 max-narrow:text-[15px]"
         >{tab}</button>
       ))}
     </div>
@@ -71,25 +71,25 @@ export function About() {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const content = tabContent[active];
   return (
-    <section className="bg-cream pt-13.75 pb-20 px-[var(--page-gutter)] scroll-mt-6" id="about">
+    <section className="bg-cream pt-13.75 pb-20 px-[var(--page-gutter)] scroll-mt-6 max-narrow:pt-8 max-narrow:pb-8" id="about">
       <AboutTabsBar active={active} setActive={setActive} base={base} refs={refs} />
-      <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${active}`} tabIndex={0}>
-        <div className="grid grid-cols-[1.15fr_1fr] gap-16.25 mt-16.25 items-center max-tablet:grid-cols-1 max-tablet:mt-10">
+      <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${active}`}>
+        <div className="grid grid-cols-[1.15fr_1fr] gap-16.25 mt-16.25 items-center max-tablet:grid-cols-1 max-tablet:mt-10 max-narrow:mt-8 max-narrow:gap-9">
           <div key={active} className="min-w-0 animate-slide-appear">
             <Eyebrow className="tracking-normal!" dash={false}>{content.eyebrow}</Eyebrow>
-            <h2 className="text-[clamp(34px,3vw,44px)] mb-6.5">{content.heading}</h2>
+            <h2 className="text-[clamp(23px,3vw,44px)] lg:mb-6.5 mb-4">{content.heading}</h2>
             <p className="text-base text-[#353535] leading-[1.85]">{content.description}</p>
             <InfoButton className={`${arrowButtonClass(false)} mt-8`} title={content.dialogTitle} content={<><p>{content.dialogCopy}</p><BookingLink className={outlineButtonClass}>Plan your visit →</BookingLink></>}>{content.button}</InfoButton>
-            <div className="flex gap-10 mt-11 max-wide:gap-5 max-narrow:gap-5.5 max-narrow:flex-wrap">
+            <div className="flex gap-10 mt-11 max-wide:gap-5 max-narrow:grid max-narrow:grid-cols-2 max-narrow:gap-4 max-narrow:mt-8">
               {content.stats.map(([value, suffix, label, icon]) => (
-                <span className="flex items-center gap-4.5" key={label}>
-                  <b className="flex items-center justify-center bg-navy text-white rounded-full w-18 h-18 shrink-0 text-[28px] max-wide:w-13.5 max-wide:h-13.5">{icon}</b>
-                  <strong className="text-xl whitespace-nowrap max-wide:text-lg max-narrow:text-lg"><CountUp value={value} suffix={suffix} /><small className="block font-normal text-[17px] mt-2 max-wide:text-sm">{label}</small></strong>
+                <span className="flex min-w-0 items-center gap-4.5 max-narrow:gap-2.5" key={label}>
+                  <b className="flex items-center justify-center bg-navy text-white rounded-full w-18 h-18 shrink-0 text-[28px] max-wide:w-13.5 max-wide:h-13.5 max-narrow:w-11 max-narrow:h-11 max-narrow:text-lg">{icon}</b>
+                  <strong className="text-xl whitespace-nowrap max-wide:text-lg max-narrow:text-[15px]"><CountUp value={value} suffix={suffix} /><small className="block whitespace-normal font-normal text-[17px] mt-2 max-wide:text-sm max-narrow:mt-1 max-narrow:text-[11px] max-narrow:leading-[1.25]">{label}</small></strong>
                 </span>
               ))}
             </div>
           </div>
-          <Image className="block w-full h-auto self-center object-contain max-tablet:min-h-0 max-tablet:w-[min(100%,580px)] max-tablet:justify-self-center max-narrow:max-w-[520px] max-narrow:mx-auto" src="/Doctor%20visual.png" alt="Prof. Dr. Sri Ganesh, Chairman and Managing Director" width={2380} height={2376} sizes="(max-width: 900px) 100vw, 45vw" />
+          <Image className="block w-full h-auto self-center object-contain max-tablet:min-h-0 max-tablet:w-[min(100%,580px)] max-tablet:justify-self-center max-narrow:max-w-[410px] max-narrow:mx-auto" src="/Doctor%20visual.png" alt="Prof. Dr. Sri Ganesh, Chairman and Managing Director" width={2380} height={2376} sizes="(max-width: 900px) 100vw, 45vw" />
         </div>
       </div>
     </section>

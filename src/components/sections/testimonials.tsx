@@ -29,7 +29,7 @@ export function Testimonials() {
     motion.addEventListener("change", updateMotion);
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .2 });
     if (container.current) observer.observe(container.current);
-    const media = matchMedia("(max-width: 900px)");
+    const media = matchMedia("(width < 900px)");
     const update = () => setMobile(media.matches);
     update(); media.addEventListener("change", update);
     const visibility = () => setVisible(!document.hidden);
@@ -43,7 +43,7 @@ export function Testimonials() {
   }, [autoplay, reducedMotion, hovered, focused, visible, inView]);
   const move = (direction: number) => { setAutoplay(false); setActive((current) => (current + direction + stories.length) % stories.length); };
   return (
-    <section className="pt-19 pb-23.75 px-[var(--page-gutter)] bg-navy text-white scroll-mt-6" id="stories">
+    <section className="lg:pt-19 pt-10 lg:pb-23 pb-12 px-[var(--page-gutter)] bg-navy text-white scroll-mt-6" id="stories">
       <div
         ref={container}
         className="[&_.stories-grid]:touch-pan-y"
@@ -64,7 +64,7 @@ export function Testimonials() {
           </div>
         </div>
         <div
-          className="stories-grid grid grid-cols-3 gap-5 mt-10.5 min-[621px]:max-tablet:grid-cols-1 min-[621px]:max-tablet:max-w-[600px] min-[621px]:max-tablet:mx-auto max-narrow:min-h-[465px] max-narrow:mt-7"
+          className="stories-grid grid grid-cols-3 gap-5 mt-10.5 max-tablet:grid-cols-1 max-tablet:max-w-[600px] max-tablet:mx-auto max-narrow:min-h-[420px] max-narrow:mt-7"
           onTouchStart={(event) => { touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
           onTouchCancel={() => { touchStart.current = null; }}
           onTouchEnd={(event) => { if (!touchStart.current) return; const dx = event.changedTouches[0].clientX - touchStart.current.x; const dy = event.changedTouches[0].clientY - touchStart.current.y; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1); touchStart.current = null; }}
@@ -80,7 +80,7 @@ export function Testimonials() {
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${stories.length}: ${story.name}`}
-                className={`animate-slide-appear flex flex-col min-h-[410px] p-7 rounded-[18px] text-ink max-narrow:p-6.5 max-narrow:min-h-[340px] ${hidden ? "hidden" : ""} ${story.video ? "relative border-3 border-white bg-[url('/images/patient-story.webp')] bg-center bg-cover max-narrow:bg-contain max-narrow:bg-no-repeat max-narrow:bg-navy-deep max-narrow:min-h-[420px]" : "bg-white"}`}
+                className={`animate-slide-appear motion-reduce:animate-none flex flex-col min-h-[410px] p-7 rounded-[18px] text-ink max-narrow:p-6.5 max-narrow:min-h-[340px] ${hidden ? "hidden" : ""} ${story.video ? "relative border-3 border-white bg-[url('/images/patient-story.webp')] bg-center bg-cover max-narrow:bg-contain max-narrow:bg-no-repeat max-narrow:bg-navy-deep max-narrow:min-h-[420px]" : "bg-white"}`}
               >
                 {story.video ? (
                   <button type="button" className="block absolute inset-0 w-full border-0 rounded-[inherit] bg-transparent cursor-pointer [@media(hover:hover)]:hover:bg-[#ffffff10]" aria-label="Open Priya's video preview" onClick={() => open({ title: "Priya S. — video preview", content: <><Image className="block mx-auto mb-5 w-auto h-[min(45dvh,380px)] max-w-full object-contain rounded-[14px]" src="/images/patient-story.webp" alt="Priya's patient story preview" width={538} height={568} /><p>The testimonial video is not available yet. This is the supplied preview image.</p></> })}>
@@ -102,7 +102,12 @@ export function Testimonials() {
             );
           })}
         </div>
-        <span className="sr-only" aria-live="polite">Showing testimonial {active + 1} of {stories.length}</span>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+          <span className="text-sm text-white/75" aria-live={autoplay ? "off" : "polite"}>Showing testimonial {active + 1} of {stories.length}</span>
+          <button type="button" aria-pressed={autoplay && !reducedMotion} disabled={reducedMotion} onClick={() => setAutoplay((playing) => !playing)} className="rounded-full border border-white/50 px-4 py-2 text-sm hover:bg-white/10 disabled:opacity-50 disabled:cursor-default">
+            {autoplay && !reducedMotion ? "Pause slideshow" : "Play slideshow"}
+          </button>
+        </div>
       </div>
     </section>
   );

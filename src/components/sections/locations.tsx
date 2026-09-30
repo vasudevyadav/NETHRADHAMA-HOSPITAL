@@ -16,7 +16,7 @@ export function Locations() {
   const [filter, setFilter] = useState("All");
   const filtered = filter === "Bengaluru" ? locations.slice(0, 4) : filter === "Other cities" ? locations.slice(4) : locations;
   return (
-    <section className="py-18 px-[var(--page-gutter)] scroll-mt-6" id="locations">
+    <section className="lg:py-18 py-8 px-[var(--page-gutter)] scroll-mt-6" id="locations">
       <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
         <div className="min-w-0">
           <Eyebrow className="max-tablet:mb-5">Our hospitals</Eyebrow>
@@ -36,7 +36,7 @@ export function Locations() {
         </div>
       </div>
       <p className="sr-only" role="status">{filtered.length} hospitals shown for {filter}.</p>
-      <div className="grid grid-cols-2 gap-6 mt-7.5 max-narrow:grid-cols-1">
+      <div key={filter} className="mobile-card-scroll grid grid-cols-2 gap-6 mt-7.5 max-narrow:grid-cols-1" role="region" aria-label="Hospital cards — swipe to explore" tabIndex={0}>
         {filtered.map(([tag, title, address, hours, image]) => (
           <article className="grid grid-cols-[.85fr_1.15fr] border border-[#e1e6ed] rounded-[22px] bg-white overflow-hidden transition-transform duration-200 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_14px_28px_#00244314] motion-reduce:transition-none max-tablet:grid-cols-1" key={title}>
             <div role="img" aria-label={`Nethradhama ${title} hospital`} style={{ backgroundImage: `url(${image})` }} className="min-h-[215px] bg-cover bg-center max-tablet:min-h-[220px] max-narrow:min-h-60" />

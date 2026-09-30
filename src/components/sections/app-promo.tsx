@@ -4,10 +4,10 @@ import { AppDetailsButton } from "@/components/shared/interaction-provider";
 
 export function AppPromo() {
   return (
-    <section className="grid grid-cols-2 gap-13.75 items-center bg-navy text-white py-16.25 px-[var(--page-gutter)] scroll-mt-6 max-tablet:grid-cols-1 max-tablet:gap-7.5" id="app">
+    <section className="grid grid-cols-2 gap-13.75 items-center bg-navy text-white lg:py-16.25 py-10 px-[var(--page-gutter)] scroll-mt-6 max-tablet:grid-cols-1 max-tablet:gap-7.5" id="app">
       <div>
         <Eyebrow>Eye care at your fingertips</Eyebrow>
-        <h2 className="text-[clamp(32px,3vw,42px)] max-narrow:text-[34px]">From Appointment to Reports,<br />All In One Place</h2>
+        <h2 className="text-[clamp(32px,3vw,42px)] max-narrow:text-[26px]">From Appointment to Reports,<br />All In One Place</h2>
         <p className="text-[#b7c9da] text-base leading-[1.75]">Book your eye care appointment, view your reports and manage your visits, all through our mobile application.</p>
         <AppDetailsButton className="inline-block px-6 py-4 rounded-[35px] bg-white text-[#3a3a3a] text-base mt-2.5 [@media(hover:hover)]:hover:bg-[#eaf1f6] [@media(hover:hover)]:hover:-translate-y-0.5 transition-transform duration-200 motion-reduce:transition-none">Learn about the app &nbsp; →</AppDetailsButton>
         <h3 className="mt-8 mb-3.5 text-[19px]">DOWNLOAD THE APP</h3>

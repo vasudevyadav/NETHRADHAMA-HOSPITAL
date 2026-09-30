@@ -41,3 +41,31 @@
     @apply outline outline-3 outline-orange outline-offset-4;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Match the services swipe layout while retaining desktop grids. */
+@media (width < 620px) {
+  .mobile-card-scroll {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    align-items: start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-block: 8px 16px;
+    padding-inline: 0;
+  }
+  .mobile-card-scroll > article {
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}

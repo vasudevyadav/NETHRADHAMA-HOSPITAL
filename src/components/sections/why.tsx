@@ -39,7 +39,7 @@ export function Why() {
     try { await video.current.play(); setPlaying(true); } catch { video.current.controls = true; }
   };
   return (
-    <section className="relative bg-cream pb-17.5">
+    <section className="relative bg-cream lg:pb-14 pb-4">
       <div className="relative grid grid-cols-2 min-h-[485px] bg-navy text-white max-tablet:grid-cols-1">
         <div className="relative min-h-[485px] overflow-hidden bg-black max-narrow:min-h-[340px]">
           <video ref={video} className="absolute inset-0 h-full w-full object-cover" poster="/images/hero.webp" preload="metadata" playsInline controls={playing} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}>
@@ -56,14 +56,14 @@ export function Why() {
           <div className="grid grid-cols-2 gap-x-10 gap-y-6 max-narrow:grid-cols-1">
             {reasons.map(([icon, title, copy]) => <article key={String(title)} className="grid grid-cols-[24px_1fr] gap-x-3">
               <span className="text-white">{icon}</span><b className="text-[17px]">{title}</b>
-              <p className="col-start-2 mb-0 mt-2 text-[15px] leading-[1.55] text-[#c3d1de]">{copy}</p>
+              <p className="col-start-2 mt-2 text-[15px] leading-[1.55] text-[#c3d1de] lg:mb-0 mb-6">{copy}</p>
             </article>)}
           </div>
         </div>
       </div>
-      <div className="relative z-2 mx-auto -mt-12 grid w-[min(1060px,calc(100%-48px))] grid-cols-4 rounded-[18px] bg-orange px-7 py-7 text-white shadow-[0_14px_30px_#172c3f25] max-tablet:grid-cols-2 max-narrow:w-[calc(100%-40px)] max-narrow:grid-cols-1 max-narrow:gap-5">
-        {stats.map(([icon, value, label]) => <div className="flex items-center justify-center gap-5 border-r border-[#ffffff45] last:border-0 max-tablet:border-0" key={String(label)}>
-          <span className="grid shrink-0 place-items-center">{icon}</span><strong className="text-[35px] leading-none">{value}<small className="mt-1.5 block text-[13px] font-normal">{label}</small></strong>
+      <div className="relative z-2 mx-auto -mt-12 grid w-[min(1060px,calc(100%-48px))] grid-cols-4 rounded-[18px] bg-orange px-7 py-7 text-white shadow-[0_14px_30px_#172c3f25] max-tablet:grid-cols-2 max-narrow:w-[calc(100%-40px)] max-narrow:gap-0 max-narrow:px-3 max-narrow:py-4">
+        {stats.map(([icon, value, label]) => <div className="flex items-center justify-center gap-5 border-r border-[#ffffff45] last:border-0 max-tablet:border-0 max-narrow:min-w-0 max-narrow:justify-start max-narrow:gap-2.5 max-narrow:px-2 max-narrow:py-3" key={String(label)}>
+          <span className="grid shrink-0 place-items-center max-narrow:[&_svg]:h-8 max-narrow:[&_svg]:w-8">{icon}</span><strong className="text-[35px] leading-none max-narrow:text-[27px]">{value}<small className="mt-1.5 block text-[13px] font-normal max-narrow:text-[10px] max-narrow:leading-[1.2]">{label}</small></strong>
         </div>)}
       </div>
     </section>
