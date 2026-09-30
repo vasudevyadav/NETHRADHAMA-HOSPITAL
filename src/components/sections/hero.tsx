@@ -29,7 +29,7 @@ export function Hero() {
         </p>
         <p className="max-w-[680px] text-[15px]  font-medium text-[#294563]">
           {" "}
-          8 60+ National &amp; International Awards.
+         60+ National &amp; International Awards.
         </p>
 
         <ArrowButton light href="#appointment" className="mt-7 w-fit">
