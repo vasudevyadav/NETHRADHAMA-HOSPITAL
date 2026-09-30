@@ -77,7 +77,7 @@ export function About() {
         <div className="grid grid-cols-[1.15fr_1fr] gap-16.25 mt-16.25 items-center max-tablet:grid-cols-1 max-tablet:mt-10 max-narrow:mt-8 max-narrow:gap-9">
           <div key={active} className="min-w-0 animate-slide-appear">
             <Eyebrow className="tracking-normal!" dash={false}>{content.eyebrow}</Eyebrow>
-            <h2 className="text-[clamp(34px,3vw,44px)] mb-6.5">{content.heading}</h2>
+            <h2 className="text-[clamp(23px,3vw,44px)] lg:mb-6.5 mb-4">{content.heading}</h2>
             <p className="text-base text-[#353535] leading-[1.85]">{content.description}</p>
             <InfoButton className={`${arrowButtonClass(false)} mt-8`} title={content.dialogTitle} content={<><p>{content.dialogCopy}</p><BookingLink className={outlineButtonClass}>Plan your visit →</BookingLink></>}>{content.button}</InfoButton>
             <div className="flex gap-10 mt-11 max-wide:gap-5 max-narrow:grid max-narrow:grid-cols-2 max-narrow:gap-4 max-narrow:mt-8">

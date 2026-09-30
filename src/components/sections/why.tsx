@@ -56,7 +56,7 @@ export function Why() {
           <div className="grid grid-cols-2 gap-x-10 gap-y-6 max-narrow:grid-cols-1">
             {reasons.map(([icon, title, copy]) => <article key={String(title)} className="grid grid-cols-[24px_1fr] gap-x-3">
               <span className="text-white">{icon}</span><b className="text-[17px]">{title}</b>
-              <p className="col-start-2 mb-0 mt-2 text-[15px] leading-[1.55] text-[#c3d1de]">{copy}</p>
+              <p className="col-start-2 mt-2 text-[15px] leading-[1.55] text-[#c3d1de] lg:mb-0 mb-6">{copy}</p>
             </article>)}
           </div>
         </div>

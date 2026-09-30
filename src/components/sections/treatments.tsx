@@ -18,7 +18,7 @@ const treatments: [string, string, string, string][] = [
 export function Treatments() {
   return (
     <section className="lg:py-18 py-10 max-narrow:pb-4 px-[var(--page-gutter)] scroll-mt-6" id="treatments">
-      <div className="flex justify-between items-center gap-7.5 max-tablet:flex-wrap">
+      <div className="flex justify-between items-center lg:gap-7.5 gap-4 max-tablet:flex-wrap">
         <div className="min-w-0">
           <Eyebrow className="max-tablet:mb-5">Specialist services</Eyebrow>
           <h2 className="mb-4">Eye Treatments For Adults &amp; Children</h2>

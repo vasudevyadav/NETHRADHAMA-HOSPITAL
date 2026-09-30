@@ -60,7 +60,7 @@ function FaqAccordion() {
 
 export function Faq() {
   return (
-    <section className="grid grid-cols-[.74fr_1.26fr] gap-12 bg-[#f3e7e1] pt-19 pb-21.25 px-[var(--page-gutter)] scroll-mt-6 max-wide:gap-7.5 max-tablet:grid-cols-1" id="faq">
+    <section className="grid grid-cols-[.74fr_1.26fr] gap-12 bg-[#f3e7e1] lg:pt-19 pt-12 pb-12 lg:pb-21.25 px-[var(--page-gutter)] scroll-mt-6 max-wide:gap-7.5 max-tablet:grid-cols-1" id="faq">
       <div className="max-tablet:max-w-[600px]">
         <Eyebrow>Frequently asked questions</Eyebrow>
         <h2 className="text-[clamp(32px,3vw,44px)] leading-[1.25] mb-7.5">What Patients Actually<br />Need To Know</h2>
