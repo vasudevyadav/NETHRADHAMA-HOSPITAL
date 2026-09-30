@@ -50,7 +50,7 @@ export function Why() {
           </button>}
         </div>
         <div className="relative z-1 -ml-16 flex flex-col justify-center bg-navy px-[clamp(70px,8vw,125px)] py-12 [clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)] max-tablet:ml-0 max-tablet:[clip-path:none] max-tablet:px-[var(--page-gutter)] max-narrow:px-5">
-          <p className="mb-5 flex items-center gap-3 text-[14px] font-bold uppercase tracking-[.08em] text-orange"><span className="h-0.5 w-5 bg-orange" /> Why Nethradhama</p>
+          <p className="mb-5 flex items-center gap-3 text-base font-bold uppercase tracking-[.08em] text-orange"><span className="h-0.5 w-5 bg-orange" /> Why Nethradhama</p>
           <h2 className="mb-4 text-[clamp(30px,3vw,43px)] leading-[1.15]">Why We Are The Best Eye<br />Hospital In Bangalore?</h2>
           <p className="mb-6 max-w-[620px] text-[16px] leading-[1.7] text-[#c4d2df]">Accreditation, home-grown innovation, and a genuine choice of technology—these are the reasons patients trust Nethradhama for cataract, LASIK and every stage of eye care in between.</p>
           <div className="grid grid-cols-2 gap-x-10 gap-y-6 max-narrow:grid-cols-1 mb-8">
