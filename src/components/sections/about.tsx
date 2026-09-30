@@ -233,7 +233,7 @@ export function About() {
             >
               {content.button}
             </InfoButton>
-            <div className="flex flex-wrap gap-5 mt-11 max-narrow:flex-col max-narrow:gap-3 max-narrow:mt-8">
+            <div className="flex flex-wrap gap-8 mt-11 max-narrow:flex-col max-narrow:gap-3 max-narrow:mt-8">
               {content.stats.map(([value, suffix, label, icon]) => (
                 <span
                   className="flex w-fit min-w-0 min-h-23 items-center gap-4 rounded-xl bg-navy p-2.5 pr-5 text-white max-wide:gap-3 max-narrow:w-full max-narrow:min-h-20 max-narrow:p-2"

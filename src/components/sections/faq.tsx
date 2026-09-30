@@ -135,7 +135,7 @@ export function Faq() {
             />
             <div className="flex flex-col gap-2.5">
               <b className="text-lg leading-[1.3] text-orange max-narrow:text-[17px]">
-                Cashless Insurance · 30+ Insurers
+                Cashless Insurance
               </b>
 
               <b className="text-lg leading-[1.3]  max-narrow:text-[17px]">
