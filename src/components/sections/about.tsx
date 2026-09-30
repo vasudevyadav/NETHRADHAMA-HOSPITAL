@@ -40,6 +40,29 @@ const tabContent = [
   },
 ];
 
+function StatIcon({ label, fallback }: { label: string; fallback: string }) {
+  if (label === "Cataract Surgeries") {
+    return (
+      <svg aria-hidden="true" className="h-9 w-9 max-narrow:h-7 max-narrow:w-7" viewBox="0 0 48 48" fill="none">
+        <path d="M5 27.5 9.5 15M43 27.5 38.5 15M19 28h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="12.5" cy="30" r="7.5" stroke="currentColor" strokeWidth="1.8" />
+        <circle cx="35.5" cy="30" r="7.5" stroke="currentColor" strokeWidth="1.8" />
+      </svg>
+    );
+  }
+
+  if (label === "Refractive Surgeries") {
+    return (
+      <svg aria-hidden="true" className="h-9 w-9 max-narrow:h-7 max-narrow:w-7" viewBox="0 0 48 48" fill="none">
+        <circle cx="22" cy="14" r="7" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M9 40v-5c0-8 5.5-13 13-13 4.2 0 7.8 1.6 10.1 4.5M30 35l4 4 8-9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
+  return <span aria-hidden="true">{fallback}</span>;
+}
+
 function AboutTabsBar({ active, setActive, base, refs }: { active: number; setActive: (index: number) => void; base: string; refs: React.MutableRefObject<(HTMLButtonElement | null)[]> }) {
   return (
     <div className="flex max-w-[600px] overflow-x-auto border-b border-[#292929] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label="About Nethradhama">
@@ -80,11 +103,13 @@ export function About() {
             <h2 className="text-[clamp(23px,3vw,44px)] lg:mb-6.5 mb-4">{content.heading}</h2>
             <p className="text-base text-[#353535] leading-[1.85]">{content.description}</p>
             <InfoButton className={`${arrowButtonClass(false)} mt-8`} title={content.dialogTitle} content={<><p>{content.dialogCopy}</p><BookingLink className={outlineButtonClass}>Plan your visit →</BookingLink></>}>{content.button}</InfoButton>
-            <div className="flex gap-10 mt-11 max-wide:gap-5 max-narrow:grid max-narrow:grid-cols-2 max-narrow:gap-4 max-narrow:mt-8">
+            <div className="flex flex-wrap gap-5 mt-11 max-narrow:flex-col max-narrow:gap-3 max-narrow:mt-8">
               {content.stats.map(([value, suffix, label, icon]) => (
-                <span className="flex min-w-0 items-center gap-4.5 max-narrow:gap-2.5" key={label}>
-                  <b className="flex items-center justify-center bg-navy text-white rounded-full w-18 h-18 shrink-0 text-[28px] max-wide:w-13.5 max-wide:h-13.5 max-narrow:w-11 max-narrow:h-11 max-narrow:text-lg">{icon}</b>
-                  <strong className="text-xl whitespace-nowrap max-wide:text-lg max-narrow:text-[15px]"><CountUp value={value} suffix={suffix} /><small className="block whitespace-normal font-normal text-[17px] mt-2 max-wide:text-sm max-narrow:mt-1 max-narrow:text-[11px] max-narrow:leading-[1.25]">{label}</small></strong>
+                <span className="flex w-fit min-w-0 min-h-23 items-center gap-4 rounded-xl bg-navy p-2.5 pr-5 text-white max-wide:gap-3 max-narrow:w-full max-narrow:min-h-20 max-narrow:p-2" key={label}>
+                  <span className="flex items-center justify-center bg-orange text-white rounded-full w-18 h-18 shrink-0 text-[28px] max-wide:w-15 max-wide:h-15 max-narrow:w-12 max-narrow:h-12 max-narrow:text-lg">
+                    <StatIcon label={label} fallback={icon} />
+                  </span>
+                  <strong className="text-xl whitespace-nowrap max-wide:text-lg max-narrow:text-[14px]"><CountUp value={value} suffix={suffix} /><small className="block whitespace-normal font-normal text-[17px] mt-2 max-wide:text-sm max-narrow:mt-1 max-narrow:text-[11px] max-narrow:leading-[1.25]">{label}</small></strong>
                 </span>
               ))}
             </div>
