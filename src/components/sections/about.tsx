@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
+import awardsImage from "../../../public/Nethradhama-Awards-Collage.png";
+import doctorImage from "../../../public/Doctor-visual-1.webp";
+import milestoneImage from "../../../public/Nethradhama-Hospital-Milestone-Arch.png";
 import { Eyebrow } from "@/components/shared/eyebrow";
 import { CountUp } from "@/components/shared/count-up";
 import {
@@ -12,6 +15,24 @@ import { arrowButtonClass } from "@/components/shared/arrow-button";
 import { outlineButtonClass } from "@/components/shared/outline-button";
 
 const tabLabels = ["About Us", "Milestones", "Awards"];
+
+const imagePlaceholder =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='%23f3ebe8'/%3E%3C/svg%3E";
+
+const tabImages = [
+  {
+    src: doctorImage,
+    alt: "Prof. Dr. Sri Ganesh, Chairman and Managing Director",
+  },
+  {
+    src: milestoneImage,
+    alt: "Nethradhama hospital milestone",
+  },
+  {
+    src: awardsImage,
+    alt: "Nethradhama awards and recognition collage",
+  },
+] as const;
 
 const tabContent = [
   {
@@ -253,12 +274,13 @@ export function About() {
             </div>
           </div>
           <Image
+            key={`about-image-${active}`}
             className="block w-full h-auto self-center justify-self-end object-contain max-tablet:min-h-0 max-tablet:w-[min(100%,580px)] max-tablet:ml-auto max-narrow:max-w-[410px] max-narrow:justify-self-center max-narrow:mx-auto"
-            src={active === 1 ? "/Nethradhama-Hospital-Milestone-Arch.png" : active === 2 ? "/Nethradhama-Awards-Collage.png" : "/Doctor-visual-1.webp"}
-            alt={active === 1 ? "Nethradhama hospital milestone" : active === 2 ? "Nethradhama awards and recognition collage" : "Prof. Dr. Sri Ganesh, Chairman and Managing Director"}
-            width={active === 0 ? 1659 : 1122}
-            height={active === 0 ? 1902 : 1402}
-            sizes="(max-width: 900px) 100vw, 45vw"
+            src={tabImages[active].src}
+            alt={tabImages[active].alt}
+            sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 48px), 45vw"
+            placeholder={imagePlaceholder}
+            loading={active === 0 ? "eager" : "lazy"}
           />
         </div>
       </div>
