@@ -1,20 +1,20 @@
 "use client";
 
 import { Eyebrow } from "@/components/shared/eyebrow";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { InfoButton, BookingLink, DetailDirectory, DetailArticle, useInteractions } from "@/components/shared/interaction-provider";
 import { arrowButtonClass } from "@/components/shared/arrow-button";
 
 const doctors = [
-  { name: "Prof. Dr. Sri Ganesh", role: "Chairman & MD · Phaco & Refractive Surgery · Inventor of GG Cystitome Maker", image: "/portrait.png", concern: "Cataract care" },
+  { name: "Prof. Dr. Sri Ganesh", role: "Chairman & MD · Phaco & Refractive Surgery · Inventor of GG Cystitome Maker", image: "/portrait.png", concern: "Cataract" },
   { name: "Dr. Suman Shree Ramaswamy", role: "CEO & Director · Anaesthesiology", image: "/portrait%20(1).png", concern: "I am not sure" },
-  { name: "Dr. Supriya Sriganesh", role: "Executive Director · Phaco & Refractive Surgery", image: "/portrait%20(2).png", concern: "LASIK & SMILE" },
+  { name: "Dr. Supriya Sriganesh", role: "Executive Director · Phaco & Refractive Surgery", image: "/portrait%20(2).png", concern: "LASIK & Refractive Surgery" },
 ];
 
 function DoctorDetails({ doctor }: { doctor: typeof doctors[number] }) {
   return <>
     <p>{doctor.role}</p>
-    <p>Choose your preferred hospital and consultation type to enquire about an appointment with {doctor.name}.</p>
+    <p>Choose your preferred branch and consultation type to enquire about an appointment with {doctor.name}.</p>
     <BookingLink className={arrowButtonClass(false)} doctor={doctor.name} treatment={doctor.concern}>Enquire about an appointment →</BookingLink>
   </>;
 }
@@ -33,6 +33,21 @@ function DoctorCards() {
     }
     setActive((current) => (current + direction + doctors.length) % doctors.length);
   };
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      const element = track.current;
+      if (matchMedia("(width < 620px)").matches && element) {
+        const card = element.firstElementChild as HTMLElement | null;
+        const step = (card?.offsetWidth ?? element.clientWidth) + parseFloat(getComputedStyle(element).columnGap);
+        const atEnd = element.scrollLeft + element.clientWidth >= element.scrollWidth - 2;
+        element.scrollTo({ left: atEnd ? 0 : element.scrollLeft + step, behavior: "smooth" });
+        return;
+      }
+      setActive((current) => (current + 1) % doctors.length);
+    }, 2000);
+    return () => clearInterval(timer);
+  }, []);
   return (
     <div role="region" aria-roledescription="carousel" aria-label="Nethradhama specialists" className="mt-7" onKeyDown={(event) => { if (event.altKey || event.ctrlKey || event.metaKey) return; if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); } if (event.key === "ArrowRight") { event.preventDefault(); move(1); } }}>
       <div ref={track} className="mobile-card-scroll grid grid-cols-3 gap-16.25 pr-6.25 max-wide:gap-8.75 max-tablet:gap-5 max-tablet:pr-0 max-narrow:grid-cols-1 max-narrow:gap-7 min-[621px]:max-tablet:gap-4">

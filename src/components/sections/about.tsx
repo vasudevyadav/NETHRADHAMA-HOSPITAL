@@ -236,10 +236,10 @@ export function About() {
             <div className="flex flex-wrap gap-8 mt-11 max-narrow:flex-col max-narrow:gap-3 max-narrow:mt-8">
               {content.stats.map(([value, suffix, label, icon]) => (
                 <span
-                  className="flex w-fit min-w-0 min-h-23 items-center gap-4 rounded-xl bg-navy p-2.5 pr-5 text-white max-wide:gap-3 max-narrow:w-full max-narrow:min-h-20 max-narrow:p-2"
+                  className="group flex w-fit min-w-0 min-h-23 items-center gap-4 rounded-xl bg-navy p-2.5 pr-5 text-white shadow-[0_8px_18px_#00244312] transition-[transform,box-shadow,background-color] duration-300 [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:bg-[#062344] [@media(hover:hover)]:hover:shadow-[0_16px_28px_#06234455] motion-reduce:transition-none max-wide:gap-3 max-narrow:w-full max-narrow:min-h-20 max-narrow:p-2"
                   key={label}
                 >
-                  <span className="flex items-center justify-center bg-orange text-white rounded-full lg:w-12 h-12 shrink-0 text-[28px] max-wide:w-12 max-wide:h-12 max-narrow:w-12 max-narrow:h-12 max-narrow:text-lg">
+                  <span className="flex items-center justify-center bg-orange text-white rounded-full lg:w-12 h-12 shrink-0 text-[28px] transition-[transform,background-color] duration-300 [@media(hover:hover)]:group-hover:scale-110 [@media(hover:hover)]:group-hover:-rotate-6 [@media(hover:hover)]:group-hover:bg-navy motion-reduce:transition-none max-wide:w-12 max-wide:h-12 max-narrow:w-12 max-narrow:h-12 max-narrow:text-lg">
                     <StatIcon label={label} fallback={icon} />
                   </span>
                   <strong className="text-xl whitespace-nowrap max-wide:text-lg max-narrow:text-[14px]">
@@ -254,10 +254,10 @@ export function About() {
           </div>
           <Image
             className="block w-full h-auto self-center justify-self-end object-contain max-tablet:min-h-0 max-tablet:w-[min(100%,580px)] max-tablet:ml-auto max-narrow:max-w-[410px] max-narrow:justify-self-center max-narrow:mx-auto"
-            src="/Doctor-visual-1.webp"
-            alt="Prof. Dr. Sri Ganesh, Chairman and Managing Director"
-            width={1659}
-            height={1902}
+            src={active === 1 ? "/Nethradhama-Hospital-Milestone-Arch.png" : active === 2 ? "/Nethradhama-Awards-Collage.png" : "/Doctor-visual-1.webp"}
+            alt={active === 1 ? "Nethradhama hospital milestone" : active === 2 ? "Nethradhama awards and recognition collage" : "Prof. Dr. Sri Ganesh, Chairman and Managing Director"}
+            width={active === 0 ? 1659 : 1122}
+            height={active === 0 ? 1902 : 1402}
             sizes="(max-width: 900px) 100vw, 45vw"
           />
         </div>

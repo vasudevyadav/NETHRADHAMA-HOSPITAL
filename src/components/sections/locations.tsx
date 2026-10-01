@@ -97,33 +97,33 @@ export function Locations() {
       >
         {filtered.map(([tag, title, address, hours, image]) => (
           <article
-            className="grid grid-cols-[.85fr_1.15fr] border border-[#e1e6ed] rounded-[22px] bg-white overflow-hidden transition-transform duration-200 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_14px_28px_#00244314] motion-reduce:transition-none max-tablet:grid-cols-1"
+            className="group grid grid-cols-[.85fr_1.15fr] border border-[#e1e6ed] rounded-[22px] bg-white overflow-hidden transition-[transform,box-shadow,border-color,background-color,color] duration-300 [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:border-[#062344] [@media(hover:hover)]:hover:bg-[#062344] [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:shadow-[0_18px_34px_#06234455] motion-reduce:transition-none max-tablet:grid-cols-1"
             key={title}
           >
             <div
               role="img"
               aria-label={`Nethradhama ${title} hospital`}
               style={{ backgroundImage: `url(${image})` }}
-              className="min-h-[215px] bg-cover bg-center max-tablet:min-h-[220px] max-narrow:min-h-60"
+              className="min-h-[215px] bg-cover bg-center transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.04] motion-reduce:transition-none max-tablet:min-h-[220px] max-narrow:min-h-60"
             />
-            <div className="p-4.5 max-narrow:p-5.5">
+            <div className="p-4.5 max-narrow:p-5.5 max-[360px]:p-3">
               <b className="inline-block px-2.75 py-1.5 rounded-[20px] bg-navy text-white uppercase text-[10px] tracking-[0.025em]">
                 {tag}
               </b>
               <h3 className="text-[21px] mt-3.5 mb-2.25">{title}</h3>
-              <p className="text-[#8b98a9] text-[13px] leading-[1.45] min-h-10 mb-3 max-tablet:min-h-0">
+              <p className="text-[#8b98a9] text-[13px] leading-[1.45] min-h-10 mb-3 transition-colors duration-300 [@media(hover:hover)]:group-hover:text-[#c8d8e6] max-tablet:min-h-0">
                 {address}
               </p>
               <small className="block text-[13px]">◷ &nbsp; {hours}</small>
-              <footer className="flex flex-wrap gap-2 mt-2">
+              <footer className="flex flex-nowrap items-center gap-1.5 mt-2 max-[360px]:gap-1">
                 <a
-                  className="px-2.75 py-2 border border-navy rounded-3xl text-xs font-bold whitespace-nowrap [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:bg-navy max-narrow:px-3.5"
+                  className="px-2 py-1.75 border border-navy rounded-3xl text-[10px] font-bold whitespace-nowrap transition-colors duration-200 [@media(hover:hover)]:group-hover:border-white [@media(hover:hover)]:group-hover:text-white [@media(hover:hover)]:hover:border-orange [@media(hover:hover)]:hover:bg-orange max-narrow:px-2 max-narrow:text-[10px] max-[360px]:px-1.5 max-[360px]:text-[9px]"
                   href="tel:+918026088000"
                 >
                   ☎ &nbsp; Call
                 </a>
                 <a
-                  className="px-2.75 py-2 border border-navy rounded-3xl text-xs font-bold whitespace-nowrap [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:bg-navy max-narrow:px-3.5"
+                  className="px-2 py-1.75 border border-navy rounded-3xl text-[10px] font-bold whitespace-nowrap transition-colors duration-200 [@media(hover:hover)]:group-hover:border-white [@media(hover:hover)]:group-hover:text-white [@media(hover:hover)]:hover:border-orange [@media(hover:hover)]:hover:bg-orange max-narrow:px-2 max-narrow:text-[10px] max-[360px]:px-1.5 max-[360px]:text-[9px]"
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Nethradhama ${title} ${address}`)}`}
                   target="_blank"
                   rel="noreferrer"
@@ -131,21 +131,21 @@ export function Locations() {
                   ⌖ &nbsp; Directions
                 </a>
                 <BookingLink
-                  className="px-2.75 py-2 border border-orange rounded-3xl text-xs font-bold whitespace-nowrap bg-orange text-white max-narrow:px-3.5"
+                  className="px-2 py-1.75 border border-orange rounded-3xl text-[10px] font-bold whitespace-nowrap bg-orange text-white transition-[transform,background-color] duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-[#d95300] max-narrow:px-2 max-narrow:text-[10px] max-[360px]:px-1.5 max-[360px]:text-[9px]"
                   location={title}
                 >
-                  ▣ &nbsp; Book
+                  ▣ &nbsp; Book An Appointment
                 </BookingLink>
               </footer>
             </div>
           </article>
         ))}
         {filter === "All" && (
-          <article className="grid grid-cols-[.85fr_1.15fr] border border-[#e1e6ed] rounded-[22px] bg-white overflow-hidden max-tablet:grid-cols-1">
+          <article className="group grid grid-cols-[.85fr_1.15fr] border border-[#e1e6ed] rounded-[22px] bg-white overflow-hidden transition-[transform,box-shadow,border-color,background-color,color] duration-300 [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:border-[#062344] [@media(hover:hover)]:hover:bg-[#062344] [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:shadow-[0_18px_34px_#06234455] motion-reduce:transition-none max-tablet:grid-cols-1">
             <div
               role="img"
               aria-label="Nethradhama hospital entrance"
-              className="min-h-[215px] bg-[url('/images/rajajinagar.webp')] bg-cover bg-center max-tablet:min-h-[220px]"
+              className="min-h-[215px] bg-[url('/images/rajajinagar.webp')] bg-cover bg-center transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.04] motion-reduce:transition-none max-tablet:min-h-[220px]"
             />
             <div className="flex flex-col items-start justify-center p-6">
               <b className="inline-block px-2.75 py-1.5 rounded-[20px] bg-navy text-white uppercase text-[10px]">

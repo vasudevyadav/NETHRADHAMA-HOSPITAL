@@ -1,6 +1,4 @@
-"use client";
-
-import { useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { CountUp } from "@/components/shared/count-up";
 
 function LineIcon({ children, size = 24, className = "" }: { children: ReactNode; size?: number; className?: string }) {
@@ -32,22 +30,18 @@ const stats = [
 ];
 
 export function Why() {
-  const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const playVideo = async () => {
-    if (!video.current) return;
-    try { await video.current.play(); setPlaying(true); } catch { video.current.controls = true; }
-  };
   return (
     <section className="relative bg-cream lg:pb-14 pb-4">
       <div className="relative grid grid-cols-2 min-h-[485px] bg-navy text-white max-tablet:grid-cols-1">
         <div className="relative min-h-[485px] overflow-hidden bg-black max-narrow:min-h-[340px]">
-          <video ref={video} className="absolute inset-0 h-full w-full object-cover" poster="/images/hero.webp" preload="metadata" playsInline controls={playing} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}>
-            <source src="/demo-eye-care.mp4" type="video/mp4" />
-          </video>
-          {!playing && <button type="button" onClick={playVideo} aria-label="Play demo video" className="absolute inset-0 m-auto grid h-20 w-20 place-items-center rounded-full border-[3px] border-white bg-[#ffffff18] text-white shadow-[0_6px_24px_#0004] backdrop-blur-[2px] transition-transform [@media(hover:hover)]:hover:scale-105">
-            <svg aria-hidden="true" width="33" height="38" viewBox="0 0 33 38" fill="none"><path d="M31 19 2 36V2l29 17Z" stroke="currentColor" strokeWidth="2" /></svg>
-          </button>}
+          <iframe
+            className="pointer-events-none absolute left-1/2 top-[46%] aspect-video h-full min-h-full w-auto min-w-full -translate-x-1/2 -translate-y-1/2 scale-[1.38] border-0 max-narrow:scale-[1.55]"
+            src="https://www.youtube-nocookie.com/embed/tdRx8qRBmzI?start=12&autoplay=1&mute=1&controls=0&loop=1&playlist=tdRx8qRBmzI&playsinline=1&rel=0&disablekb=1&fs=0"
+            title="Why Nethradhama"
+            allow="autoplay; encrypted-media"
+            referrerPolicy="strict-origin-when-cross-origin"
+            tabIndex={-1}
+          />
         </div>
         <div className="relative z-1 -ml-16 flex flex-col justify-center bg-navy px-[clamp(70px,8vw,125px)] py-12 [clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)] max-tablet:ml-0 max-tablet:[clip-path:none] max-tablet:px-[var(--page-gutter)] max-narrow:px-5">
           <p className="mb-5 flex items-center gap-3 text-base font-bold uppercase tracking-[.08em] text-orange"><span className="h-0.5 w-5 bg-orange" /> Why Nethradhama</p>
