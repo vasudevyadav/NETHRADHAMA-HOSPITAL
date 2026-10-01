@@ -1,4 +1,5 @@
 import { HomeInteractions } from "@/components/shared/interaction-provider";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { Header } from "@/components/sections/header";
 import { Hero } from "@/components/sections/hero";
 import { QuickActions } from "@/components/sections/quick-actions";
@@ -18,6 +19,7 @@ import { Footer } from "@/components/sections/footer";
 export default function Home() {
   return (
     <HomeInteractions>
+      <ScrollReveal />
       <div className="overflow-clip">
         <Header />
         <main id="top">

@@ -6,18 +6,29 @@ import { ArrowButton } from "@/components/shared/arrow-button";
 import { outlineButtonClass } from "@/components/shared/outline-button";
 import { textButtonClass, useInteractions } from "@/components/shared/interaction-provider";
 
-const concerns = ["Cataract care", "LASIK & SMILE", "Retina", "Glaucoma", "Cornea", "Children's eye care", "I am not sure"];
+const concerns = [
+  "General Eye Care",
+  "Cataract",
+  "LASIK & Refractive Surgery",
+  "Retina & Uvea",
+  "Cornea & Dry Eye",
+  "Children's Eye Care & Squint",
+  "Glaucoma",
+  "Eyelid, Orbit & Aesthetics",
+  "Neuro-Ophthalmology",
+  "I am not sure",
+];
 const hospitalNames = ["Jayanagar", "Rajajinagar", "Indiranagar", "Whitefield"];
 
 function AppointmentEnquiry({ details }: { details: { treatment: string; location: string; consultation: string; doctor?: string } }) {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
-  const summary = `Appointment enquiry\nConcern: ${details.treatment}\nHospital: ${details.location}\nConsultation: ${details.consultation}${details.doctor ? `\nPreferred doctor: ${details.doctor}` : ""}`;
+  const summary = `Appointment enquiry\nConcern: ${details.treatment}\nBranch: ${details.location}\nConsultation: ${details.consultation}${details.doctor ? `\nPreferred doctor: ${details.doctor}` : ""}`;
   return <>
     <p>Contact the care team to check availability and confirm your appointment. No appointment has been booked yet.</p>
     <dl className="grid grid-cols-[130px_1fr] gap-3 rounded-xl p-5 bg-ice my-6 text-[15px] max-narrow:grid-cols-1 max-narrow:gap-1.25">
       <dt className="font-bold">Concern</dt><dd className="m-0 max-narrow:mb-2.5">{details.treatment}</dd>
-      <dt className="font-bold">Hospital</dt><dd className="m-0 max-narrow:mb-2.5">{details.location}</dd>
+      <dt className="font-bold">Branch</dt><dd className="m-0 max-narrow:mb-2.5">{details.location}</dd>
       <dt className="font-bold">Consultation</dt><dd className="m-0 max-narrow:mb-2.5">{details.consultation}</dd>
       {details.doctor && <><dt className="font-bold">Preferred doctor</dt><dd className="m-0 max-narrow:mb-2.5">{details.doctor}</dd></>}
     </dl>
@@ -54,7 +65,7 @@ function AppointmentForm() {
         <label className="block min-w-0 text-[13px] font-bold">
           <span className="block mb-2">Preferred location</span>
           <select className="w-full border border-[#d6e0eb] rounded-xl px-3.5 py-4.25 bg-[#f6f8fb] text-[#294563] text-[15px] font-normal" name="location" required value={booking.location || ""} onChange={(event) => selectBooking({ location: event.target.value })}>
-            <option value="" disabled>Choose a hospital</option>
+            <option value="" disabled>Choose a branch</option>
             {hospitalNames.map((item) => <option key={item}>{item}</option>)}
           </select>
         </label>
