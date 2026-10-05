@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { ArrowButton } from "./arrow-button";
 import { Eyebrow } from "./eyebrow";
 import { outlineButtonClass } from "./outline-button";
@@ -83,7 +84,7 @@ export function ContactButton({ title = "Contact Nethradhama", children, classNa
 
 export function BookingLink({ children, className, treatment, location, doctor }: Booking & { children: ReactNode; className?: string }) {
   const { selectBooking, close } = useInteractions();
-  return <a className={className} href="#appointment" onClick={() => { selectBooking({ ...(treatment ? { treatment } : {}), ...(location ? { location } : {}), ...(doctor ? { doctor } : {}) }); close(); }}>{children}</a>;
+  return <Link className={className} href="/#appointment" onClick={() => { selectBooking({ ...(treatment ? { treatment } : {}), ...(location ? { location } : {}), ...(doctor ? { doctor } : {}) }); close(); }}>{children}</Link>;
 }
 
 export function AppDetailsButton({ children, className, platform }: { children: ReactNode; className?: string; platform?: string }) {
