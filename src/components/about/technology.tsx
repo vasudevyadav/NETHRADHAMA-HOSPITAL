@@ -7,9 +7,21 @@ import { ContactButton } from "@/components/shared/interaction-provider";
 import { arrowButtonClass } from "@/components/shared/arrow-button";
 
 const equipment = [
-  { icon: "/images/about/icon-settings.svg", name: "Centra 700", image: "/images/about/tech-centra700.webp" },
-  { icon: "/images/about/icon-monitor.svg", name: "Alcon Centurion", image: "/images/about/tech-alcon-centurion.webp" },
-  { icon: "/images/about/icon-zap.svg", name: "LensAR Laser", image: "/images/about/tech-lensar-laser.webp" },
+  {
+    icon: "/images/about/icon-settings.svg",
+    name: "Centra 700",
+    image: "/images/about/tech-centra700.webp",
+  },
+  {
+    icon: "/images/about/icon-monitor.svg",
+    name: "Alcon Centurion",
+    image: "/images/about/tech-alcon-centurion.webp",
+  },
+  {
+    icon: "/images/about/icon-zap.svg",
+    name: "LensAR Laser",
+    image: "/images/about/tech-lensar-laser.webp",
+  },
 ];
 
 export function Technology() {
@@ -21,12 +33,12 @@ export function Technology() {
         <div className="min-w-0">
           <Eyebrow className="text-orange!">Eye Care Technology</Eyebrow>
           <h2 className="mb-5 text-[clamp(23px,3vw,40px)] leading-[1.2] text-white">
-            Cutting-Edge Tech for <span className="text-orange">Better Eye Health</span>
+            Cutting-Edge Tech for{" "}
+            <span className="text-orange">Better Eye Health</span>
           </h2>
           <p className="mb-8 text-base leading-[1.7] text-[#c4d2df]">
-            We invest in the world&apos;s most advanced ophthalmic equipment
-            to deliver precise, safe, and effective treatments for every
-            patient.
+            We invest in the world&apos;s most advanced ophthalmic equipment to
+            deliver precise, safe, and effective treatments for every patient.
           </p>
           <ContactButton
             className={arrowButtonClass(false)}
@@ -39,7 +51,9 @@ export function Technology() {
           className="grid h-136 gap-3 transition-[grid-template-columns] duration-700 ease-[cubic-bezier(.22,1,.36,1)] max-narrow:h-auto max-narrow:grid-cols-1!"
           style={{
             gridTemplateColumns: equipment
-              .map((_, index) => index === activeEquipment ? "1.55fr" : ".725fr")
+              .map((_, index) =>
+                index === activeEquipment ? "1.55fr" : ".725fr",
+              )
               .join(" "),
           }}
           onMouseLeave={() => setActiveEquipment(0)}
@@ -63,7 +77,11 @@ export function Technology() {
               <span className="absolute top-4 left-4 grid h-11 w-11 place-items-center rounded-[10px] bg-white/80 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
                 <Image src={icon} alt="" width={22} height={22} />
               </span>
-              <b className={`absolute bottom-4 left-4 whitespace-nowrap text-white transition-[font-size,transform] duration-500 ${activeEquipment === index ? "translate-x-1 text-2xl" : "text-lg"}`}>{name}</b>
+              <b
+                className={`absolute bottom-4 left-4 whitespace-nowrap text-white transition-[font-size,transform] duration-500 ${activeEquipment === index ? "translate-x-1 text-2xl" : "text-lg"}`}
+              >
+                {name}
+              </b>
             </article>
           ))}
         </div>
