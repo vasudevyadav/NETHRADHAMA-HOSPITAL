@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Eyebrow } from "@/components/shared/eyebrow";
 import { ArrowButton } from "@/components/shared/arrow-button";
 
-const trustBadges = ["30+ years of care", "Specialist-led care", "Across Karnataka"];
+const trustBadges = ["NABH Accredited", "30+ Years of Care", "30+ Insurers"];
 
 export function AboutHero() {
   return (
@@ -29,14 +29,17 @@ export function AboutHero() {
           id="about-hero-title"
           className="mb-7 text-[clamp(32px,4vw,45px)] leading-[1.14] text-navy"
         >
-          Transforming eye care in Karnataka, one patient at a time.
+          Karnataka&apos;s Trusted
+          <br />
+          <span className="text-orange">Eye Care Partner</span> Since 1994
         </h1>
         <p className="mb-9 max-w-170 text-base leading-[1.7] text-[#555c62]">
-          For over three decades, we&apos;ve built a hospital where trust,
-          clinical excellence, and compassionate care come together. From
-          routine eye exams to advanced cataract, retina, glaucoma and vision
-          correction, our specialists work as one team to help patients see
-          life more clearly.
+          Nethradhama Super Speciality Eye Hospital is a network of eye
+          hospitals in Karnataka, where teams of eye specialists treat
+          cataract, refractive errors, retinal disease, glaucoma, corneal and
+          uveal conditions, children&apos;s eye problems and oculoplastic
+          conditions. Our insurance desk supports cashless claims for eligible
+          policies.
         </p>
         <div className="mb-9 flex flex-wrap items-center gap-4">
           <ArrowButton href="#about-intro">Learn more</ArrowButton>
