@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="42.3529" height="42.3529" viewBox="0 0 42.3529 42.3529" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Step action" clip-path="url(#clip0_0_16)">
+<circle id="Action background" cx="21.1765" cy="21.1765" r="21.1765" fill="#FE6601"/>
+<circle id="Arrow disc" cx="21.1763" cy="21.1765" r="8.37209" fill="white"/>
+<path id="Next arrow" d="M18.4785 16.6841L23.4785 20.6841L18.4785 24.6841" stroke="#FE6601" stroke-width="2.46238" stroke-linecap="round"/>
+</g>
+<defs>
+<clipPath id="clip0_0_16">
+<rect width="42.3529" height="42.3529" fill="white"/>
+</clipPath>
+</defs>
+</svg>

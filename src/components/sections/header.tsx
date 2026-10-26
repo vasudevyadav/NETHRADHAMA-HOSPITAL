@@ -3,16 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { arrowButtonClass } from "@/components/shared/arrow-button";
 
 const navLinks: [string, string][] = [
-  ["Treatments", "treatments"],
   ["Doctors", "doctors"],
   ["Locations", "locations"],
   ["Patient information", "faq"],
 ];
 const mobileNavLinks: [string, string][] = [
-  ["Specialist Services", "treatments"],
   ["Know Your Doctor", "doctors"],
   ["Our Hospitals", "locations"],
   ["Patient Guides & Blog", "insights"],
@@ -112,6 +111,21 @@ function MobileMenu() {
                   →
                 </span>
               </Link>
+              <Link
+                className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
+                href="/treatments"
+                onClick={() => setOpen(false)}
+              >
+                <span className="flex items-center">
+                  <small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">
+                    02
+                  </small>
+                  Eye Treatments
+                </span>
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">
+                  →
+                </span>
+              </Link>
               {mobileNavLinks.map(([label, id], index) => (
                 <Link
                   key={id}
@@ -121,7 +135,7 @@ function MobileMenu() {
                 >
                   <span className="flex items-center">
                     <small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">
-                      0{index + 2}
+                      0{index + 3}
                     </small>
                     {label}
                   </span>
@@ -164,6 +178,9 @@ function MobileMenu() {
 
 function MainNavigation() {
   const [active, setActive] = useState("");
+  const pathname = usePathname();
+  const onTreatments = pathname.startsWith("/treatments");
+  const onAbout = pathname === "/about";
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -183,6 +200,13 @@ function MainNavigation() {
       aria-label="Main navigation"
       className="flex items-center gap-7 ml-auto max-tablet:hidden"
     >
+      <Link
+        className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${onTreatments ? "border-orange text-orange" : "border-transparent text-[#252d3c] hover:border-orange"} max-wide:text-xs max-wide:gap-4`}
+        href="/treatments"
+        aria-current={onTreatments ? "page" : undefined}
+      >
+        Treatments
+      </Link>
       {navLinks.map(([label, id]) => (
         <Link
           key={id}
@@ -195,9 +219,9 @@ function MainNavigation() {
         </Link>
       ))}
       <Link
-        className="text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 border-orange text-orange max-wide:text-xs max-wide:gap-4"
+        className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${onAbout ? "border-orange text-orange" : "border-transparent text-[#252d3c] hover:border-orange"} max-wide:text-xs max-wide:gap-4`}
         href="/about"
-        aria-current="page"
+        aria-current={onAbout ? "page" : undefined}
       >
         About
       </Link>

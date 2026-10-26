@@ -14,8 +14,8 @@ export function Footer() {
         <p className="leading-[1.4] mt-5 text-[#d8e0e7]"><a href="tel:+918026088000">☎ &nbsp; 080 2608 8000</a></p>
       </div>
       <div className="min-w-0">
-        <h3 className="text-white text-lg mb-4.5">Treatments</h3>
-        <BookingLink className={footerLinkClass} treatment="Cataract care">Cataract</BookingLink>
+        <Link href="/treatments" className="block text-white text-lg mb-4.5 hover:text-orange">Treatments</Link>
+        <Link className={footerLinkClass} href="/treatments/cataract-surgery">Cataract</Link>
         <BookingLink className={footerLinkClass} treatment="LASIK & SMILE">LASIK &amp; SMILE</BookingLink>
         <BookingLink className={footerLinkClass} treatment="Retina">Retina</BookingLink>
         <BookingLink className={footerLinkClass} treatment="Glaucoma">Glaucoma</BookingLink>
