@@ -30,7 +30,7 @@ export function CareBenefits() {
             <br />
             Doctors
           </p>
-          <p className="mt-6 text-xl leading-[1.5] text-[#414141]">
+          <p className="mt-8 text-xl leading-[1.5] text-[#414141]">
             Our experienced doctors at Nethradhama provide exceptional,
             personalized care
           </p>
@@ -42,7 +42,7 @@ export function CareBenefits() {
               className="object-cover"
               sizes="350px"
             />
-            <span className="absolute right-6 top-1/2 grid size-16 -translate-y-1/2 place-items-center rounded-full bg-orange">
+            <span className="absolute right-4 top-32 grid size-16 place-items-center rounded-full bg-orange">
               <Image src="/images/cataract/icon-next-arrow.svg" alt="" width={21} height={21} aria-hidden="true" />
             </span>
           </div>

@@ -10,7 +10,7 @@ const aftercareItems = [
 export function CataractAftercare() {
   return (
     <section className="bg-navy px-[var(--page-gutter)] py-20 max-narrow:py-12">
-      <h2 className="mb-12 text-center text-[clamp(26px,3.2vw,40px)] leading-[1.2] text-white">
+      <h2 className="mb-12 text-center text-[clamp(28px,3.4vw,50px)] leading-[1.2] text-white">
         Cataract Surgery <span className="text-orange">Aftercare</span>
       </h2>
       <div className="mx-auto grid max-w-290 grid-cols-[1fr_626px] gap-7 max-wide:grid-cols-1">

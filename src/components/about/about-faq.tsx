@@ -47,7 +47,7 @@ function AboutFaqAccordion() {
         const panelId = `${base}-panel-${index}`;
         return (
           <div
-            className="overflow-hidden rounded-xl bg-white px-6 transition-shadow duration-300 data-[open=true]:shadow-[0_10px_30px_#0023450a] max-narrow:px-5"
+            className="overflow-hidden rounded-2xl bg-white px-6 transition-shadow duration-300 data-[open=true]:shadow-[0_10px_30px_#0023450a] max-narrow:px-5"
             data-open={isOpen}
             key={question}
           >
@@ -119,7 +119,7 @@ export function AboutFaq() {
   return (
     <section className="flex gap-12 bg-cream px-[var(--page-gutter)] py-[66px] max-wide:gap-8 max-tablet:flex-col max-narrow:py-12">
       <div className="w-105 shrink-0 max-tablet:w-full">
-        <Eyebrow dash={false}>Before your visit</Eyebrow>
+        <Eyebrow>Before your visit</Eyebrow>
         <h2 className="mb-5 text-[clamp(23px,3vw,38px)] leading-[1.2] text-navy">
           Answers That Help You Arrive Prepared.
         </h2>
@@ -127,7 +127,7 @@ export function AboutFaq() {
           Practical information about appointments, insurance, surgery and
           recovery.
         </p>
-        <div className="flex items-center gap-4 rounded-xl bg-navy p-5">
+        <div className="flex items-center gap-4 rounded-2xl bg-navy p-5">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#fbdbc5]">
             <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fe6601" strokeWidth="2" strokeLinecap="round">
               <path d="M9 12l2 2 4-4M19 13c0 5-3.5 7.5-7.66 8.95a.6.6 0 0 1-.33 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z" />

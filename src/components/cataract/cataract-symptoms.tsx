@@ -70,17 +70,17 @@ export function CataractSymptoms() {
               key={s.title}
               className="flex gap-0 overflow-hidden rounded-xl bg-white shadow-[0_4px_8px_#00000012]"
             >
-              <div className="flex-1 p-6">
+              <div className="flex-1 px-6 pb-6 pt-7">
                 <span
-                  className="mb-5 grid size-11 place-items-center rounded-[22px]"
+                  className="mb-3 grid size-11 place-items-center rounded-[22px]"
                   style={{ backgroundColor: s.bg }}
                 >
                   <Image src={s.icon} alt="" width={22} height={22} aria-hidden="true" />
                 </span>
-                <p className="mb-2 text-xl font-bold text-navy">{s.title}</p>
+                <p className="mb-4 text-xl font-bold text-navy">{s.title}</p>
                 <p className="text-lg leading-[1.15] text-[#6b7280]">{s.desc}</p>
               </div>
-              <div className="relative h-43.5 w-33 shrink-0 self-center overflow-hidden rounded-l-[15px]">
+              <div className="relative h-43.5 w-33 shrink-0 self-center overflow-hidden rounded-r-[15px]">
                 <Image src={s.photo} alt="" fill className="object-cover" sizes="131px" />
               </div>
             </div>

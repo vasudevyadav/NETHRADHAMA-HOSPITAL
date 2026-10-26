@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 type Card = {
   num: string;
@@ -7,7 +8,6 @@ type Card = {
   desc: string;
   cta: string;
   href: string;
-  dark?: boolean;
 };
 
 const cards: Card[] = [
@@ -18,7 +18,6 @@ const cards: Card[] = [
     desc: "Evaluation, lens counselling and advanced cataract surgery options.",
     cta: "Explore cataract care",
     href: "/treatments/cataract-surgery",
-    dark: true,
   },
   {
     num: "02",
@@ -26,7 +25,7 @@ const cards: Card[] = [
     title: "LASIK & SMILE",
     desc: "Personalised assessment for laser vision-correction procedures.",
     cta: "Explore vision correction",
-    href: "#",
+    href: "/treatments/lasik-smile",
   },
   {
     num: "03",
@@ -34,7 +33,7 @@ const cards: Card[] = [
     title: "Retina",
     desc: "Diagnosis and specialist management for retinal conditions.",
     cta: "Explore retina care",
-    href: "#",
+    href: "/treatments/retina",
   },
   {
     num: "04",
@@ -42,7 +41,7 @@ const cards: Card[] = [
     title: "Glaucoma",
     desc: "Screening, monitoring and treatment designed to protect sight.",
     cta: "Explore glaucoma care",
-    href: "#",
+    href: "/treatments/glaucoma",
   },
   {
     num: "05",
@@ -50,7 +49,7 @@ const cards: Card[] = [
     title: "Cornea",
     desc: "Specialist care for corneal disease, injury and transplantation.",
     cta: "Explore cornea care",
-    href: "#",
+    href: "/treatments/cornea",
   },
   {
     num: "06",
@@ -58,7 +57,7 @@ const cards: Card[] = [
     title: "Children's eye care",
     desc: "Gentle diagnosis and treatment for paediatric and squint conditions.",
     cta: "Explore paediatric care",
-    href: "#",
+    href: "/treatments/childrens-eye-care",
   },
   {
     num: "02",
@@ -66,7 +65,7 @@ const cards: Card[] = [
     title: "PRK Eye Surgery",
     desc: "Personalised assessment for laser vision-correction procedures.",
     cta: "Explore vision correction",
-    href: "#",
+    href: "/treatments/prk-eye-surgery",
   },
   {
     num: "02",
@@ -74,7 +73,7 @@ const cards: Card[] = [
     title: "Myopia Treatment",
     desc: "Personalised assessment for laser vision-correction procedures.",
     cta: "Explore vision correction",
-    href: "#",
+    href: "/treatments/myopia-treatment",
   },
   {
     num: "06",
@@ -82,7 +81,7 @@ const cards: Card[] = [
     title: "Squint Eyes",
     desc: "Gentle diagnosis and treatment for paediatric and squint conditions.",
     cta: "Explore paediatric care",
-    href: "#",
+    href: "/treatments/squint-eyes",
   },
   {
     num: "03",
@@ -90,7 +89,7 @@ const cards: Card[] = [
     title: "MICS Cataract Surgery",
     desc: "Diagnosis and specialist management for retinal conditions.",
     cta: "Explore retina care",
-    href: "/treatments/cataract-surgery",
+    href: "/treatments/mics-cataract-surgery",
   },
   {
     num: "04",
@@ -98,7 +97,7 @@ const cards: Card[] = [
     title: "Laser Vision Correction",
     desc: "Screening, monitoring and treatment designed to protect sight.",
     cta: "Explore glaucoma care",
-    href: "#",
+    href: "/treatments/laser-vision-correction",
   },
   {
     num: "05",
@@ -106,7 +105,7 @@ const cards: Card[] = [
     title: "Implantable Contact Lens",
     desc: "Specialist care for corneal disease, injury and transplantation.",
     cta: "Explore cornea care",
-    href: "#",
+    href: "/treatments/implantable-contact-lens",
   },
 ];
 
@@ -126,43 +125,44 @@ export function SpecialistServices() {
         </h2>
         <div className="grid grid-cols-3 gap-4.5 max-tablet:grid-cols-2 max-narrow:grid-cols-1">
           {cards.map((card, index) => (
-            <a
+            <Link
               href={card.href}
               key={`${card.title}-${index}`}
-              className={`flex flex-col justify-between rounded-[18px] p-6 shadow-[0_8px_24px_#06234409] transition-[transform,box-shadow] duration-200 [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_14px_26px_#00244325] motion-reduce:transition-none ${
-                card.dark
-                  ? "bg-navy"
-                  : "border border-[#dce3eb] bg-white"
-              }`}
+              className="group flex flex-col justify-between rounded-[18px] border border-[#dce3eb] bg-white p-6 shadow-[0_8px_24px_#06234409] transition-[transform,background-color,border-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-orange [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-navy [@media(hover:hover)]:hover:bg-navy [@media(hover:hover)]:hover:shadow-[0_14px_26px_#00244325] motion-reduce:transition-none"
             >
               <div className="mb-5 flex items-start justify-between">
                 <span
-                  className={`grid size-12 place-items-center rounded-xl ${card.dark ? "bg-orange" : "bg-ice"}`}
+                  className="grid size-12 place-items-center rounded-xl bg-ice transition-colors duration-200 [@media(hover:hover)]:group-hover:bg-orange"
                 >
-                  <Image src={card.icon} alt="" width={28} height={28} aria-hidden="true" />
+                  <Image
+                    src={card.icon}
+                    alt=""
+                    width={28}
+                    height={28}
+                    aria-hidden="true"
+                    className="[filter:brightness(0)_saturate(100%)_invert(46%)_sepia(98%)_saturate(3496%)_hue-rotate(2deg)_brightness(102%)_contrast(104%)] transition-[filter] duration-200 [@media(hover:hover)]:group-hover:[filter:brightness(0)_invert(1)]"
+                  />
                 </span>
                 <span
-                  className={`text-xs font-bold tracking-[0.12em] ${card.dark ? "text-[#c7d1e1]" : "text-[#7d8da3]"}`}
+                  className="text-xs font-bold tracking-[0.12em] text-[#7d8da3] transition-colors duration-200 [@media(hover:hover)]:group-hover:text-[#c7d1e1]"
                 >
                   {card.num}
                 </span>
               </div>
               <div className="mb-5 flex flex-col gap-3">
-                <h3 className={`text-[22px] font-bold ${card.dark ? "text-white" : "text-navy"}`}>
+                <h3 className="text-[22px] font-bold text-navy transition-colors duration-200 [@media(hover:hover)]:group-hover:text-white">
                   {card.title}
                 </h3>
-                <p className={`min-h-10.5 text-sm leading-[1.5] ${card.dark ? "text-[#c7d1e1]" : "text-[#637188]"}`}>
+                <p className="min-h-10.5 text-sm leading-[1.5] text-[#637188] transition-colors duration-200 [@media(hover:hover)]:group-hover:text-[#c7d1e1]">
                   {card.desc}
                 </p>
               </div>
               <span
-                className={`inline-flex w-fit items-center gap-2.5 rounded-full px-3 py-2 text-sm font-bold ${
-                  card.dark ? "bg-white/10 text-white" : "bg-ice text-navy"
-                }`}
+                className="inline-flex w-fit items-center gap-2.5 rounded-full bg-ice px-3 py-2 text-sm font-bold text-navy transition-colors duration-200 [@media(hover:hover)]:group-hover:bg-white/10 [@media(hover:hover)]:group-hover:text-white"
               >
                 {card.cta} <b className="text-orange">→</b>
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
