@@ -7,7 +7,7 @@ export function ScrollReveal() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const sections = Array.from(
-      document.querySelectorAll<HTMLElement>("main#top > section, main#top > div"),
+      document.querySelectorAll<HTMLElement>("main#top > section:not([data-scroll-story]), main#top > div"),
     );
     const directions = [
       "scroll-reveal-from-up",
@@ -34,6 +34,7 @@ export function ScrollReveal() {
 
     for (const [index, element] of sections.entries()) {
       if (element.getBoundingClientRect().top <= window.innerHeight * 0.82) continue;
+      element.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
       element.classList.add(
         "scroll-reveal",
         "scroll-reveal-pending",
@@ -52,6 +53,7 @@ export function ScrollReveal() {
           "scroll-reveal-visible",
           ...directions,
         );
+        element.style.removeProperty("--reveal-delay");
       }
     };
   }, []);

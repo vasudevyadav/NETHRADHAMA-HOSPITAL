@@ -1,19 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { arrowButtonClass } from "@/components/shared/arrow-button";
 
 const navLinks: [string, string][] = [
-  ["Treatments", "treatments"],
   ["Doctors", "doctors"],
   ["Locations", "locations"],
   ["Patient information", "faq"],
-  ["About", "about"],
 ];
 const mobileNavLinks: [string, string][] = [
-  ["About Nethradhama", "about"],
-  ["Specialist Services", "treatments"],
   ["Know Your Doctor", "doctors"],
   ["Our Hospitals", "locations"],
   ["Patient Guides & Blog", "insights"],
@@ -98,32 +96,62 @@ function MobileMenu() {
               Explore Nethradhama
             </p>
             <div className="grid gap-2">
+              <Link
+                className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
+                href="/about"
+                onClick={() => setOpen(false)}
+              >
+                <span className="flex items-center">
+                  <small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">
+                    01
+                  </small>
+                  About Nethradhama
+                </span>
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">
+                  →
+                </span>
+              </Link>
+              <Link
+                className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
+                href="/treatments"
+                onClick={() => setOpen(false)}
+              >
+                <span className="flex items-center">
+                  <small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">
+                    02
+                  </small>
+                  Eye Treatments
+                </span>
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">
+                  →
+                </span>
+              </Link>
               {mobileNavLinks.map(([label, id], index) => (
-                <a
+                <Link
                   key={id}
                   className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
-                  href={`#${id}`}
+                  href={`/#${id}`}
                   onClick={() => setOpen(false)}
                 >
                   <span className="flex items-center">
                     <small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">
-                      0{index + 1}
+                      0{index + 3}
                     </small>
                     {label}
                   </span>
                   <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">
                     →
                   </span>
-                </a>
+                </Link>
               ))}
             </div>
-            <a
+            <Link
               className="mt-5 flex items-center justify-center rounded-xl bg-orange px-5 py-3.5 text-[14px] font-bold text-white shadow-[0_10px_24px_#ff690035] transition-transform hover:-translate-y-0.5"
-              href="#appointment"
+              href="/#appointment"
               onClick={() => setOpen(false)}
             >
               ▣ &nbsp; Book an appointment
-            </a>
+            </Link>
             <div className="mt-auto pt-7">
               <p className="mb-2 px-1 text-[10px] font-bold uppercase tracking-[.15em] text-[#7d8c9c]">
                 24-hour eye emergency
@@ -150,6 +178,9 @@ function MobileMenu() {
 
 function MainNavigation() {
   const [active, setActive] = useState("");
+  const pathname = usePathname();
+  const onTreatments = pathname.startsWith("/treatments");
+  const onAbout = pathname === "/about";
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -158,7 +189,7 @@ function MainNavigation() {
       },
       { rootMargin: "-10% 0px -60% 0px", threshold: 0 },
     );
-    ["treatments", "doctors", "locations", "faq", "about"].forEach((id) => {
+    ["treatments", "doctors", "locations", "faq"].forEach((id) => {
       const node = document.getElementById(id);
       if (node) observer.observe(node);
     });
@@ -169,17 +200,31 @@ function MainNavigation() {
       aria-label="Main navigation"
       className="flex items-center gap-7 ml-auto max-tablet:hidden"
     >
+      <Link
+        className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${onTreatments ? "border-orange text-orange" : "border-transparent text-[#252d3c] hover:border-orange"} max-wide:text-xs max-wide:gap-4`}
+        href="/treatments"
+        aria-current={onTreatments ? "page" : undefined}
+      >
+        Treatments
+      </Link>
       {navLinks.map(([label, id]) => (
-        <a
+        <Link
           key={id}
           className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${active === id ? "border-orange" : "border-transparent"} text-[#252d3c] hover:border-orange max-wide:text-xs max-wide:gap-4`}
-          href={`#${id}`}
+          href={`/#${id}`}
           aria-current={active === id ? "location" : undefined}
           onClick={() => setActive(id)}
         >
           {label}
-        </a>
+        </Link>
       ))}
+      <Link
+        className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${onAbout ? "border-orange text-orange" : "border-transparent text-[#252d3c] hover:border-orange"} max-wide:text-xs max-wide:gap-4`}
+        href="/about"
+        aria-current={onAbout ? "page" : undefined}
+      >
+        About
+      </Link>
     </nav>
   );
 }
@@ -199,8 +244,8 @@ export function Header() {
           ☎ &nbsp; Eye emergency: +91 98451 95898
         </a>
       </div>
-      <header className="flex items-center justify-between gap-6 min-h-[72px] py-2.5 px-[var(--page-gutter)] bg-white relative z-5 max-narrow:min-h-[66px]">
-        <a className="inline-flex shrink-0" href="#top">
+      <header className="relative z-5 flex h-18 items-center justify-between gap-6 bg-white px-[var(--page-gutter)] max-narrow:min-h-[66px] max-narrow:h-auto max-narrow:py-2.5">
+        <Link className="inline-flex shrink-0" href="/#top">
           <Image
             src="/images/logo.webp"
             alt="Nethradhama Super Speciality Eye Hospital"
@@ -209,14 +254,14 @@ export function Header() {
             priority
             className="w-[214px] h-auto max-wide:w-[185px]"
           />
-        </a>
+        </Link>
         <MainNavigation />
-        <a
+        <Link
           className={`${arrowButtonClass(false)} whitespace-nowrap ml-5.5 max-wide:text-xs max-wide:px-4 max-wide:ml-0 max-tablet:hidden`}
-          href="#appointment"
+          href="/#appointment"
         >
           ▣ &nbsp; Book an appointment
-        </a>
+        </Link>
         <MobileMenu />
       </header>
     </>
