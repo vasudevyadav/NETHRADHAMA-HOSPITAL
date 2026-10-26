@@ -4,7 +4,7 @@ import { Eyebrow } from "@/components/shared/eyebrow";
 export function TreatmentsHero() {
   return (
     <section
-      className="relative overflow-hidden bg-ice px-[var(--page-gutter)] pt-[51px] pb-[131px] max-narrow:py-12"
+      className="relative h-[675px] overflow-hidden bg-ice px-[var(--page-gutter)] pt-[116px] pb-20 max-tablet:h-[560px] max-tablet:pt-20 max-narrow:h-auto max-narrow:py-12"
       aria-labelledby="treatments-hero-title"
     >
       <Image
@@ -26,7 +26,8 @@ export function TreatmentsHero() {
           id="treatments-hero-title"
           className="mb-7 text-[clamp(32px,4vw,45px)] leading-[1.05] text-navy"
         >
-          Transforming eye care <span className="text-orange">in Karnataka.</span>
+          <span className="block">Transforming eye care</span>
+          <span className="block text-orange">in Karnataka.</span>
         </h1>
         <p className="mb-9 max-w-170 text-base leading-[1.7] text-[#555c62]">
           Nethradhama is your trusted eye care partner — from routine eye
@@ -45,7 +46,7 @@ export function TreatmentsHero() {
           Explore Services
         </a>
       </div>
-      <div className="absolute bottom-[80px] right-[6%] z-1 flex items-center gap-3 rounded-full border border-white/25 bg-white/20 py-3 pl-3 pr-5 shadow-[0_4px_20px_#00000020] backdrop-blur-[8px] max-tablet:hidden">
+      <div className="absolute right-[6%] bottom-[128px] z-1 flex items-center gap-3 rounded-full border border-white/25 bg-white/20 py-3 pl-3 pr-5 shadow-[0_4px_20px_#00000020] backdrop-blur-[8px] max-tablet:hidden">
         <div className="flex items-center">
           <Image
             src="/images/treatments/hero-avatar-doctor.jpg"
