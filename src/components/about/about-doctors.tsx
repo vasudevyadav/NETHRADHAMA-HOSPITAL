@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { Eyebrow } from "@/components/shared/eyebrow";
-import { CountUp } from "@/components/shared/count-up";
 import { arrowButtonClass } from "@/components/shared/arrow-button";
 import {
   InfoButton,
@@ -34,25 +33,10 @@ const doctors = [
   },
 ];
 
-const stats: [number, string, string, string][] = [
-  [
-    10,
-    "+",
-    "Years of experience",
-    "We have been working since 2012, improving the quality of services every day.",
-  ],
-  [
-    95,
-    "%",
-    "Satisfied patients",
-    "According to internal surveys over the past year.",
-  ],
-  [
-    20,
-    "+",
-    "Specialist Doctors",
-    "Dedicated specialists across all major eye care disciplines.",
-  ],
+const stats: [number, string, string][] = [
+  [45, "+", "Eye Specialists"],
+  [95, "%", "Satisfied patients"],
+  [9, "+", "Eye Care Specialities"],
 ];
 
 function DoctorDetails({ doctor }: { doctor: (typeof doctors)[number] }) {
@@ -74,10 +58,10 @@ function DoctorDetails({ doctor }: { doctor: (typeof doctors)[number] }) {
   );
 }
 
-function TeamButton() {
+function TeamButton({ mobile = false }: { mobile?: boolean }) {
   return (
     <InfoButton
-      className={`${arrowButtonClass(false)} shrink-0 whitespace-nowrap`}
+      className={`${arrowButtonClass(false)} shrink-0 whitespace-nowrap ${mobile ? "mt-0" : "mt-6"}`}
       title="Meet the specialists"
       content={
         <DetailDirectory>
@@ -102,8 +86,9 @@ function DoctorCard({
   variant: "light" | "dark";
 }) {
   const { open } = useInteractions();
+  const isDark = variant === "dark";
   return (
-    <article className="group relative h-70 min-w-0 basis-[calc((100%-32px)/3)] shrink-0 snap-start overflow-hidden rounded-2xl border-4 border-white bg-[#e8e8e8] shadow-[0_0_25px_#00000026] transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_18px_36px_#0023452e] max-wide:w-55 max-wide:basis-auto max-narrow:w-full">
+    <article className={`group relative min-w-0 basis-[calc((100%_-_2rem)/3)] shrink-0 snap-start overflow-hidden rounded-[14px] border-4 border-white bg-[#e8e8e8] shadow-[0_0_25px_#00000026] transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_18px_36px_#0023452e] max-wide:w-55 max-wide:basis-auto max-narrow:h-72 max-narrow:w-[calc(100vw_-_40px)] max-narrow:min-w-[calc(100vw_-_40px)] ${isDark ? "h-67.5" : "h-62"}`}>
       <Image
         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
         src={doctor.image}
@@ -113,26 +98,26 @@ function DoctorCard({
         sizes="220px"
       />
       <div
-        className={`absolute inset-x-1.5 top-47.5 rounded-[10px] px-3 py-2.5 ${
-          variant === "dark"
-            ? "bottom-1.5 flex flex-col gap-1.5 border border-white/20 bg-navy"
-            : "bg-white/93 shadow-[0_6px_16px_#00000014]"
+        className={`absolute inset-x-1.5 bottom-1.5 rounded-[10px] px-3 py-2.5 ${
+          isDark
+            ? "flex min-h-26 flex-col justify-center gap-1.5 border border-white/20 bg-navy"
+            : "min-h-16 bg-white/93 shadow-[0_6px_16px_#00000014]"
         }`}
       >
         <b
-          className={`block text-[13px] leading-none ${variant === "dark" ? "text-white" : "text-[#1a1a1a]"}`}
+          className={`block text-[11px] leading-[1.15] ${isDark ? "text-white" : "text-[#1a1a1a]"}`}
         >
           {doctor.name.toUpperCase()}
         </b>
         <span
-          className={`mt-1 block text-[11px] leading-[1.3] ${variant === "dark" ? "text-white/80" : "text-[#6b7280]"}`}
+          className={`mt-1 block text-[9px] leading-[1.4] ${isDark ? "text-white/80" : "text-[#6b7280]"}`}
         >
           {doctor.role}
         </span>
-        {variant === "dark" && (
+        {isDark && (
           <button
             type="button"
-            className="mt-1.5 inline-flex w-fit items-center gap-1.5 rounded-full bg-orange px-3 py-1.25 text-xs text-white"
+            className="mt-1.5 inline-flex w-fit items-center gap-1.5 rounded-full bg-orange px-3 py-1.25 text-[10px] font-bold text-white"
             onClick={() =>
               open({ title: doctor.name, content: <DoctorDetails doctor={doctor} /> })
             }
@@ -164,19 +149,19 @@ export function AboutDoctors() {
 
   return (
     <section
-      className="bg-cream/70 px-[var(--page-gutter)] py-12 scroll-mt-6 max-narrow:py-12"
+      className="bg-cream px-[var(--page-gutter)] py-[72px] scroll-mt-6 max-tablet:py-14 max-narrow:py-10"
       id="about-doctors"
     >
-      <div className="grid w-full grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] items-stretch gap-10 max-wide:gap-7 max-tablet:grid-cols-1">
-        <div className="relative z-0 aspect-[.78] min-w-0 overflow-hidden rounded-[25px] bg-navy max-tablet:aspect-[16/10]">
+      <div className="mx-auto grid w-full max-w-[1152px] grid-cols-[minmax(0,526px)_minmax(0,1fr)] items-stretch gap-3.5 max-wide:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] max-tablet:grid-cols-1 max-tablet:gap-8">
+        <div className="relative z-0 h-[746px] min-w-0 overflow-hidden rounded-[22px] bg-navy max-tablet:h-auto max-tablet:aspect-[16/9] max-narrow:aspect-[4/3]">
           <Image
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover max-tablet:object-top"
             src="/images/about/doctors-corridor.webp"
             alt="Three Nethradhama specialists standing in a hospital corridor"
             fill
-            sizes="(max-width: 900px) 100vw, 35vw"
+            sizes="(max-width: 900px) 100vw, 526px"
           />
-          <span className="absolute bottom-[18%] left-[5%] rounded-xl bg-white/87 px-4 py-2.5 text-sm font-bold text-navy shadow-[0_4px_16px_#00000021]">
+          <span className="absolute bottom-[10.5%] left-[5%] rounded-xl bg-white/87 px-4 py-2.5 text-sm font-bold text-navy shadow-[0_4px_16px_#00000021]">
             Modern Equipment
           </span>
           <span className="absolute top-[61%] right-[5%] rounded-xl bg-white/87 px-4 py-2.5 text-sm font-bold text-navy shadow-[0_4px_16px_#00000021]">
@@ -184,42 +169,46 @@ export function AboutDoctors() {
           </span>
         </div>
 
-        <div className="relative z-1 min-w-0 overflow-hidden">
-          <div className="flex items-start justify-between gap-6 max-narrow:flex-col">
-            <div className="min-w-0">
-              <Eyebrow>Meet the specialists</Eyebrow>
-              <h2 className="mb-4 text-[clamp(23px,3vw,38px)] leading-[1.2] text-navy">
-                <span className="text-orange">Find Expertise</span> For Your
-                Specific Eye Concern.
+        <div className="relative z-1 flex min-w-0 flex-col overflow-hidden">
+          <div className="flex items-start justify-between gap-5 max-narrow:flex-col">
+            <div className="min-w-0 max-w-110">
+              <Eyebrow dash={false}>Meet the specialists</Eyebrow>
+              <h2 className="mb-4 text-[clamp(28px,3vw,38px)] leading-[1.25] text-navy">
+                The <span className="text-orange">Right Eye Specialist</span>
+                <br />
+                For Your Specific Eye
+                <br />
+                Concern
               </h2>
             </div>
-            <TeamButton />
+            <div className="max-narrow:hidden">
+              <TeamButton />
+            </div>
           </div>
-          <p className="mb-8 max-w-150 text-base leading-[1.6] text-[#555c62]">
-            Get personalized eye care plans from our experienced
-            ophthalmologists with ongoing support from our specialist team to
-            protect and restore your vision.
+          <p className="mb-9 max-w-124 text-base leading-[1.65] text-[#353535]">
+            Our eye doctors work in subspeciality teams, so your care is led by
+            a specialist who focuses on your type of eye condition. Search our
+            doctors by speciality or branch, and book a consultation.
           </p>
 
-          <div className="mb-8 flex gap-10 max-wide:gap-6 max-narrow:flex-col max-narrow:gap-6">
-            {stats.map(([value, suffix, label, copy]) => (
+          <div className="mb-7 hidden max-narrow:block">
+            <TeamButton mobile />
+          </div>
+
+          <div className="mb-9 grid grid-cols-3 gap-5 max-narrow:mb-7 max-narrow:gap-3">
+            {stats.map(([value, suffix, label]) => (
               <div key={label} className="min-w-0">
-                <strong
-                  className={`block text-[42px] leading-none ${label === "Satisfied patients" ? "text-orange" : "text-navy"}`}
-                >
-                  <CountUp value={value} suffix={suffix} />
+                <strong className="block text-[40px] leading-none text-orange max-narrow:text-[32px]">
+                  {value}{suffix}
                 </strong>
-                <b className="mt-1.5 block text-[15px] text-navy">{label}</b>
-                <p className="mt-1 max-w-45 text-[13px] leading-[1.5] text-[#6b7280]">
-                  {copy}
-                </p>
+                <b className="mt-3 block text-[14px] leading-[1.25] text-navy max-narrow:text-[11px]">{label}</b>
               </div>
             ))}
           </div>
 
           <div
             ref={sliderRef}
-            className="flex snap-x snap-mandatory items-end gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-narrow:flex-col max-narrow:items-stretch"
+            className="mt-auto flex snap-x snap-mandatory items-end gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-narrow:-mx-[var(--page-gutter)] max-narrow:px-[var(--page-gutter)] max-narrow:[scroll-padding-inline:var(--page-gutter)]"
             onScroll={(event) => {
               const slider = event.currentTarget;
               const cards = Array.from(slider.children) as HTMLElement[];
@@ -242,8 +231,8 @@ export function AboutDoctors() {
             <DoctorCard doctor={doctors[2]} variant="dark" />
           </div>
 
-          <div className="mt-8 flex items-center gap-4 max-narrow:hidden">
-            <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#b8b8b8]">
+          <div className="mt-7 flex items-center gap-3 max-narrow:hidden">
+            <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#b8b8b8]">
               <span
                 className="block h-full rounded-full bg-navy transition-[width] duration-500 ease-out"
                 style={{ width: `${((activeDoctor + 1) / doctors.length) * 100}%` }}
@@ -254,7 +243,7 @@ export function AboutDoctors() {
               aria-label="Previous specialist"
               disabled={activeDoctor === 0}
               onClick={() => moveSlider(-1)}
-              className="grid h-10 w-10 place-items-center rounded-full border border-navy text-lg text-navy transition-[transform,background-color,color,opacity] duration-300 hover:-translate-x-1 hover:bg-navy hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:translate-x-0 disabled:hover:bg-transparent disabled:hover:text-navy"
+              className="grid h-9 w-9 place-items-center rounded-full border border-navy text-base text-navy transition-[transform,background-color,color,opacity] duration-300 hover:-translate-x-1 hover:bg-navy hover:text-white disabled:cursor-not-allowed disabled:opacity-100 disabled:hover:translate-x-0 disabled:hover:bg-transparent disabled:hover:text-navy"
             >
               ←
             </button>
@@ -263,7 +252,7 @@ export function AboutDoctors() {
               aria-label="Next specialist"
               disabled={activeDoctor === doctors.length - 1}
               onClick={() => moveSlider(1)}
-              className="grid h-10 w-10 place-items-center rounded-full border border-navy text-lg text-navy transition-[transform,background-color,color,opacity] duration-300 hover:translate-x-1 hover:bg-navy hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:translate-x-0 disabled:hover:bg-transparent disabled:hover:text-navy"
+              className="grid h-9 w-9 place-items-center rounded-full border border-navy text-base text-navy transition-[transform,background-color,color,opacity] duration-300 hover:translate-x-1 hover:bg-navy hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-x-0 disabled:hover:bg-transparent disabled:hover:text-navy"
             >
               →
             </button>

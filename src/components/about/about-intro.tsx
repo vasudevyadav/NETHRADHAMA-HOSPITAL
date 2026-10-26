@@ -11,7 +11,7 @@ const stats: [number, string, string][] = [
 export function AboutIntro() {
   return (
     <section
-      className="bg-navy px-[var(--page-gutter)] py-20 scroll-mt-6 max-narrow:py-12"
+      className="bg-navy px-[var(--page-gutter)] py-20 scroll-mt-6 max-tablet:py-14 max-narrow:py-10"
       id="about-intro"
     >
       <div className="grid w-full grid-cols-2 gap-16.25 max-tablet:grid-cols-1 max-tablet:gap-10">
@@ -36,13 +36,13 @@ export function AboutIntro() {
             you know independent experts have reviewed how safely and carefully
             we treat you.
           </p>
-          <div className="mt-auto grid grid-cols-3 gap-px overflow-hidden rounded-[9px] bg-white/35 max-tablet:mt-10 max-narrow:grid-cols-1 max-narrow:gap-3 max-narrow:bg-transparent">
+          <div className="mt-auto grid grid-cols-3 gap-px overflow-hidden rounded-[9px] bg-white/35 max-tablet:mt-10">
             {stats.map(([value, suffix, label]) => (
               <div
                 key={label}
-                className="flex min-w-0 flex-col gap-2.5 bg-orange px-5 py-6 max-narrow:rounded-[9px]"
+                className="flex min-w-0 flex-col gap-2.5 bg-orange px-5 py-6 max-narrow:px-3 max-narrow:py-4"
               >
-                <strong className="text-[44px] leading-none text-white">
+                <strong className="text-[44px] leading-none text-white max-narrow:text-[30px]">
                   <CountUp value={value} suffix={suffix} />
                 </strong>
                 <span className="text-[13px] font-bold leading-[1.3] text-white">
