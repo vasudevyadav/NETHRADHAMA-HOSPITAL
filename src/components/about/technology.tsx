@@ -28,7 +28,7 @@ export function Technology() {
   const [activeEquipment, setActiveEquipment] = useState(0);
 
   return (
-    <section className="bg-navy px-[var(--page-gutter)] py-16 text-white max-narrow:py-12">
+    <section id="eye-care-technology" className="bg-navy px-[var(--page-gutter)] py-16 text-white max-tablet:py-14 max-narrow:py-10">
       <div className="grid w-full grid-cols-[.55fr_1.45fr] items-center gap-12 max-tablet:grid-cols-1 max-tablet:gap-10">
         <div className="min-w-0">
           <Eyebrow className="text-orange!">Eye Care Technology</Eyebrow>
@@ -48,7 +48,7 @@ export function Technology() {
           </ContactButton>
         </div>
         <div
-          className="grid h-136 gap-3 transition-[grid-template-columns] duration-700 ease-[cubic-bezier(.22,1,.36,1)] max-narrow:h-auto max-narrow:grid-cols-1!"
+          className="technology-slider grid h-136 gap-3 transition-[grid-template-columns] duration-700 ease-[cubic-bezier(.22,1,.36,1)] max-narrow:-mx-[var(--page-gutter)] max-narrow:h-auto max-narrow:overflow-x-auto max-narrow:px-[var(--page-gutter)] max-narrow:pb-2 max-narrow:[scrollbar-width:none] max-narrow:[&::-webkit-scrollbar]:hidden"
           style={{
             gridTemplateColumns: equipment
               .map((_, index) =>
@@ -64,7 +64,7 @@ export function Technology() {
               tabIndex={0}
               onMouseEnter={() => setActiveEquipment(index)}
               onFocus={() => setActiveEquipment(index)}
-              className={`group relative h-full overflow-hidden rounded-2xl bg-[#1b4d5c] transition-[transform,box-shadow,filter] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_22px_42px_#00000040] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-orange max-narrow:h-44 ${activeEquipment === index ? "brightness-100" : "brightness-80"}`}
+              className={`group relative h-full snap-center overflow-hidden rounded-2xl bg-[#1b4d5c] transition-[transform,box-shadow,filter] duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_22px_42px_#00000040] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-orange max-narrow:h-56 ${activeEquipment === index ? "brightness-100" : "brightness-80"}`}
             >
               <Image
                 src={image}
@@ -78,7 +78,7 @@ export function Technology() {
                 <Image src={icon} alt="" width={22} height={22} />
               </span>
               <b
-                className={`absolute bottom-4 left-4 whitespace-nowrap text-white transition-[font-size,transform] duration-500 ${activeEquipment === index ? "translate-x-1 text-2xl" : "text-lg"}`}
+                className={`absolute bottom-4 left-4 whitespace-nowrap text-white transition-[font-size,transform] duration-500 max-narrow:translate-x-0 max-narrow:text-xl ${activeEquipment === index ? "translate-x-1 text-2xl" : "text-lg"}`}
               >
                 {name}
               </b>

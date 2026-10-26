@@ -67,7 +67,7 @@ export function Awards() {
           Awards &amp; <span className="text-orange">Recognition</span>
         </h2>
         <div
-          className="flex flex-wrap items-center justify-center gap-3"
+          className="flex items-center justify-center gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-narrow:-mx-[var(--page-gutter)] max-narrow:justify-start max-narrow:px-[var(--page-gutter)]"
           role="tablist"
           aria-label="Award categories"
         >
@@ -86,7 +86,7 @@ export function Awards() {
                   if (match >= 0) setAwardIndex(match);
                 }
               }}
-              className="rounded-full bg-white px-6 py-2.5 text-[15px] text-[#6b7280] shadow-[0_4px_6px_#00000014] transition-[transform,background-color,color,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_8px_18px_#00234520] aria-selected:bg-[#1f256a] aria-selected:font-semibold aria-selected:text-white"
+              className="shrink-0 rounded-full bg-white px-6 py-2.5 text-[15px] text-[#6b7280] shadow-[0_4px_6px_#00000014] transition-[transform,background-color,color,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_8px_18px_#00234520] aria-selected:bg-[#1f256a] aria-selected:font-semibold aria-selected:text-white"
             >
               {tab}
             </button>
@@ -94,8 +94,8 @@ export function Awards() {
         </div>
       </div>
 
-      <div className="mt-14 grid grid-cols-[.72fr_.95fr_.83fr] items-center gap-8 max-wide:gap-6 max-tablet:grid-cols-1 max-tablet:justify-items-center">
-        <div className="max-w-65 max-tablet:order-2 max-tablet:text-center">
+      <div className="mt-14 grid grid-cols-[.72fr_.95fr_.83fr] items-center gap-8 max-wide:gap-6 max-tablet:mt-9 max-tablet:grid-cols-2 max-tablet:items-start max-tablet:justify-items-center max-narrow:grid-cols-1">
+        <div className="max-w-65 max-tablet:order-2 max-tablet:self-center max-tablet:text-center max-narrow:order-2">
           <h3 className="mb-4 text-[28px] leading-[1.25] text-navy">
             We&apos;ve Got Great Awards
           </h3>
@@ -129,11 +129,11 @@ export function Awards() {
           </div>
         </div>
 
-        <div className="flex w-full max-w-75 flex-col gap-4 max-tablet:order-3">
+        <div className="flex w-full max-w-75 flex-col gap-4 max-tablet:order-3 max-tablet:col-span-2 max-tablet:max-w-none max-tablet:flex-row max-tablet:overflow-x-auto max-tablet:pb-2 max-tablet:[scrollbar-width:none] max-tablet:[&::-webkit-scrollbar]:hidden max-narrow:col-span-1 max-narrow:-mx-[var(--page-gutter)] max-narrow:w-[calc(100%+2*var(--page-gutter))] max-narrow:px-[var(--page-gutter)]">
           {smallAwards.map(([badge, title, series, year]) => (
             <article
               key={title}
-              className="flex items-center gap-4 rounded-[14px] bg-white p-4 shadow-[0_4px_7px_#00000021] transition-[transform,box-shadow] duration-300 hover:translate-x-2 hover:shadow-[0_8px_18px_#00234524]"
+              className="flex min-w-65 flex-1 snap-center items-center gap-4 rounded-[14px] bg-white p-4 shadow-[0_4px_7px_#00000021] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_8px_18px_#00234524]"
             >
               <span className="grid h-13 w-13 shrink-0 place-items-center whitespace-pre-line rounded-[10px] bg-[#1f256a] text-center text-[8px] font-bold text-white">
                 {badge}

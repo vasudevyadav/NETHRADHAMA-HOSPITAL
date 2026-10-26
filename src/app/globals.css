@@ -104,6 +104,25 @@
 
 /* Match the services swipe layout while retaining desktop grids. */
 @media (width < 620px) {
+  .technology-slider {
+    grid-template-columns: none !important;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 330px);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-gutter);
+    overscroll-behavior-x: contain;
+  }
+
+  .technology-slider > article {
+    filter: brightness(1) !important;
+  }
+
+  /* Side-entry reveals can momentarily look clipped on narrow screens. */
+  .scroll-reveal-pending.scroll-reveal-from-left,
+  .scroll-reveal-pending.scroll-reveal-from-right {
+    transform: translate3d(0, 32px, 0);
+  }
+
   .mobile-card-scroll {
     grid-template-columns: none;
     grid-auto-flow: column;

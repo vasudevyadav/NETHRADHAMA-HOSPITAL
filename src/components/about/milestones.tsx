@@ -130,31 +130,36 @@ function DesktopTimeline({
 
 function MobileTimeline() {
   return (
-    <ol className="mt-10 grid gap-5 lg:hidden">
-      {milestones.map((milestone, index) => (
-        <li
-          key={milestone.title}
-          className="relative flex gap-4 rounded-2xl bg-[#ffffff0d] p-5 pl-6"
-        >
-          <span className="absolute top-5 left-0 h-6 w-6 -translate-x-1/2 rounded-full border-4 border-navy bg-orange" />
-          <div className="min-w-0">
-            <span className="mb-2 inline-block rounded bg-orange px-3 py-1.25 text-[12px] text-white">
-              {`0${index + 1} · ${milestone.tag}`}
-            </span>
-            <p className="text-[13px] text-[#afc0d3]">{milestone.eyebrow}</p>
-            <p className="text-[36px] leading-none text-orange">
-              {milestone.big}
-            </p>
-            <p className="mt-1.5 text-[15px] font-bold text-white">
-              {milestone.title}
-            </p>
-            <p className="mt-1 text-[13px] leading-[1.4] text-[#afc0d3]">
-              {milestone.copy}
-            </p>
-          </div>
-        </li>
-      ))}
-    </ol>
+    <div className="lg:hidden">
+      <p className="mt-7 mb-3 text-right text-xs font-bold uppercase tracking-[.12em] text-[#afc0d3]">
+        Swipe to explore →
+      </p>
+      <ol className="-mx-[var(--page-gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--page-gutter)] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {milestones.map((milestone, index) => (
+          <li
+            key={milestone.title}
+            className="relative flex min-h-55 w-[min(82vw,360px)] shrink-0 snap-center gap-4 rounded-2xl border border-white/10 bg-[#ffffff0d] p-5 pl-6 first:snap-start last:snap-end"
+          >
+            <span className="absolute top-5 left-3 h-6 w-6 rounded-full border-4 border-navy bg-orange" />
+            <div className="min-w-0 pl-5">
+              <span className="mb-2 inline-block rounded bg-orange px-3 py-1.25 text-[12px] text-white">
+                {`0${index + 1} · ${milestone.tag}`}
+              </span>
+              <p className="text-[13px] text-[#afc0d3]">{milestone.eyebrow}</p>
+              <p className="text-[36px] leading-none text-orange">
+                {milestone.big}
+              </p>
+              <p className="mt-1.5 text-[15px] font-bold text-white">
+                {milestone.title}
+              </p>
+              <p className="mt-1 text-[13px] leading-[1.4] text-[#afc0d3]">
+                {milestone.copy}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -196,7 +201,8 @@ export function Milestones() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[url('/images/about/milestones-bg.webp')] bg-cover bg-center px-[var(--page-gutter)] py-12 text-white max-narrow:py-12"
+      id="our-journey"
+      className="relative overflow-hidden bg-[url('/images/about/milestones-bg.webp')] bg-cover bg-center px-[var(--page-gutter)] py-12 text-white max-narrow:py-10"
     >
       <div className="absolute inset-0 bg-[linear-gradient(152deg,#020b18f5_25%,#0a1f33ee_50%,#020b18f5_75%)]" />
       <p
