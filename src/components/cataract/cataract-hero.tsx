@@ -22,7 +22,7 @@ function HeroTitle() {
 
 function HeroActions() {
   return (
-    <div className="flex flex-wrap items-center gap-4 max-narrow:w-full max-narrow:flex-col max-narrow:items-stretch">
+    <div className="flex flex-col items-end gap-4 max-narrow:w-full max-narrow:items-stretch">
       <a
         href="tel:+919845195898"
         className="flex items-center gap-3 rounded-full bg-white py-3 pl-4 pr-6 shadow-[0_2px_4px_#00000014] max-narrow:w-full"
@@ -63,7 +63,7 @@ export function CataractHero() {
           className="object-cover max-narrow:object-[68%_center]"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,#07172d99_0%,transparent_62%)] max-narrow:bg-[linear-gradient(180deg,transparent_35%,#07172d66_100%)]" />
+        <div className="absolute inset-0 max-narrow:bg-[linear-gradient(180deg,transparent_35%,#07172d66_100%)]" />
         <div className="absolute inset-x-0 bottom-10 z-1 flex items-end justify-between gap-8 px-[var(--page-gutter)] max-narrow:hidden">
           <HeroTitle />
           <HeroActions />

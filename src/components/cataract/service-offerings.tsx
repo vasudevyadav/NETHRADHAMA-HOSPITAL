@@ -28,7 +28,7 @@ export function ServiceOfferings() {
           <button
             type="button"
             aria-label="Play video"
-            className="absolute bottom-6 right-6 size-15"
+            className="absolute bottom-0 right-0 size-30 max-tablet:size-24 max-narrow:size-20"
           >
             <Image src="/images/cataract/icon-play-video.svg" alt="" fill aria-hidden="true" />
           </button>
@@ -52,6 +52,17 @@ export function ServiceOfferings() {
                 {tab}
               </button>
             ))}
+            <div className="ml-auto flex items-center gap-3">
+              <span className="size-2.5 shrink-0 rounded-full bg-orange" aria-hidden="true" />
+              <button
+                type="button"
+                aria-label="Next service"
+                onClick={() => setActive((prev) => (prev + 1) % tabs.length)}
+                className="grid size-10 shrink-0 place-items-center rounded-full border border-navy bg-white text-lg font-semibold text-navy"
+              >
+                →
+              </button>
+            </div>
           </div>
           <p className="mb-6 text-lg leading-[1.35] text-[#f6f6f6]">
             The only way to get rid of cataracts is through a cataract

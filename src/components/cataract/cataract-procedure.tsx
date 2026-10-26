@@ -32,7 +32,7 @@ export function CataractProcedure() {
           {procedures.map(([photo, title, desc]) => (
             <div
               key={title}
-              className="rounded-[20px] bg-white pb-8 shadow-[0_0_11px_#00000014]"
+              className="rounded-[20px] bg-white pb-8 shadow-[0_0_11px_#0000000a]"
             >
               <div className="relative mb-7 h-66 overflow-hidden rounded-t-[20px]">
                 <Image src={photo} alt={title} fill className="object-cover" sizes="(min-width: 900px) 30vw, 90vw" />

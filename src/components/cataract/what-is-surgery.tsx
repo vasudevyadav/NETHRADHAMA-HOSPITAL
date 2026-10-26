@@ -5,11 +5,11 @@ export function WhatIsSurgery() {
     <section className="bg-gradient-to-b from-[#fbfafc] to-[#f1f5f8] px-[var(--page-gutter)] py-20 max-narrow:py-12">
       <div className="mx-auto grid max-w-300 grid-cols-[1fr_1fr] items-center gap-16 max-tablet:grid-cols-1">
         <div>
-          <h2 className="mb-5 text-[clamp(26px,3.2vw,40px)] font-bold uppercase leading-[1.15] text-[#151515]">
+          <h2 className="mb-5 text-[clamp(28px,3.6vw,46px)] font-bold uppercase leading-[1.1] text-[#151515]">
             What is <span className="text-orange">Cataract Surgery?</span>
           </h2>
           <div className="mb-8 flex flex-col gap-4 text-[#727274]">
-            <p className="text-lg font-bold leading-[1.3]">
+            <p className="text-[20px] font-bold leading-[1.2]">
               Cataracts are clouding the natural, clear lens of the eye. It
               usually develops as we age, but occasionally, cataract
               formation may be seen in newborn babies and young ones too.

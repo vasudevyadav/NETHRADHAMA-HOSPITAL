@@ -1,10 +1,10 @@
 import Image from "next/image";
 
 const steps: [string, string, string][] = [
-  ["/images/cataract/process-appointment.jpg", "Make Appointment", "Medical dolor reprehender velit dolore fugiat"],
-  ["/images/cataract/process-consultant.jpg", "Get Consultant", "Medical dolor reprehender velit dolore fugiat"],
-  ["/images/cataract/process-treatment.jpg", "Take Treatment", "Medical dolor reprehender velit dolore fugiat"],
-  ["/images/cataract/process-relief.jpg", "Get Relief", "Medical dolor reprehender velit dolore fugiat"],
+  ["/images/cataract/process-appointment.jpg", "Make Appointment", "Book a convenient visit with our eye care team"],
+  ["/images/cataract/process-consultant.jpg", "Get Consultant", "Meet our specialist for a detailed eye evaluation"],
+  ["/images/cataract/process-treatment.jpg", "Take Treatment", "Undergo your personalized cataract procedure"],
+  ["/images/cataract/process-relief.jpg", "Get Relief", "Enjoy clear, comfortable vision after recovery"],
 ];
 
 export function WorkingProcess() {
@@ -22,15 +22,15 @@ export function WorkingProcess() {
           </h2>
         </div>
         <p className="max-w-102 pt-7 text-lg leading-[1.4] text-white">
-          We are privileged to work with hundreds of future-thinking
-          medial,including many of the world&rsquo;s top hardware, software,
-          and brands,feel safe and comfortable in establishing.
+          We walk with every patient from the first consultation to full
+          recovery, pairing advanced diagnostics with an experienced surgical
+          team you can trust.
         </p>
       </div>
       <div className="mx-auto grid max-w-290 grid-cols-4 gap-6 max-wide:grid-cols-2 max-narrow:grid-cols-1">
         {steps.map(([photo, title, desc]) => (
           <div key={title} className="relative pt-24">
-            <div className="relative z-1 mx-auto size-49 overflow-hidden rounded-full border-8 border-white shadow-[0_0_30px_#17293605]">
+            <div className="relative z-1 mx-auto size-49 overflow-hidden rounded-full border-[10px] border-white shadow-[0_0_30px_#17293605]">
               <Image src={photo} alt="" fill className="object-cover" sizes="197px" />
             </div>
             <div className="relative -mt-24 flex flex-col items-center gap-1.5 rounded-[11px] bg-white px-5 pb-9 pt-28 text-center before:absolute before:inset-x-0 before:top-0 before:h-1.25 before:rounded-t-[11px] before:bg-orange">
