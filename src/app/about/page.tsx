@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   description:
     "Nethradhama is a super speciality eye hospital serving Karnataka since 1994 — our story, leadership, milestones, specialists and awards.",
 };
-  
+
 export default function AboutPage() {
   return (
     <HomeInteractions>
