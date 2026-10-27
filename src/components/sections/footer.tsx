@@ -33,7 +33,8 @@ export function Footer() {
         <h3 className="text-white text-lg mb-4.5">Nethradhama</h3>
         <Link className={footerLinkClass} href="/about">About</Link>
         <ContactButton className={footerLinkClass} title="Awards">Awards</ContactButton>
-        <ContactButton className={footerLinkClass} title="Education &amp; research">Education &amp; research</ContactButton>
+        <Link className={footerLinkClass} href="/equipment">Eye-care technology</Link>
+        <Link className={footerLinkClass} href="/education">Education &amp; research</Link>
         <ContactButton className={footerLinkClass} title="Careers">Careers</ContactButton>
         <ContactButton className={footerLinkClass} title="Contact">Contact</ContactButton>
       </div>
