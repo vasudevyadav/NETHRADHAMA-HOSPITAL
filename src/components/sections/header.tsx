@@ -126,6 +126,22 @@ function MobileMenu() {
                   →
                 </span>
               </Link>
+              <Link
+                className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
+                href="/equipment"
+                onClick={() => setOpen(false)}
+              >
+                <span className="flex items-center"><small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">03</small>Eye-Care Technology</span>
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">→</span>
+              </Link>
+              <Link
+                className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
+                href="/education"
+                onClick={() => setOpen(false)}
+              >
+                <span className="flex items-center"><small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">04</small>Education &amp; Fellowships</span>
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">→</span>
+              </Link>
               {mobileNavLinks.map(([label, id], index) => (
                 <Link
                   key={id}
@@ -181,6 +197,8 @@ function MainNavigation() {
   const pathname = usePathname();
   const onTreatments = pathname.startsWith("/treatments");
   const onAbout = pathname === "/about";
+  const onEquipment = pathname === "/equipment";
+  const onEducation = pathname === "/education";
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -224,6 +242,20 @@ function MainNavigation() {
         aria-current={onAbout ? "page" : undefined}
       >
         About
+      </Link>
+      <Link
+        className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${onEquipment ? "border-orange text-orange" : "border-transparent text-[#252d3c] hover:border-orange"} max-wide:text-xs`}
+        href="/equipment"
+        aria-current={onEquipment ? "page" : undefined}
+      >
+        Technology
+      </Link>
+      <Link
+        className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${onEducation ? "border-orange text-orange" : "border-transparent text-[#252d3c] hover:border-orange"} max-wide:text-xs`}
+        href="/education"
+        aria-current={onEducation ? "page" : undefined}
+      >
+        Education
       </Link>
     </nav>
   );

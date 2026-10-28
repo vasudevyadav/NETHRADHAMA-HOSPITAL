@@ -35,9 +35,130 @@
   50% { filter: brightness(1.35); transform: scale(1.06); }
 }
 
+@keyframes motion-soft-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+@keyframes motion-sheen {
+  0% { transform: translate3d(-180%, 0, 0) skewX(-22deg); }
+  100% { transform: translate3d(260%, 0, 0) skewX(-22deg); }
+}
+
 .chairman-badge { animation: chairman-badge-in 650ms cubic-bezier(.22,1,.36,1) both; }
 .chairman-counter { animation: chairman-counter-in 720ms 680ms cubic-bezier(.22,1,.36,1) both; }
 .chairman-stars { display: inline-block; animation: star-shimmer 1800ms 1400ms ease-in-out infinite; }
+
+html { scroll-behavior: smooth; }
+
+.motion-hero { isolation: isolate; }
+.motion-hero img {
+  transform: translate3d(0, var(--hero-shift, 0), 0) scale(1.035);
+  transition: transform 120ms linear;
+  will-change: transform;
+}
+.motion-hero-item {
+  opacity: 0;
+  filter: blur(2px);
+  transform: translate3d(0, 80px, 0);
+  transition:
+    opacity 1800ms cubic-bezier(.16, 1, .3, 1),
+    filter 1800ms cubic-bezier(.16, 1, .3, 1),
+    transform 1800ms cubic-bezier(.16, 1, .3, 1);
+  transition-delay: calc(80ms + var(--motion-index, 0) * 110ms);
+}
+.motion-hero-item.motion-hero-title {
+  transform: translate3d(-150px, 0, 0);
+}
+.motion-hero-item.motion-hero-eyebrow {
+  transform: translate3d(130px, 0, 0);
+}
+.motion-hero-ready .motion-hero-item {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+}
+
+.motion-reveal-item {
+  opacity: 0;
+  filter: blur(3px);
+  transform: translate3d(0, 70px, 0);
+  transition:
+    opacity 1100ms cubic-bezier(.16, 1, .3, 1),
+    filter 1100ms cubic-bezier(.16, 1, .3, 1),
+    transform 1100ms cubic-bezier(.16, 1, .3, 1),
+    clip-path 1250ms cubic-bezier(.16, 1, .3, 1);
+  transition-delay: var(--motion-delay, 0ms);
+  will-change: opacity, transform;
+}
+.motion-heading-reveal { transform: translate3d(-105px, 0, 0); }
+.motion-copy-reveal { transform: translate3d(0, 55px, 0); }
+.motion-card-reveal { transform: translate3d(0, 80px, 0) scale(.96); }
+.motion-image-reveal {
+  clip-path: inset(0 100% 0 0);
+  filter: blur(0);
+  transform: scale(1.08);
+}
+.motion-reveal-item.motion-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+}
+.motion-image-reveal.motion-visible {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+
+.motion-card {
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 520ms cubic-bezier(.16, 1, .3, 1),
+    box-shadow 520ms cubic-bezier(.16, 1, .3, 1),
+    border-color 420ms ease,
+    background-color 420ms ease;
+}
+.motion-card img {
+  transition: transform 700ms cubic-bezier(.16, 1, .3, 1), filter 420ms ease;
+}
+@media (hover: hover) {
+  .motion-card:hover { transform: translate3d(0, -7px, 0); }
+  .motion-card:hover img { transform: scale(1.045); }
+  .motion-card:hover .motion-image-reveal.motion-visible { transform: scale(1.045); }
+}
+
+.motion-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
+  transition:
+    transform 320ms cubic-bezier(.16, 1, .3, 1),
+    box-shadow 320ms ease,
+    background-color 320ms ease,
+    color 320ms ease,
+    border-color 320ms ease;
+}
+.motion-cta::after {
+  position: absolute;
+  inset: -40% auto -40% -35%;
+  z-index: -1;
+  width: 28%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .34), transparent);
+  transform: translate3d(-180%, 0, 0) skewX(-22deg);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .motion-cta:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 12px 28px rgb(6 35 68 / .18);
+  }
+  .motion-cta:hover::after { animation: motion-sheen 760ms cubic-bezier(.16, 1, .3, 1); }
+}
+
+main [class*="rounded-full"][class*="absolute"] {
+  animation: motion-soft-float 4.8s ease-in-out infinite;
+}
 
 .scroll-reveal {
   transition:
@@ -100,6 +221,14 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
+  .motion-hero-item,
+  .motion-reveal-item {
+    opacity: 1 !important;
+    filter: none !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+  .motion-hero img { transform: none !important; }
 }
 
 /* Match the services swipe layout while retaining desktop grids. */

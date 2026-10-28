@@ -6,16 +6,60 @@ export function ScrollReveal() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>("main#top > section:not([data-scroll-story]), main#top > div"),
-    );
-    const directions = [
-      "scroll-reveal-from-up",
-      "scroll-reveal-from-left",
-      "scroll-reveal-from-right",
-      "scroll-reveal-from-down",
-    ];
+    const main = document.querySelector<HTMLElement>("main#top");
+    if (!main) return;
+
+    const sections = Array.from(main.querySelectorAll<HTMLElement>(":scope > section:not([data-scroll-story]), :scope > div"));
     const observed: HTMLElement[] = [];
+
+    const hero = sections[0];
+    const heroItems = hero
+      ? Array.from(hero.querySelectorAll<HTMLElement>("h1, h1 + p, p:first-of-type, a, button"))
+      : [];
+    hero?.classList.add("motion-hero");
+    heroItems.forEach((item, index) => {
+      item.classList.add("motion-hero-item");
+      if (item.tagName === "H1") item.classList.add("motion-hero-title");
+      else if (item.tagName === "P" && index === 0) item.classList.add("motion-hero-eyebrow");
+      item.style.setProperty("--motion-index", String(index));
+    });
+    requestAnimationFrame(() => hero?.classList.add("motion-hero-ready"));
+
+    const cards = Array.from(main.querySelectorAll<HTMLElement>("article"));
+    cards.forEach((card) => card.classList.add("motion-card"));
+
+    const ctas = Array.from(
+      main.querySelectorAll<HTMLElement>('a[class*="rounded-full"], button[class*="rounded-full"]'),
+    );
+    ctas.forEach((cta) => cta.classList.add("motion-cta"));
+
+    const revealItems: HTMLElement[] = [];
+    for (const section of sections.slice(1)) {
+      const candidates = Array.from(
+        section.querySelectorAll<HTMLElement>(
+          'h2, h3, article, li, p, img, [class*="grid"] > a, [class*="grid"] > div',
+        ),
+      );
+
+      const items = candidates.filter((item, index, all) => {
+        if (all.indexOf(item) !== index) return false;
+        const article = item.closest("article");
+        if (article && article !== item) return false;
+        const cardParent = item.parentElement?.closest<HTMLElement>("article");
+        return !cardParent || cardParent === item;
+      });
+
+      items.slice(0, 60).forEach((item, index) => {
+        item.classList.add("motion-reveal-item");
+        if (item.tagName === "H2" || item.tagName === "H3") item.classList.add("motion-heading-reveal");
+        else if (item.tagName === "IMG") item.classList.add("motion-image-reveal");
+        else if (item.tagName === "ARTICLE" || item.tagName === "A" || item.matches('[class*="grid"] > div')) {
+          item.classList.add("motion-card-reveal");
+        } else item.classList.add("motion-copy-reveal");
+        item.style.setProperty("--motion-delay", `${Math.min(index % 8, 7) * 75}ms`);
+        revealItems.push(item);
+      });
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -23,37 +67,58 @@ export function ScrollReveal() {
           if (!entry.isIntersecting) continue;
           const element = entry.target as HTMLElement;
           requestAnimationFrame(() => {
-            element.classList.remove("scroll-reveal-pending");
-            element.classList.add("scroll-reveal-visible");
+            element.classList.add("motion-visible");
           });
           observer.unobserve(element);
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -22% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -7% 0px" },
     );
 
-    for (const [index, element] of sections.entries()) {
-      if (element.getBoundingClientRect().top <= window.innerHeight * 0.82) continue;
-      element.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
-      element.classList.add(
-        "scroll-reveal",
-        "scroll-reveal-pending",
-        directions[index % directions.length],
-      );
+    for (const element of revealItems) {
+      if (element.getBoundingClientRect().top <= window.innerHeight * 0.92) {
+        element.classList.add("motion-visible");
+        continue;
+      }
       observed.push(element);
       observer.observe(element);
     }
 
+    const heroImage = hero?.querySelector<HTMLElement>("img");
+    let frame = 0;
+    const updateHero = () => {
+      frame = 0;
+      if (!heroImage || window.innerWidth < 900) return;
+      const progress = Math.min(window.scrollY / Math.max(hero?.offsetHeight ?? 1, 1), 1);
+      heroImage.style.setProperty("--hero-shift", `${progress * 24}px`);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(updateHero);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => {
       observer.disconnect();
-      for (const element of observed) {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+      hero?.classList.remove("motion-hero", "motion-hero-ready");
+      heroImage?.style.removeProperty("--hero-shift");
+      for (const item of heroItems) {
+        item.classList.remove("motion-hero-item", "motion-hero-title", "motion-hero-eyebrow");
+        item.style.removeProperty("--motion-index");
+      }
+      for (const card of cards) card.classList.remove("motion-card");
+      for (const cta of ctas) cta.classList.remove("motion-cta");
+      for (const element of revealItems) {
         element.classList.remove(
-          "scroll-reveal",
-          "scroll-reveal-pending",
-          "scroll-reveal-visible",
-          ...directions,
+          "motion-reveal-item",
+          "motion-visible",
+          "motion-heading-reveal",
+          "motion-image-reveal",
+          "motion-card-reveal",
+          "motion-copy-reveal",
         );
-        element.style.removeProperty("--reveal-delay");
+        element.style.removeProperty("--motion-delay");
       }
     };
   }, []);
