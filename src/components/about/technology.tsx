@@ -48,6 +48,7 @@ export function Technology() {
           </ContactButton>
         </div>
         <div
+          data-auto-slide
           className="technology-slider grid h-136 gap-3 transition-[grid-template-columns] duration-700 ease-[cubic-bezier(.22,1,.36,1)] max-narrow:-mx-[var(--page-gutter)] max-narrow:h-auto max-narrow:overflow-x-auto max-narrow:px-[var(--page-gutter)] max-narrow:pb-2 max-narrow:[scrollbar-width:none] max-narrow:[&::-webkit-scrollbar]:hidden"
           style={{
             gridTemplateColumns: equipment

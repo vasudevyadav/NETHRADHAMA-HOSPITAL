@@ -208,6 +208,7 @@ export function AboutDoctors() {
 
           <div
             ref={sliderRef}
+            data-auto-slide
             className="mt-auto flex snap-x snap-mandatory items-end gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-narrow:-mx-[var(--page-gutter)] max-narrow:px-[var(--page-gutter)] max-narrow:[scroll-padding-inline:var(--page-gutter)]"
             onScroll={(event) => {
               const slider = event.currentTarget;
