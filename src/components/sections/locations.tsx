@@ -41,7 +41,6 @@ export function Locations() {
   const [filter, setFilter] = useState("All");
   const [activePage, setActivePage] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
-  const cardDeckRef = useRef<HTMLDivElement>(null);
   const filtered = filter === "All" ? locations : locations.filter((location) => location.region === filter);
   const pages = useMemo(() => Array.from({ length: Math.ceil(filtered.length / CARDS_PER_PAGE) }, (_, index) => filtered.slice(index * CARDS_PER_PAGE, (index + 1) * CARDS_PER_PAGE)), [filtered]);
 
@@ -63,25 +62,6 @@ export function Locations() {
     return () => { if (frame) window.cancelAnimationFrame(frame); window.removeEventListener("scroll", requestUpdate); window.removeEventListener("resize", requestUpdate); };
   }, [pages.length]);
 
-  useEffect(() => {
-    const deck = cardDeckRef.current;
-    if (!deck || filtered.length < 2) return;
-    deck.scrollTo({ left: 0 });
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) return;
-
-    const timer = window.setInterval(() => {
-      if (window.innerWidth >= 620 || deck.matches(":hover")) return;
-      const cardWidth = deck.clientWidth + 14;
-      const current = Math.round(deck.scrollLeft / cardWidth);
-      const next = (current + 1) % filtered.length;
-      deck.scrollTo({ left: next * cardWidth, behavior: "smooth" });
-    }, 3500);
-
-    return () => window.clearInterval(timer);
-  }, [filter, filtered.length]);
-
   return <section ref={sectionRef} className={`hospital-scroll-stage scroll-mt-6 ${pages.length > 1 ? "hospital-scroll-stage-active" : ""}`} id="locations">
     <div className="hospital-sticky-panel px-[var(--page-gutter)] py-3 lg:py-4">
       <div className="flex items-center justify-between gap-7.5 max-tablet:flex-wrap">
@@ -95,7 +75,7 @@ export function Locations() {
         </div>
       </div>
       <p className="sr-only" role="status">{filtered.length} hospitals shown. Page {activePage + 1} of {pages.length}.</p>
-      <div ref={cardDeckRef} className="hospital-card-deck mt-4" role="region" aria-label="Hospital cards — swipe to explore" tabIndex={0}>
+      <div data-auto-slide className="hospital-card-deck mt-4" role="region" aria-label="Hospital cards — swipe to explore" tabIndex={0}>
         {pages.map((page, index) => <div key={`${filter}-${index}`} className="hospital-card-page grid grid-cols-2 gap-4 max-narrow:grid-cols-1" data-active={activePage === index} data-position={index < activePage ? "before" : "after"}>
           {page.map((location) => <HospitalCard key={location.title} location={location} />)}
         </div>)}

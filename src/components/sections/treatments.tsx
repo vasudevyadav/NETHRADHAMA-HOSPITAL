@@ -100,6 +100,7 @@ export function Treatments() {
         </InfoButton>
       </div>
       <div
+        data-auto-slide
         className="grid grid-cols-3 gap-4.5 mt-11.5 max-tablet:grid-cols-2 max-narrow:mt-7 max-narrow:grid-flow-col max-narrow:grid-cols-none max-narrow:auto-cols-[100%] max-narrow:items-start max-narrow:overflow-x-auto max-narrow:overscroll-x-contain max-narrow:snap-x max-narrow:snap-mandatory max-narrow:pb-1 max-narrow:pr-0 max-narrow:[scrollbar-width:none] max-narrow:[&::-webkit-scrollbar]:hidden"
         role="region"
         aria-label="Specialist services. Swipe horizontally to view more treatments."

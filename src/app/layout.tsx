@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { MobileAutoSlider } from "@/components/shared/mobile-auto-slider";
 import "./globals.css";
 
 const asap = localFont({
@@ -22,7 +23,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${asap.variable} h-full antialiased scroll-smooth motion-reduce:scroll-auto`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <MobileAutoSlider />
+        {children}
+      </body>
     </html>
   );
 }

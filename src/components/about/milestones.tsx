@@ -134,7 +134,7 @@ function MobileTimeline() {
       <p className="mt-7 mb-3 text-right text-xs font-bold uppercase tracking-[.12em] text-[#afc0d3]">
         Swipe to explore →
       </p>
-      <ol className="-mx-[var(--page-gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--page-gutter)] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ol data-auto-slide className="-mx-[var(--page-gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--page-gutter)] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {milestones.map((milestone, index) => (
           <li
             key={milestone.title}

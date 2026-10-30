@@ -29,7 +29,7 @@ export function Insights() {
           content={<DetailDirectory>{articles.map(([title]) => <article key={title} className="p-5 border border-[#dbe3ed] rounded-2xl"><h3 className="text-xl mb-2">{title}</h3><ArticleButton className={outlineButtonClass} title={title}>Open article preview →</ArticleButton></article>)}</DetailDirectory>}
         >View all articles →</InfoButton>
       </div>
-      <div className="mobile-card-scroll grid grid-cols-3 gap-10.5 mt-7 max-tablet:gap-4.5 max-narrow:grid-cols-1 min-[621px]:max-tablet:grid-cols-2" role="region" aria-label="Patient guides — swipe to explore" tabIndex={0}>
+      <div data-auto-slide className="mobile-card-scroll grid grid-cols-3 gap-10.5 mt-7 max-tablet:gap-4.5 max-narrow:grid-cols-1 min-[621px]:max-tablet:grid-cols-2" role="region" aria-label="Patient guides — swipe to explore" tabIndex={0}>
         {articles.map(([title, tag, image]) => (
           <article key={title} className="group rounded-2xl border border-[#e9e4e0] bg-white shadow-[0_12px_24px_#00244308] overflow-hidden transition-[transform,box-shadow,border-color,background-color,color] duration-300 [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:border-[#062344] [@media(hover:hover)]:hover:bg-[#062344] [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:shadow-[0_18px_34px_#06234455] motion-reduce:transition-none">
             <div style={{ backgroundImage: `url(${image})` }} className="h-56.25 bg-center bg-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.04] motion-reduce:transition-none max-tablet:h-55" />
