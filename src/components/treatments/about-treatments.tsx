@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const featureCards: [string, string, string][] = [
   [
@@ -89,13 +90,13 @@ export function AboutTreatments() {
               </a>
             </p>
           </div>
-          <a
+          <Link
             href="/about"
             className="inline-flex items-center gap-3.5 rounded-full bg-orange py-2.5 pl-2.5 pr-7 text-[15px] font-bold text-white transition-transform duration-200 [@media(hover:hover)]:hover:-translate-y-0.5 active:translate-y-px motion-reduce:transition-none"
           >
             <Image src="/images/treatments/icon-arrow-circle-right.svg" alt="" width={36} height={36} aria-hidden="true" />
             More About Us
-          </a>
+          </Link>
         </div>
       </div>
     </section>
