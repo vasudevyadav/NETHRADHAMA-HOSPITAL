@@ -6,17 +6,62 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { arrowButtonClass } from "@/components/shared/arrow-button";
 
-const navLinks: [string, string][] = [
-  ["Doctors", "/doctors"],
-  ["Locations", "/locations"],
-  ["Patient information", "/#faq"],
+type MenuItem = { label: string; href: string };
+
+const menuGroups: { label: string; href: string; items: MenuItem[] }[] = [
+  { label: "Treatments", href: "/treatments", items: [
+    { label: "All Treatments", href: "/treatments" },
+    { label: "Cataract Surgery", href: "/treatments/cataract-surgery" },
+    { label: "LASIK & SMILE", href: "/treatments/lasik-smile" },
+    { label: "Retina", href: "/treatments/retina" },
+    { label: "Glaucoma", href: "/treatments/glaucoma" },
+  ] },
+  { label: "Patient Services", href: "/suman-pharma", items: [
+    { label: "Suman Pharma", href: "/suman-pharma" },
+    { label: "Suman Opticals", href: "/suman-opticals" },
+    { label: "Laboratory", href: "/laboratory" },
+    { label: "Insurance & Cashless", href: "/insurance-cashless" },
+    { label: "International Patients", href: "/international-patients" },
+    { label: "Send a Query", href: "/queries" },
+  ] },
+  { label: "About", href: "/about", items: [
+    { label: "About Nethradhama", href: "/about" },
+    { label: "Education & Training", href: "/education" },
+    { label: "Our Equipment", href: "/equipment" },
+    { label: "News & Media", href: "/news-media" },
+    { label: "Careers", href: "/careers" },
+    { label: "Annual Reports", href: "/annual-report" },
+    { label: "CME Events", href: "/cme-events" },
+    { label: "Eye Donation", href: "/eye-donation" },
+    { label: "Contact Us", href: "/contact-us" },
+  ] },
 ];
-const mobileNavLinks: [string, string][] = [
-  ["Know Your Doctor", "/doctors"],
-  ["Our Hospitals", "/locations"],
-  ["Patient Guides & Blog", "/blog"],
-  ["Patient Information", "/#faq"],
+
+const primaryLinks: MenuItem[] = [
+  { label: "Doctors", href: "/doctors" },
+  { label: "Locations", href: "/locations" },
+  { label: "Blog", href: "/blog" },
 ];
+
+const desktopLinkClass = "border-b-2 px-0 pt-4.5 pb-3.5 text-base font-semibold text-[#252d3c] transition-colors hover:border-orange hover:text-orange max-wide:text-xs";
+
+function DesktopDropdown({ group, pathname }: { group: (typeof menuGroups)[number]; pathname: string }) {
+  const active = pathname === group.href || group.items.some((item) => pathname === item.href);
+  return (
+    <div className="group/nav relative">
+      <Link href={group.href} className={`${desktopLinkClass} flex items-center gap-1 ${active ? "border-orange text-orange" : "border-transparent"}`} aria-current={pathname === group.href ? "page" : undefined}>
+        {group.label}<span className="text-[10px] transition-transform group-hover/nav:rotate-180" aria-hidden="true">▼</span>
+      </Link>
+      <div className="invisible absolute left-1/2 top-[calc(100%-2px)] z-40 w-64 -translate-x-1/2 translate-y-2 rounded-2xl border border-[#e1e7ed] bg-white p-2 opacity-0 shadow-[0_18px_50px_#00244325] transition-all duration-200 group-hover/nav:visible group-hover/nav:translate-y-0 group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:translate-y-0 group-focus-within/nav:opacity-100">
+        {group.items.map((item) => (
+          <Link key={item.href} href={item.href} className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-[#fff0e6] hover:text-orange ${pathname === item.href ? "bg-[#fff0e6] text-orange" : "text-navy"}`}>
+            {item.label}<span aria-hidden="true">→</span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -96,62 +141,16 @@ function MobileMenu() {
               Explore Nethradhama
             </p>
             <div className="grid gap-2">
-              <Link
-                className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
-                href="/about"
-                onClick={() => setOpen(false)}
-              >
-                <span className="flex items-center">
-                  <small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">
-                    01
-                  </small>
-                  About Nethradhama
-                </span>
-                <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">
-                  →
-                </span>
-              </Link>
-              <Link
-                className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
-                href="/treatments"
-                onClick={() => setOpen(false)}
-              >
-                <span className="flex items-center">
-                  <small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">
-                    02
-                  </small>
-                  Eye Treatments
-                </span>
-                <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">
-                  →
-                </span>
-              </Link>
-              <Link
-                className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
-                href="/equipment"
-                onClick={() => setOpen(false)}
-              >
-                <span className="flex items-center"><small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">03</small>Eye-Care Technology</span>
-                <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">→</span>
-              </Link>
-              <Link
-                className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
-                href="/education"
-                onClick={() => setOpen(false)}
-              >
-                <span className="flex items-center"><small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">04</small>Education &amp; Fellowships</span>
-                <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">→</span>
-              </Link>
-              {mobileNavLinks.map(([label, id], index) => (
+              {primaryLinks.map(({ label, href }, index) => (
                 <Link
-                  key={id}
+                  key={href}
                   className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
-                  href={id}
+                  href={href}
                   onClick={() => setOpen(false)}
                 >
                   <span className="flex items-center">
                     <small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">
-                      0{index + 3}
+                      0{index + 1}
                     </small>
                     {label}
                   </span>
@@ -159,6 +158,21 @@ function MobileMenu() {
                     →
                   </span>
                 </Link>
+              ))}
+              {menuGroups.map((group) => (
+                <details key={group.label} className="group rounded-xl border border-[#e4eaf0] bg-white shadow-[0_4px_12px_#00244308]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-3 text-[15px] font-bold text-navy [&::-webkit-details-marker]:hidden">
+                    {group.label}
+                    <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-xs transition-transform group-open:rotate-180">▼</span>
+                  </summary>
+                  <div className="grid gap-1 border-t border-[#e8edf2] p-2">
+                    {group.items.map((item) => (
+                      <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-[#4b5c6d] hover:bg-[#fff0e6] hover:text-orange">
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </details>
               ))}
             </div>
             <Link
@@ -193,69 +207,32 @@ function MobileMenu() {
 }
 
 function MainNavigation() {
-  const [active, setActive] = useState("");
   const pathname = usePathname();
-  const onTreatments = pathname.startsWith("/treatments");
-  const onAbout = pathname === "/about";
-  const onEquipment = pathname === "/equipment";
-  const onEducation = pathname === "/education";
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      { rootMargin: "-10% 0px -60% 0px", threshold: 0 },
-    );
-    ["treatments", "doctors", "locations", "faq"].forEach((id) => {
-      const node = document.getElementById(id);
-      if (node) observer.observe(node);
-    });
-    return () => observer.disconnect();
-  }, []);
   return (
     <nav
       aria-label="Main navigation"
       className="flex items-center gap-7 ml-auto max-tablet:hidden"
     >
-      <Link
-        className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${onTreatments ? "border-orange text-orange" : "border-transparent text-[#252d3c] hover:border-orange"} max-wide:text-xs max-wide:gap-4`}
-        href="/treatments"
-        aria-current={onTreatments ? "page" : undefined}
-      >
-        Treatments
-      </Link>
-      {navLinks.map(([label, id]) => (
+      <DesktopDropdown group={menuGroups[0]} pathname={pathname} />
+      {primaryLinks.slice(0, 2).map(({ label, href }) => (
         <Link
-          key={id}
-          className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${pathname === id || active === id.replace("/#", "") ? "border-orange" : "border-transparent"} text-[#252d3c] hover:border-orange max-wide:text-xs max-wide:gap-4`}
-          href={id}
-          aria-current={pathname === id ? "page" : undefined}
+          key={href}
+          className={`${desktopLinkClass} ${pathname === href ? "border-orange text-orange" : "border-transparent"}`}
+          href={href}
+          aria-current={pathname === href ? "page" : undefined}
         >
           {label}
         </Link>
       ))}
+      <DesktopDropdown group={menuGroups[1]} pathname={pathname} />
       <Link
-        className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${onAbout ? "border-orange text-orange" : "border-transparent text-[#252d3c] hover:border-orange"} max-wide:text-xs max-wide:gap-4`}
-        href="/about"
-        aria-current={onAbout ? "page" : undefined}
+        className={`${desktopLinkClass} ${pathname.startsWith("/blog") ? "border-orange text-orange" : "border-transparent"}`}
+        href="/blog"
+        aria-current={pathname.startsWith("/blog") ? "page" : undefined}
       >
-        About
+        Blog
       </Link>
-      <Link
-        className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${onEquipment ? "border-orange text-orange" : "border-transparent text-[#252d3c] hover:border-orange"} max-wide:text-xs`}
-        href="/equipment"
-        aria-current={onEquipment ? "page" : undefined}
-      >
-        Technology
-      </Link>
-      <Link
-        className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${onEducation ? "border-orange text-orange" : "border-transparent text-[#252d3c] hover:border-orange"} max-wide:text-xs`}
-        href="/education"
-        aria-current={onEducation ? "page" : undefined}
-      >
-        Education
-      </Link>
+      <DesktopDropdown group={menuGroups[2]} pathname={pathname} />
     </nav>
   );
 }
