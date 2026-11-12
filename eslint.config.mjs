@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Reference presentation bundles are browser-ready static assets.
+    "public/reference/**",
   ]),
 ]);
 
