@@ -7,15 +7,15 @@ import { usePathname } from "next/navigation";
 import { arrowButtonClass } from "@/components/shared/arrow-button";
 
 const navLinks: [string, string][] = [
-  ["Doctors", "doctors"],
-  ["Locations", "locations"],
-  ["Patient information", "faq"],
+  ["Doctors", "/doctors"],
+  ["Locations", "/locations"],
+  ["Patient information", "/#faq"],
 ];
 const mobileNavLinks: [string, string][] = [
-  ["Know Your Doctor", "doctors"],
-  ["Our Hospitals", "locations"],
-  ["Patient Guides & Blog", "insights"],
-  ["Patient Information", "faq"],
+  ["Know Your Doctor", "/doctors"],
+  ["Our Hospitals", "/locations"],
+  ["Patient Guides & Blog", "/blog"],
+  ["Patient Information", "/#faq"],
 ];
 
 function MobileMenu() {
@@ -146,7 +146,7 @@ function MobileMenu() {
                 <Link
                   key={id}
                   className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
-                  href={`/#${id}`}
+                  href={id}
                   onClick={() => setOpen(false)}
                 >
                   <span className="flex items-center">
@@ -228,10 +228,9 @@ function MainNavigation() {
       {navLinks.map(([label, id]) => (
         <Link
           key={id}
-          className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${active === id ? "border-orange" : "border-transparent"} text-[#252d3c] hover:border-orange max-wide:text-xs max-wide:gap-4`}
-          href={`/#${id}`}
-          aria-current={active === id ? "location" : undefined}
-          onClick={() => setActive(id)}
+          className={`text-base font-semibold pt-4.5 pb-3.5 px-0 border-b-2 ${pathname === id || active === id.replace("/#", "") ? "border-orange" : "border-transparent"} text-[#252d3c] hover:border-orange max-wide:text-xs max-wide:gap-4`}
+          href={id}
+          aria-current={pathname === id ? "page" : undefined}
         >
           {label}
         </Link>
