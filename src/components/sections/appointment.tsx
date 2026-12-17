@@ -129,7 +129,7 @@ export function Appointment() {
             <h2 className="mb-1 text-[clamp(27px,2.2vw,32px)] font-normal text-navy">Book an appointment</h2>
             <p className="mb-0 text-[16px] text-[#667489]">Choose a speciality and centre. We&apos;ll confirm your slot by phone.</p>
           </div>
-          <div role="tablist" aria-label="Appointment options" className="flex rounded-full bg-[#eef1f5] p-1 max-narrow:w-full max-narrow:flex-wrap">
+          <div role="tablist" aria-label="Appointment options" className="flex rounded-full bg-[#eef1f5] p-1 max-narrow:w-full max-narrow:flex-wrap max-narrow:rounded-2xl">
             {tabs.map((tab) => (
               <button
                 key={tab}
@@ -158,7 +158,7 @@ export function Appointment() {
             <li className="flex items-center gap-2"><CheckIcon className="h-4 w-4 shrink-0 stroke-[2.5] text-[#1484d1]" /> Cashless insurance accepted</li>
             <li className="flex items-center gap-2"><CheckIcon className="h-4 w-4 shrink-0 stroke-[2.5] text-[#1484d1]" /> Open 7 days a week</li>
           </ul>
-          <p className="m-0 whitespace-nowrap">
+          <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1">
             Prefer to talk? <a className="inline-flex items-center gap-1.5 font-bold text-navy" href="tel:+918026088000"><PhoneIcon className="h-4 w-4 text-[#1484d1]" />080 2608 8000</a>
             {" "}·{" "}
             <a className="inline-flex items-center gap-1.5 font-bold text-navy" href="https://wa.me/919900242824" target="_blank" rel="noreferrer"><ChatBubbleOvalLeftEllipsisIcon className="h-4 w-4 text-[#1484d1]" />WhatsApp</a>

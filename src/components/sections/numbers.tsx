@@ -15,7 +15,7 @@ export function Numbers() {
         </article>
         <article className="flex flex-col rounded-[26px] bg-white p-[clamp(16px,1.55vw,24px)]">
           <span className="mb-3 self-end rounded-full bg-[#edf0f5] px-3 py-1.5 text-[12px] text-[#526078]">Experience</span>
-          <strong className="mt-auto block whitespace-nowrap text-[clamp(32px,3.9vw,60px)] font-medium leading-none tracking-[-.04em] text-[#13458a]"><CountUp value={31} suffix="+" /></strong>
+          <strong className="mt-auto block text-[clamp(32px,3.9vw,60px)] font-medium leading-none tracking-[-.04em] text-[#13458a]"><CountUp value={31} suffix="+" /></strong>
           <p className="mt-3 text-[14px] leading-[1.4] text-[#526078]">years of super speciality eye care</p>
         </article>
         <article className="relative min-h-[120px] overflow-hidden rounded-[26px]">
@@ -23,7 +23,7 @@ export function Numbers() {
         </article>
         <article className="flex flex-col rounded-[26px] bg-white p-[clamp(16px,1.55vw,24px)]">
           <span className="mb-3 self-end rounded-full bg-[#edf0f5] px-3 py-1.5 text-[12px] text-[#526078]">Refractive</span>
-          <strong className="mt-auto block whitespace-nowrap text-[clamp(32px,3.9vw,60px)] font-medium leading-none tracking-[-.04em] text-[#13458a]"><CountUp value={2} suffix=" lakh+" /></strong>
+          <strong className="mt-auto block text-[clamp(32px,3.9vw,60px)] font-medium leading-none tracking-[-.04em] text-[#13458a]"><CountUp value={2} suffix=" lakh+" /></strong>
           <p className="mt-3 text-[14px] leading-[1.4] text-[#526078]">refractive surgeries performed</p>
         </article>
         <article className="flex flex-col justify-center rounded-[26px] bg-orange p-6 text-white">
@@ -32,12 +32,12 @@ export function Numbers() {
         </article>
         <article className="flex flex-col rounded-[26px] bg-white p-[clamp(16px,1.55vw,24px)]">
           <span className="mb-3 self-end rounded-full bg-[#edf0f5] px-3 py-1.5 text-[12px] text-[#526078]">Cataract</span>
-          <strong className="mt-auto block whitespace-nowrap text-[clamp(32px,3.9vw,60px)] font-medium leading-none tracking-[-.04em] text-[#13458a]"><CountUp value={5} suffix=" lakh+" /></strong>
+          <strong className="mt-auto block text-[clamp(32px,3.9vw,60px)] font-medium leading-none tracking-[-.04em] text-[#13458a]"><CountUp value={5} suffix=" lakh+" /></strong>
           <p className="mt-3 text-[14px] leading-[1.4] text-[#526078]">cataract surgeries performed</p>
         </article>
         <article className="flex flex-col rounded-[26px] bg-white p-[clamp(16px,1.55vw,24px)]">
           <span className="mb-3 self-end rounded-full bg-[#edf0f5] px-3 py-1.5 text-[12px] text-[#526078]">Network</span>
-          <strong className="mt-auto block whitespace-nowrap text-[clamp(32px,3.9vw,60px)] font-medium leading-none tracking-[-.04em] text-[#13458a]"><CountUp value={8} /></strong>
+          <strong className="mt-auto block text-[clamp(32px,3.9vw,60px)] font-medium leading-none tracking-[-.04em] text-[#13458a]"><CountUp value={8} /></strong>
           <p className="mt-3 text-[14px] leading-[1.4] text-[#526078]">centres across Bengaluru, Mysuru, Mangaluru and Davangere</p>
         </article>
       </div>

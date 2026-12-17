@@ -10,7 +10,7 @@ import { Institution } from "@/components/sections/institution";
 import { Technology } from "@/components/sections/technology";
 import { Doctors } from "@/components/sections/doctors";
 import { Insights } from "@/components/sections/insights";
-import { Testimonials } from "@/components/sections/testimonials";
+import { PatientStories } from "@/components/sections/patient-stories";
 import { Locations } from "@/components/sections/locations";
 import { Faq } from "@/components/sections/faq";
 import { Consultation } from "@/components/sections/consultation";
@@ -32,7 +32,7 @@ export default function Home() {
           <Technology />
           <Doctors />
           <Insights />
-          <Testimonials />
+          <PatientStories />
           <Locations />
           <Faq />
           <Consultation />

@@ -5,6 +5,14 @@ import { useEffect, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import { BookingLink } from "@/components/shared/interaction-provider";
 
+const fanPositions = [
+  "z-8 rotate-[-20deg] -translate-x-[clamp(96px,32.8vw,476px)] translate-y-[clamp(52px,7.05vw,94px)] brightness-85",
+  "z-9 rotate-[-12deg] -translate-x-[clamp(48px,16.4vw,238px)] translate-y-[clamp(8px,1.125vw,15px)] brightness-85",
+  "z-10 rotate-[-3.5deg]",
+  "z-9 rotate-4 translate-x-[clamp(48px,16.4vw,238px)] translate-y-[clamp(13px,1.725vw,23px)] brightness-85",
+  "z-8 rotate-13 translate-x-[clamp(96px,32.8vw,476px)] translate-y-[clamp(45px,6.15vw,82px)] brightness-85",
+];
+
 const cards: { tag: string; image: string; rotate: number; treatment: string }[] = [
   { tag: "Children's eyes & squint", image: "/images/supplied/brown-eye.jpg", rotate: -10, treatment: "Children's Eye Care & Squint" },
   { tag: "Cataract surgery", image: "/images/supplied/eye-examination.jpg", rotate: -5, treatment: "Cataract" },
@@ -31,7 +39,7 @@ export function Treatments() {
     return () => window.clearTimeout(timer);
   }, [slide, paused, hovered]);
   return (
-    <section className="relative mt-10 min-h-[850px] overflow-hidden rounded-[40px] bg-[#f1f5fb] px-8 pb-0 pt-20 text-center scroll-mt-6 max-tablet:min-h-[720px] max-tablet:px-5 max-narrow:min-h-0 max-narrow:rounded-[32px] max-narrow:pb-8 max-narrow:pt-14" id="treatments">
+    <section className="relative mt-10 min-h-[850px] overflow-hidden rounded-[40px] bg-[#f1f5fb] px-8 pb-0 pt-20 text-center scroll-mt-6 max-tablet:min-h-[720px] max-tablet:px-5 max-[767px]:min-h-0 max-[767px]:rounded-[32px] max-[767px]:pb-8 max-[767px]:pt-14" id="treatments">
       <h2 className="mx-auto max-w-[680px] [font-family:Arial,sans-serif] text-[clamp(30px,3.9vw,56px)] font-semibold leading-[1.08] tracking-[-.04em] text-[#233981]">
         What brings you
         <br />
@@ -58,30 +66,21 @@ export function Treatments() {
           {paused ? "Resume autoplay" : "Pause autoplay"}
         </button>
       </div>
-      <div onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={() => setHovered(false)} className="relative mx-auto mt-[92px] flex h-[500px] max-w-[1200px] items-start justify-center max-tablet:mt-16 max-narrow:mt-8 max-narrow:h-[320px]">
+      <div onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={() => setHovered(false)} className="relative mx-auto mt-[92px] flex h-[500px] max-w-[1200px] items-start justify-center max-tablet:mt-16 max-[767px]:mt-8 max-[767px]:h-[320px]">
         {cards.map((card, index) => {
           const offset = (index - slide.active + cards.length + 2) % cards.length - 2;
           const isActive = offset === 0;
-          const angle = [-20, -12, -3.5, 4, 13][offset + 2];
-          const drop = [94, 15, 0, 23, 82][offset + 2];
           const entering = slide.direction !== 0 && offset === slide.direction * 2;
           return (
             <BookingLink
               key={card.tag}
               treatment={card.treatment}
-              className={`absolute block h-[342px] w-[300px] overflow-hidden rounded-[32px] transition-all duration-500 max-tablet:h-[300px] max-tablet:w-[260px] max-narrow:h-[320px] max-narrow:w-[min(100%,280px)] max-narrow:rounded-[24px] max-narrow:transform-none! ${isActive ? "max-narrow:motion-safe:animate-[treatment-card-rise_550ms_ease-out_both]" : "max-narrow:hidden"}`}
-              style={{
-                transform: `translateX(calc(${offset} * clamp(48px, 16.4vw, 238px))) translateY(calc(${drop} * clamp(.55px, .075vw, 1px))) rotate(${angle}deg)`,
-                transitionProperty: entering ? "none" : "transform, filter",
-                animation: entering ? "treatment-card-rise 550ms ease-out both" : undefined,
-                zIndex: isActive ? 10 : 10 - Math.abs(offset),
-                filter: isActive ? "none" : "brightness(.85)",
-              }}
+              className={`absolute block h-[342px] w-[300px] overflow-hidden rounded-[32px] duration-500 max-tablet:h-[300px] max-tablet:w-[260px] max-[767px]:h-[320px] max-[767px]:w-[min(100%,280px)] max-[767px]:rounded-[24px] max-[767px]:rotate-none ${fanPositions[offset + 2]} ${entering ? "transition-none motion-safe:animate-[treatment-card-rise_550ms_ease-out_both]" : "transition-[translate,rotate,filter]"} ${isActive ? "max-[767px]:motion-safe:animate-[treatment-card-rise_550ms_ease-out_both]" : "max-[767px]:hidden"}`}
             >
               <article className="contents">
                 <Image src={card.image} alt="" fill className="object-cover" sizes="(max-width: 619px) 280px, (max-width: 899px) 260px, 300px" />
                 <span aria-hidden="true" className="absolute inset-0 bg-[#112744]/15" />
-                <span className={`absolute top-4 inline-flex items-center rounded-[16px] border border-white/40 bg-white/20 px-3.5 py-2.5 text-[15px] font-normal text-white backdrop-blur-md max-narrow:text-xs ${offset > 0 ? "right-4" : "left-4"}`}>
+                <span className={`absolute top-4 inline-flex items-center rounded-[16px] border border-white/40 bg-white/20 px-3.5 py-2.5 text-[15px] font-normal text-white backdrop-blur-md max-[767px]:text-xs ${offset > 0 ? "right-4" : "left-4"}`}>
                   {card.tag}
                 </span>
                 {isActive && (

@@ -34,17 +34,17 @@ export function Hero() {
       </div>
 
       <div className="relative z-1 flex min-h-[780px] w-[68%] -translate-y-2 flex-col justify-center gap-5 px-[72px] pb-10 pt-28 text-white max-tablet:min-h-[720px] max-tablet:w-[80%] max-tablet:px-10 max-narrow:min-h-[760px] max-narrow:w-full max-narrow:translate-y-0 max-narrow:px-6 max-narrow:pb-8 max-narrow:pt-28">
-        <p className="motion-hero-item motion-hero-eyebrow inline-flex w-fit items-center rounded-full border border-white/60 px-4 py-1.5 text-[12px] font-normal" style={{ "--motion-index": 0 } as React.CSSProperties}>
+        <p className="motion-hero-item motion-hero-eyebrow inline-flex w-fit items-center rounded-full border border-white/60 px-4 py-1.5 text-[12px] font-normal">
           Super speciality eye hospital · Bengaluru
         </p>
-        <h1 id="hero-title" className="motion-hero-item motion-hero-title max-w-[980px] [font-family:Arial,sans-serif] text-[clamp(50px,6vw,86px)] font-normal leading-[1.03] tracking-normal max-narrow:text-[clamp(40px,12vw,58px)]" style={{ "--motion-index": 1 } as React.CSSProperties}>
-          <span className="block origin-left scale-x-[1.055]">Where Karnataka</span>
-          <span className="block origin-left scale-x-[1.075]">comes to see clearly.</span>
+        <h1 id="hero-title" className="motion-hero-item motion-hero-title max-w-[980px] [font-family:Arial,sans-serif] text-[clamp(50px,6vw,86px)] font-normal leading-[1.03] tracking-normal max-narrow:text-[clamp(32px,10vw,58px)]">
+          <span className="block origin-left scale-x-[1.055] max-narrow:scale-x-100">Where Karnataka</span>
+          <span className="block origin-left scale-x-[1.075] max-narrow:scale-x-100">comes to see clearly.</span>
         </h1>
-        <p className="motion-hero-item max-w-[540px] [font-family:Arial,sans-serif] text-[20px] leading-[1.45] text-[#e1e9f0] max-narrow:text-[17px]" style={{ "--motion-index": 2 } as React.CSSProperties}>
+        <p className="motion-hero-item max-w-[540px] [font-family:Arial,sans-serif] text-[20px] leading-[1.45] text-[#e1e9f0] max-narrow:text-[17px]">
           Cataract, refractive, retina, glaucoma, cornea and children&apos;s eye care across 8 centres in Karnataka.
         </p>
-        <div className="motion-hero-item mt-2 flex flex-wrap items-center gap-4" style={{ "--motion-index": 3 } as React.CSSProperties}>
+        <div className="motion-hero-item mt-2 flex flex-wrap items-center gap-4">
           <ArrowButton
             href="#appointment"
             className="bg-white! text-navy! [@media(hover:hover)]:hover:bg-[#eef2f6]!"
@@ -58,7 +58,7 @@ export function Hero() {
             Explore treatments <b className="text-xl font-normal leading-none">↗</b>
           </a>
         </div>
-        <div className="motion-hero-item mt-7 flex flex-wrap gap-14 max-narrow:gap-7" style={{ "--motion-index": 4 } as React.CSSProperties}>
+        <div className="motion-hero-item mt-7 flex flex-wrap gap-14 max-narrow:gap-7">
           {stats.map(([value, suffix, label]) => (
             <div key={label}>
               <strong className="block text-[38px] font-normal leading-none max-narrow:text-[30px]">

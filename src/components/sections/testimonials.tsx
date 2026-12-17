@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowLeftIcon, ArrowRightIcon, PlayIcon, PlusIcon } from "@heroicons/react/24/solid";
 import { useState } from "react";
 import { InfoButton, ContactLinks } from "@/components/shared/interaction-provider";
 
-type VideoCard = { kind: "video"; name: string; caption: string; image: string };
+type VideoCard = { kind: "video"; name: string; caption: string; image: string; videoUrl?: string };
 type QuoteCard = { kind: "quote"; name: string; role: string; quote: string };
-type Card = VideoCard | QuoteCard;
+export type Card = VideoCard | QuoteCard;
 
 const columns: Card[][] = [
   [
@@ -28,20 +29,23 @@ const columns: Card[][] = [
 ];
 
 function VideoThumb({ card }: { card: VideoCard }) {
+  const hasDesignedPoster = card.image.startsWith("/images/home/story-");
   return (
     <InfoButton
-      className="group relative block min-h-[320px] w-full overflow-hidden rounded-[18px] text-left"
+      className="group relative block h-full w-full overflow-hidden rounded-[24px] bg-[#171d4a] text-left"
       title={card.name}
-      content={<><p>&quot;{card.caption}&quot; — {card.name}</p><p>The full video testimonial is not embedded on this page yet.</p><ContactLinks /></>}
+      content={<><p>&quot;{card.caption}&quot; — {card.name}</p>{card.videoUrl && <a className="font-bold underline" href={card.videoUrl} target="_blank" rel="noreferrer">Watch video</a>}<ContactLinks /></>}
     >
       <article className="contents">
-        <Image src={card.image} alt="" fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="300px" />
-        <span className="absolute inset-0 bg-gradient-to-t from-[#06111eee] via-[#06111e55] to-transparent" />
-        <span className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/25 text-2xl text-white backdrop-blur-sm">▷</span>
+        {card.image && <Image src={card.image} alt="" fill unoptimized={card.image.startsWith("https://")} className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 619px) 90vw, (max-width: 899px) 45vw, 25vw" />}
+        {hasDesignedPoster ? <span className="sr-only">View testimonial from {card.name}</span> : <>
+        <span className="absolute inset-0 bg-gradient-to-t from-[#111647]/80 via-[#141950]/35 to-[#141950]/30" />
+        <span className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/25 text-2xl text-white backdrop-blur-sm"><PlayIcon aria-hidden="true" className="size-3" /></span>
         <span className="absolute inset-x-0 bottom-0 p-5">
-          <b className="block text-[19px] font-extrabold uppercase leading-[1.25] text-orange">{card.caption}</b>
-          <small className="mt-2 block text-[13px] font-bold uppercase tracking-[.05em] text-white">{card.name}</small>
+          <b className="block line-clamp-4 wrap-anywhere text-[19px] font-extrabold uppercase leading-[1.25] text-orange">{card.caption}</b>
+          <small className="mt-2 block truncate text-[13px] font-bold uppercase tracking-[.05em] text-white">{card.name}</small>
         </span>
+        </>}
       </article>
     </InfoButton>
   );
@@ -49,40 +53,53 @@ function VideoThumb({ card }: { card: VideoCard }) {
 
 function QuoteCard({ card }: { card: QuoteCard }) {
   return (
-    <article className="rounded-[18px] bg-white p-6 text-navy shadow-[0_10px_24px_#06234412]">
-      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[.08em] text-orange">▷ Video testimonial</span>
-      <blockquote className="m-0 mt-4 text-[20px] font-bold leading-[1.3]">&ldquo;{card.quote}&rdquo;</blockquote>
-      <footer className="mt-6 flex items-center gap-3">
+    <article className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#dbe1ea] bg-white p-[clamp(16px,1.8vw,26px)]">
+      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[.06em] text-orange"><PlayIcon aria-hidden="true" className="size-4 rounded-full bg-orange p-1 text-white" /> Video testimonial</span>
+      <blockquote title={card.quote} className="m-0 mt-4 line-clamp-4 wrap-anywhere text-[clamp(18px,1.65vw,24px)] font-medium leading-[1.28] tracking-[-.02em]">&ldquo;{card.quote}&rdquo;</blockquote>
+      <footer className="mt-auto flex items-center gap-3 pt-3">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy text-[13px] font-bold text-white" aria-hidden="true">{card.name.charAt(0)}</span>
-        <span>
-          <b className="block text-[14px]">{card.name}</b>
-          <small className="block text-[12px] text-[#6b7a89]">{card.role}</small>
+        <span className="min-w-0">
+          <b className="block truncate text-[14px] font-medium">{card.name}</b>
+          <small className="block truncate text-[12px] text-[#505c73]">{card.role}</small>
         </span>
       </footer>
     </article>
   );
 }
 
-export function Testimonials() {
-  const [seed, setSeed] = useState(0);
+export function Testimonials({ stories = [] }: { stories?: Card[] }) {
+  const [page, setPage] = useState(0);
+  const videos = stories.filter((card) => card.kind === "video");
+  const quotes = stories.filter((card) => card.kind === "quote");
+  const pageCount = Math.max(1, Math.ceil(Math.max(videos.length, quotes.length) / 4));
+  const visibleColumns = columns.map((column, index) =>
+    column.map((fallback) => (fallback.kind === "video" ? videos : quotes)[page * 4 + index] ?? fallback),
+  );
+
   return (
-    <section className="lg:py-20 py-14 px-[var(--page-gutter)] bg-navy text-white scroll-mt-6" id="stories">
+    <section className="my-4 rounded-[40px] bg-linear-to-b from-[#f4f7fc] to-[#e7eef6] px-[5.1%] py-[clamp(32px,4.2vw,64px)] font-[system-ui,sans-serif] text-[#243675] scroll-mt-6 max-narrow:rounded-[28px]" id="stories">
       <div className="text-center">
-        <span className="inline-flex rounded-full bg-white/10 px-4 py-2 text-[12px] font-bold uppercase tracking-[.08em]">Patient Stories</span>
-        <h2 className="mx-auto mt-4 max-w-[720px] text-[clamp(26px,3.2vw,40px)] leading-[1.2]">What Patients Say About Their Care &amp; Experience.</h2>
-        <p className="mx-auto mt-3 max-w-[560px] text-[15px] text-[#b9c8d6]">Real patients, shared with their permission. Every eye is different, and so is every experience.</p>
+        <span className="inline-flex rounded-full bg-white px-3.5 py-1.5 text-[12px]">Patient Stories</span>
+        <h2 className="mx-auto mt-4 max-w-[760px] text-[clamp(28px,3.65vw,54px)] font-medium! leading-[1.1] tracking-[-.035em]">What Patients Say About <br className="max-narrow:hidden" />Their Care &amp; Experience.</h2>
+        <p className="mx-auto mt-3.5 max-w-[550px] text-[clamp(14px,1.15vw,16px)] leading-[1.55] text-[#505c73]">Real patients, shared with their permission. Every eye is different, and so is every experience.</p>
       </div>
-      <div key={seed} className="mt-10 grid grid-cols-4 gap-5 max-tablet:grid-cols-2 max-narrow:grid-cols-1">
-        {columns.map((column, index) => (
-          <div className="grid gap-5" key={index}>
-            {column.map((card) => card.kind === "video" ? <VideoThumb card={card} key={card.name} /> : <QuoteCard card={card} key={card.name} />)}
+      <div className="mt-9 grid grid-cols-4 gap-6 max-narrow:mt-7 max-[1099px]:grid-cols-2 max-narrow:grid-cols-1">
+        {visibleColumns.map((column, index) => (
+          <div className="grid min-w-0 gap-6" key={index}>
+            {column.map((card) => (
+              <div key={card.kind} className={card.kind === "video" ? "h-[clamp(350px,36vw,523px)]" : "h-[300px]"}>
+                {card.kind === "video" ? <VideoThumb card={card} /> : <QuoteCard card={card} />}
+              </div>
+            ))}
           </div>
         ))}
       </div>
-      <div className="mt-10 flex items-center justify-center gap-3">
-        <button type="button" aria-label="Shuffle testimonials back" onClick={() => setSeed((value) => value - 1)} className="grid h-11 w-11 place-items-center rounded-full border border-white/30 text-white hover:bg-white/10">←</button>
-        <button type="button" aria-label="Shuffle testimonials forward" onClick={() => setSeed((value) => value + 1)} className="grid h-11 w-11 place-items-center rounded-full bg-orange text-white">→</button>
-        <a href="https://www.youtube.com/@Nethradhama" target="_blank" rel="noreferrer" className="ml-3 rounded-full bg-white px-5 py-3 text-[14px] font-bold text-navy">Watch on YouTube +</a>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+        <button type="button" aria-label="Previous testimonials" disabled={pageCount === 1} onClick={() => setPage((page + pageCount - 1) % pageCount)} className="grid h-8 w-11 place-items-center rounded-full bg-white disabled:opacity-50"><ArrowLeftIcon className="size-4" /></button>
+        <button type="button" aria-label="Next testimonials" disabled={pageCount === 1} onClick={() => setPage((page + 1) % pageCount)} className="grid h-8 w-11 place-items-center rounded-full bg-orange text-white disabled:opacity-50"><ArrowRightIcon className="size-4" /></button>
+        <a href="https://www.youtube.com/@Nethradhama" target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 rounded-full bg-[#233981] py-1.5 pl-5 pr-1.5 text-[13px] text-white">
+          Watch on YouTube <span className="grid size-8 place-items-center rounded-full bg-white text-[#233981]"><PlusIcon aria-hidden="true" className="size-4" /></span>
+        </a>
       </div>
     </section>
   );
