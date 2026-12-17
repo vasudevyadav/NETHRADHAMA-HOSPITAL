@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowUpRightIcon, ClockIcon, MapPinIcon, PhoneIcon } from "@heroicons/react/24/outline";
+import { ArrowUpRightIcon, ChevronLeftIcon, ChevronRightIcon, ClockIcon, MapPinIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import { BookingLink } from "@/components/shared/interaction-provider";
 
 type Centre = { title: string; tag: string; address: string; hours: string; phone: string; image: string };
@@ -23,13 +23,21 @@ export function Locations() {
   const centre = centres[active];
   return (
     <section className="my-4 rounded-[40px] bg-white px-[clamp(20px,5vw,72px)] py-[clamp(28px,3.35vw,48px)] [font-family:system-ui,sans-serif] text-[#243675] max-narrow:rounded-[28px] scroll-mt-6" id="centres">
-      <div className="flex flex-wrap items-end justify-between gap-5">
+      <div className="flex flex-wrap items-end justify-between gap-5 max-narrow:flex-col max-narrow:items-center max-narrow:gap-3 max-narrow:text-center">
         <h2 className="text-[clamp(30px,3.9vw,56px)] font-medium! leading-[1.08] tracking-[-.04em]">8 centres.<br />One standard of care.</h2>
         <p className="text-[14px] text-[#6b7a89]">Bengaluru · Mysuru · Mangaluru · Davangere</p>
       </div>
 
-      <div className="mt-9 grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-start gap-4 max-tablet:mt-8 max-tablet:grid-cols-1">
-        <div className="grid gap-2" role="tablist" aria-label="Centres">
+      <div className="mt-9 grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-start gap-4 max-tablet:mt-8 max-tablet:grid-cols-[minmax(0,1fr)]">
+        <div className="hidden items-center justify-between gap-2 rounded-[20px] bg-[#ffe2cc] p-3 max-narrow:flex" role="group" aria-label="Select a centre">
+          <button type="button" aria-label="Previous centre" className="grid size-10 shrink-0 place-items-center rounded-full bg-white" onClick={() => setActive((index) => (index + centres.length - 1) % centres.length)}><ChevronLeftIcon className="size-5" /></button>
+          <div aria-live="polite" className="min-w-0 text-center">
+            <span className="block text-lg font-medium">{centre.title}</span>
+            <small className="block text-xs text-[#505c73]">{centre.tag}</small>
+          </div>
+          <button type="button" aria-label="Next centre" className="grid size-10 shrink-0 place-items-center rounded-full bg-white" onClick={() => setActive((index) => (index + 1) % centres.length)}><ChevronRightIcon className="size-5" /></button>
+        </div>
+        <div className="grid min-w-0 gap-2 max-narrow:hidden" role="tablist" aria-label="Centres">
           {centres.map((item, index) => (
             <button
               type="button"
@@ -37,7 +45,7 @@ export function Locations() {
               role="tab"
               aria-selected={active === index}
               onClick={() => setActive(index)}
-              className={`flex items-center justify-between gap-3 min-h-20 rounded-[20px] px-[22px] pr-4 text-left transition-colors ${active === index ? "bg-[#ffe2cc] min-h-[84px]" : "bg-[#ebeff4] hover:bg-[#e3eaf1]"}`}
+              className={`flex items-center justify-between gap-3 min-h-20 rounded-[20px] px-[22px] pr-4 text-left transition-colors max-narrow:min-h-16 max-narrow:shrink-0 max-narrow:snap-start max-narrow:gap-4 max-narrow:px-3 ${active === index ? "bg-[#ffe2cc] min-h-[84px]" : "bg-[#ebeff4] hover:bg-[#e3eaf1]"}`}
             >
               <span>
                 <b className={`block text-[20px] font-medium ${active === index ? "text-orange" : "text-navy"}`}>{item.title}</b>
@@ -49,10 +57,10 @@ export function Locations() {
         </div>
 
         <div>
-          <article className="relative h-[300px] w-full overflow-hidden rounded-[28px] max-narrow:h-[210px]">
+          <article className="relative h-[300px] w-full overflow-hidden rounded-[28px] max-narrow:hidden">
             <Image src={centre.image} alt={`Nethradhama ${centre.title}`} fill className="object-cover" sizes="(max-width: 900px) 100vw, 60vw" key={centre.image} />
           </article>
-          <div className="mt-4 grid min-h-[198px] grid-cols-3 gap-6 rounded-[28px] bg-[#ebeff4] p-6 max-narrow:grid-cols-1">
+          <div className="mt-4 grid min-h-[198px] grid-cols-3 gap-6 rounded-[28px] bg-[#ebeff4] p-6 max-narrow:mt-0 max-narrow:min-h-0 max-narrow:grid-cols-1 max-narrow:gap-4 max-narrow:p-4">
             <div>
               <p className="m-0 flex flex-col items-start gap-1.5 text-[16px] font-medium uppercase tracking-[.11em] text-[#8795a6]"><MapPinIcon aria-hidden="true" className="size-4 text-[#126dbf]" /> Address</p>
               <p className="mt-2 whitespace-pre-line wrap-anywhere text-[16px] leading-[1.5]">{centre.address}</p>
@@ -68,7 +76,7 @@ export function Locations() {
               </p>
             </div>
           </div>
-          <article className="relative mt-4 h-[240px] w-full overflow-hidden rounded-[28px]">
+          <article className="relative mt-4 h-[240px] w-full overflow-hidden rounded-[28px] max-narrow:hidden">
             <Image src="/images/home/centres-map.jpg" alt="Map of Nethradhama centres across Bengaluru" fill className="object-fill" sizes="(max-width: 900px) 100vw, 50vw" />
             <div className="absolute bottom-4 left-4">
               <a
@@ -81,7 +89,7 @@ export function Locations() {
               </a>
             </div>
           </article>
-          {active !== 0 && <BookingLink location={centre.title} className="mt-3 inline-flex rounded-full bg-orange px-4 py-2 text-sm text-white">Book at {centre.title}</BookingLink>}
+          <BookingLink location={centre.title} className={`mt-3 inline-flex rounded-full bg-orange px-4 py-2 text-sm text-white max-narrow:flex max-narrow:justify-center ${active === 0 ? "narrow:hidden" : ""}`}>Book at {centre.title}</BookingLink>
         </div>
       </div>
     </section>

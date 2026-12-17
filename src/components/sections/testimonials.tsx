@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ArrowLeftIcon, ArrowRightIcon, PlayIcon, PlusIcon } from "@heroicons/react/24/solid";
 import { useState } from "react";
-import { InfoButton, ContactLinks } from "@/components/shared/interaction-provider";
+import { InfoButton } from "@/components/shared/interaction-provider";
 
 type VideoCard = { kind: "video"; name: string; caption: string; image: string; videoUrl?: string };
 type QuoteCard = { kind: "quote"; name: string; role: string; quote: string };
@@ -28,15 +28,51 @@ const columns: Card[][] = [
   ],
 ];
 
+function getYouTubeEmbed(source: string) {
+  const url = new URL(source);
+  const parts = url.pathname.split("/");
+  const host = url.hostname.replace(/^www\./, "");
+  const id = host === "youtu.be"
+    ? parts[1]
+    : ["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)
+      ? url.searchParams.get("v") ?? (["shorts", "embed", "live"].includes(parts[1]) ? parts[2] : "")
+      : "";
+  return id && /^[\w-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1` : null;
+}
+
+function TestimonialPlayer({ card }: { card: VideoCard }) {
+  if (!card.videoUrl) {
+    return (
+      <div className="mt-4 space-y-3">
+        <p>{card.caption}</p>
+        <p>Video is currently unavailable.</p>
+      </div>
+    );
+  }
+
+  const embed = getYouTubeEmbed(card.videoUrl);
+  return embed ? (
+    <iframe
+      className="mt-4 aspect-video w-full rounded-xl bg-black"
+      src={embed}
+      title={`${card.name} video testimonial`}
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowFullScreen
+    />
+  ) : (
+    <video aria-label={`${card.name} video testimonial`} src={card.videoUrl} controls autoPlay playsInline className="mt-4 max-h-[60dvh] w-full rounded-xl bg-black" />
+  );
+}
+
 function VideoThumb({ card }: { card: VideoCard }) {
   const hasDesignedPoster = card.image.startsWith("/images/home/story-");
   return (
     <InfoButton
       className="group relative block h-full w-full overflow-hidden rounded-[24px] bg-[#171d4a] text-left"
       title={card.name}
-      content={<><p>&quot;{card.caption}&quot; — {card.name}</p>{card.videoUrl && <a className="font-bold underline" href={card.videoUrl} target="_blank" rel="noreferrer">Watch video</a>}<ContactLinks /></>}
+      content={<TestimonialPlayer card={card} />}
     >
-      <article className="contents">
+      <span className="contents">
         {card.image && <Image src={card.image} alt="" fill unoptimized={card.image.startsWith("https://")} className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 619px) 90vw, (max-width: 899px) 45vw, 25vw" />}
         {hasDesignedPoster ? <span className="sr-only">View testimonial from {card.name}</span> : <>
         <span className="absolute inset-0 bg-gradient-to-t from-[#111647]/80 via-[#141950]/35 to-[#141950]/30" />
@@ -46,7 +82,7 @@ function VideoThumb({ card }: { card: VideoCard }) {
           <small className="mt-2 block truncate text-[13px] font-bold uppercase tracking-[.05em] text-white">{card.name}</small>
         </span>
         </>}
-      </article>
+      </span>
     </InfoButton>
   );
 }
@@ -83,11 +119,11 @@ export function Testimonials({ stories = [] }: { stories?: Card[] }) {
         <h2 className="mx-auto mt-4 max-w-[760px] text-[clamp(28px,3.65vw,54px)] font-medium! leading-[1.1] tracking-[-.035em]">What Patients Say About <br className="max-narrow:hidden" />Their Care &amp; Experience.</h2>
         <p className="mx-auto mt-3.5 max-w-[550px] text-[clamp(14px,1.15vw,16px)] leading-[1.55] text-[#505c73]">Real patients, shared with their permission. Every eye is different, and so is every experience.</p>
       </div>
-      <div className="mt-9 grid grid-cols-4 gap-6 max-narrow:mt-7 max-[1099px]:grid-cols-2 max-narrow:grid-cols-1">
+      <div data-no-scroll-reveal className="mt-9 grid grid-cols-4 gap-6 max-narrow:mt-7 max-[1099px]:grid-cols-2 max-narrow:grid-flow-col max-narrow:grid-cols-none max-narrow:auto-cols-[88%] max-narrow:snap-x max-narrow:snap-mandatory max-narrow:gap-3 max-narrow:overflow-x-auto max-narrow:overscroll-x-contain max-narrow:pb-3 max-narrow:[&>div>div]:snap-start">
         {visibleColumns.map((column, index) => (
-          <div className="grid min-w-0 gap-6" key={index}>
+          <div className="grid min-w-0 gap-6 max-narrow:contents" key={index}>
             {column.map((card) => (
-              <div key={card.kind} className={card.kind === "video" ? "h-[clamp(350px,36vw,523px)]" : "h-[300px]"}>
+              <div key={card.kind} className={`max-narrow:h-[clamp(320px,103vw,400px)] ${card.kind === "video" ? "h-[clamp(350px,36vw,523px)]" : "h-[300px]"}`}>
                 {card.kind === "video" ? <VideoThumb card={card} /> : <QuoteCard card={card} />}
               </div>
             ))}

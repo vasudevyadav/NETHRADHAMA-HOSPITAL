@@ -22,7 +22,7 @@ export default function Home() {
       <ScrollReveal />
       <div className="overflow-clip">
         <Header />
-        <main id="top" className="px-6 max-tablet:px-5 max-narrow:px-3 [&_h1]:font-normal [&_h2]:font-normal [&_h3]:font-medium">
+        <main id="top" className="px-6 max-tablet:px-5 max-narrow:px-3 [&_h1]:font-normal [&_h2]:font-normal [&_h3]:font-medium max-narrow:[&_h2]:w-full max-narrow:[&_h2]:text-center max-narrow:[&_h2]:text-[clamp(26px,7vw,34px)] max-narrow:[&_h2]:leading-[1.12]">
           <Hero />
           <Appointment />
           <Treatments />

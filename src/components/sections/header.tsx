@@ -198,6 +198,7 @@ export function Header() {
             width={302}
             height={44}
             priority
+            unoptimized
             className="h-auto w-[170px] max-wide:w-[150px] max-narrow:w-[166px]"
           />
         </Link>

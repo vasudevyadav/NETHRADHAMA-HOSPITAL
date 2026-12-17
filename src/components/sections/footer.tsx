@@ -3,12 +3,12 @@ import Link from "next/link";
 import { CameraIcon, PlayIcon } from "@heroicons/react/24/outline";
 import { BookingLink, ContactButton, InsuranceButton, PolicyButton, textButtonClass } from "@/components/shared/interaction-provider";
 
-const footerLinkClass = `${textButtonClass} block mb-3.5 wrap-anywhere`;
+const footerLinkClass = `${textButtonClass} block w-fit max-w-full mb-3.5 wrap-anywhere text-left max-narrow:mb-2`;
 
 export function Footer() {
   return (
-    <footer className="mx-6 mt-4 mb-6 rounded-[40px] bg-[#131d4b] px-[clamp(22px,3.3vw,48px)] pt-9 pb-5 [font-family:system-ui,sans-serif] text-[15px] text-[#bcc5db] max-tablet:mx-5 max-narrow:mx-3 max-narrow:rounded-[28px]">
-      <div className="grid grid-cols-[1.75fr_.95fr_.85fr_1.2fr_1fr] gap-8 max-tablet:grid-cols-[1.4fr_1fr_1fr] max-tablet:gap-7.5 max-narrow:grid-cols-2 max-narrow:gap-x-4.5 max-narrow:gap-y-7">
+    <footer className="mx-6 mt-4 mb-6 rounded-[40px] bg-[#131d4b] px-[clamp(22px,3.3vw,48px)] pt-9 pb-5 [font-family:system-ui,sans-serif] text-[15px] text-[#bcc5db] max-tablet:mx-5 max-narrow:mx-3 max-narrow:rounded-[28px] max-narrow:pt-6 max-narrow:text-sm">
+      <div className="grid grid-cols-[1.75fr_.95fr_.85fr_1.2fr_1fr] gap-8 max-tablet:grid-cols-[1.4fr_1fr_1fr] max-tablet:gap-7.5 max-narrow:grid-cols-2 max-narrow:gap-x-4 max-narrow:gap-y-5 max-narrow:[&_h3]:mb-2.5 max-narrow:[&_h3]:text-[13px]">
         <div className="min-w-0 max-tablet:col-span-full max-tablet:max-w-100">
           <Link className="inline-flex shrink-0" href="/#top">
             <Image src="/images/logo-white.webp" alt="Nethradhama Super Speciality Eye Hospital" width={362} height={49} className="w-[200px]" />
@@ -54,7 +54,7 @@ export function Footer() {
           <a className={footerLinkClass} href="tel:+919845195898">Emergency: 98451 95898</a>
         </div>
       </div>
-      <div className="flex justify-between gap-6 border-t border-[#ffffff15] mt-7 pt-5 text-[13px] max-narrow:flex-col max-narrow:leading-[1.6]">
+      <div className="flex justify-between gap-6 border-t border-[#ffffff15] mt-7 pt-5 text-[13px] max-narrow:mt-4 max-narrow:flex-col max-narrow:gap-2 max-narrow:pt-3 max-narrow:leading-[1.6]">
         © Nethradhama Super Speciality Eye Hospital
         <div className="flex flex-wrap gap-5">
           <PolicyButton className={textButtonClass} policy="Privacy" />

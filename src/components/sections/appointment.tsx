@@ -129,7 +129,7 @@ export function Appointment() {
             <h2 className="mb-1 text-[clamp(27px,2.2vw,32px)] font-normal text-navy">Book an appointment</h2>
             <p className="mb-0 text-[16px] text-[#667489]">Choose a speciality and centre. We&apos;ll confirm your slot by phone.</p>
           </div>
-          <div role="tablist" aria-label="Appointment options" className="flex rounded-full bg-[#eef1f5] p-1 max-narrow:w-full max-narrow:flex-wrap max-narrow:rounded-2xl">
+          <div role="tablist" aria-label="Appointment options" className="flex rounded-full bg-[#eef1f5] p-1 max-w-full min-w-0 max-narrow:w-full max-narrow:flex-nowrap max-narrow:overflow-x-auto max-narrow:overscroll-x-contain max-narrow:rounded-2xl">
             {tabs.map((tab) => (
               <button
                 key={tab}
@@ -138,7 +138,7 @@ export function Appointment() {
                 id={`${base}-${tab}`}
                 aria-selected={active === tab}
                 onClick={() => setActive(tab)}
-                className={`rounded-full px-5 py-2.5 text-[14px] font-normal whitespace-nowrap transition-colors ${active === tab ? "bg-[#263b8d] text-white shadow-sm" : "text-[#273757] hover:text-navy"}`}
+                className={`shrink-0 rounded-full px-5 py-2.5 text-[14px] font-normal whitespace-nowrap transition-colors ${active === tab ? "bg-[#263b8d] text-white shadow-sm" : "text-[#273757] hover:text-navy"}`}
               >
                 {tab}
               </button>

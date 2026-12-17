@@ -22,7 +22,7 @@ export function Insights() {
           <span className="grid size-8 place-items-center rounded-full bg-orange text-white"><ArrowUpRightIcon aria-hidden="true" className="size-4 stroke-2" /></span>
         </InfoButton>
       </div>
-      <div className="mt-9 grid grid-cols-3 gap-4 max-tablet:mt-8 max-tablet:grid-cols-2 max-narrow:grid-cols-1">
+      <div className="mt-9 grid grid-cols-3 gap-4 max-tablet:mt-8 max-tablet:grid-cols-2 max-narrow:grid-flow-col max-narrow:grid-cols-none max-narrow:auto-cols-[93%] max-narrow:snap-x max-narrow:snap-mandatory max-narrow:gap-3 max-narrow:overflow-x-auto max-narrow:overscroll-x-contain max-narrow:pb-3 max-narrow:[&>article]:snap-start">
         {articles.map((article) => (
           <article key={article.title} className="flex flex-col rounded-[28px] bg-white p-2.5">
             <div className="relative aspect-[1.48] w-full overflow-hidden rounded-[22px]">
