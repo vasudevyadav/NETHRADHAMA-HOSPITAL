@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowButton } from "./arrow-button";
 import { Eyebrow } from "./eyebrow";
@@ -82,9 +82,9 @@ export function ContactButton({ title = "Contact Nethradhama", children, classNa
   return <InfoButton title={title} className={className} content={<><p>Contact the hospital team for {title.toLowerCase().replace("contact nethradhama", "appointments and enquiries")}.</p><ContactLinks /></>}>{children}</InfoButton>;
 }
 
-export function BookingLink({ children, className, treatment, location, doctor }: Booking & { children: ReactNode; className?: string }) {
+export function BookingLink({ children, className, style, treatment, location, doctor }: Booking & { children: ReactNode; className?: string; style?: CSSProperties }) {
   const { selectBooking, close } = useInteractions();
-  return <Link className={className} href="/#appointment" onClick={() => { selectBooking({ ...(treatment ? { treatment } : {}), ...(location ? { location } : {}), ...(doctor ? { doctor } : {}) }); close(); }}>{children}</Link>;
+  return <Link className={className} style={style} href="/#appointment" onClick={() => { selectBooking({ ...(treatment ? { treatment } : {}), ...(location ? { location } : {}), ...(doctor ? { doctor } : {}) }); close(); }}>{children}</Link>;
 }
 
 export function AppDetailsButton({ children, className, platform }: { children: ReactNode; className?: string; platform?: string }) {

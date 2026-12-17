@@ -1,12 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { Eyebrow } from "@/components/shared/eyebrow";
-import { ArrowButton } from "@/components/shared/arrow-button";
-import { outlineButtonClass } from "@/components/shared/outline-button";
-import { textButtonClass, useInteractions } from "@/components/shared/interaction-provider";
+import { useId, useState } from "react";
+import { ChatBubbleOvalLeftEllipsisIcon, CheckIcon, PhoneIcon, PlusIcon } from "@heroicons/react/24/outline";
+import { useInteractions } from "@/components/shared/interaction-provider";
 
-const concerns = [
+const specialities = [
   "General Eye Care",
   "Cataract",
   "LASIK & Refractive Surgery",
@@ -14,86 +12,159 @@ const concerns = [
   "Cornea & Dry Eye",
   "Children's Eye Care & Squint",
   "Glaucoma",
-  "Eyelid, Orbit & Aesthetics",
-  "Neuro-Ophthalmology",
   "I am not sure",
 ];
-const hospitalNames = ["Jayanagar", "Rajajinagar", "Indiranagar", "Whitefield"];
+const centres = ["Jayanagar, Bengaluru", "Rajajinagar, Bengaluru", "Indiranagar, Bengaluru", "Whitefield, Bengaluru", "Yelahanka, Bengaluru", "Mysuru", "Mangaluru", "Davangere"];
+const tabs = ["Book an appointment", "Find a doctor", "Request a callback"] as const;
 
-function AppointmentEnquiry({ details }: { details: { treatment: string; location: string; consultation: string; doctor?: string } }) {
+function EnquirySummary({ details }: { details: Record<string, string> }) {
   const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
-  const summary = `Appointment enquiry\nConcern: ${details.treatment}\nBranch: ${details.location}\nConsultation: ${details.consultation}${details.doctor ? `\nPreferred doctor: ${details.doctor}` : ""}`;
-  return <>
-    <p>Contact the care team to check availability and confirm your appointment. No appointment has been booked yet.</p>
-    <dl className="grid grid-cols-[130px_1fr] gap-3 rounded-xl p-5 bg-ice my-6 text-[15px] max-narrow:grid-cols-1 max-narrow:gap-1.25">
-      <dt className="font-bold">Concern</dt><dd className="m-0 max-narrow:mb-2.5">{details.treatment}</dd>
-      <dt className="font-bold">Branch</dt><dd className="m-0 max-narrow:mb-2.5">{details.location}</dd>
-      <dt className="font-bold">Consultation</dt><dd className="m-0 max-narrow:mb-2.5">{details.consultation}</dd>
-      {details.doctor && <><dt className="font-bold">Preferred doctor</dt><dd className="m-0 max-narrow:mb-2.5">{details.doctor}</dd></>}
-    </dl>
-    <div className="flex flex-wrap gap-3 mt-6 max-narrow:flex-col max-narrow:items-stretch">
-      <ArrowButton compact href={`mailto:care@nethradhama.org?subject=${encodeURIComponent(`Appointment enquiry — ${details.location}`)}&body=${encodeURIComponent(summary)}`}>Email this enquiry</ArrowButton>
-      <a className={outlineButtonClass} href="tel:+918026088000">Call the care team</a>
-      <button type="button" className={outlineButtonClass} onClick={async () => { try { await navigator.clipboard.writeText(summary); setCopied(true); setCopyError(false); } catch { setCopyError(true); } }}>Copy details</button>
-    </div>
-    <p role="status">{copied ? "Enquiry details copied." : copyError ? "Copy is unavailable in this browser. You can select the details above or use Email this enquiry." : ""}</p>
-  </>;
+  const summary = Object.entries(details).map(([key, value]) => `${key}: ${value}`).join("\n");
+  return (
+    <>
+      <p>The care team will call to confirm your slot. No appointment has been booked yet.</p>
+      <dl className="grid grid-cols-[130px_1fr] gap-3 rounded-xl p-5 bg-ice my-6 text-[15px]">
+        {Object.entries(details).map(([key, value]) => (
+          <div className="contents" key={key}>
+            <dt className="font-bold">{key}</dt>
+            <dd className="m-0">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="flex flex-wrap gap-3 mt-6">
+        <a className="inline-flex items-center gap-2 rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-white" href={`tel:+918026088000`}>Call 080 2608 8000</a>
+        <button
+          type="button"
+          className="inline-flex items-center gap-2 rounded-full border border-navy px-5 py-2.5 text-sm font-bold text-navy"
+          onClick={async () => { try { await navigator.clipboard.writeText(summary); setCopied(true); } catch { /* clipboard unavailable */ } }}
+        >
+          Copy details
+        </button>
+      </div>
+      <p role="status" className="mt-3 text-sm">{copied ? "Enquiry details copied." : ""}</p>
+    </>
+  );
 }
 
-function AppointmentForm() {
-  const { booking, selectBooking, open } = useInteractions();
-  const [consultation, setConsultation] = useState("");
+function BookingPanel() {
+  const { open } = useInteractions();
+  const [speciality, setSpeciality] = useState("");
+  const [centre, setCentre] = useState("Jayanagar, Bengaluru");
+  const [date, setDate] = useState("");
+  const [mobile, setMobile] = useState("");
   return (
     <form
-      className="self-center bg-white text-ink rounded-3xl px-7.5 pt-7.5 pb-4 max-tablet:max-w-[650px] max-tablet:w-full max-narrow:px-4.5 max-narrow:py-6 max-narrow:rounded-[20px]"
+      className="grid grid-cols-[1fr_1fr_1fr_1fr_.78fr] gap-3 max-wide:grid-cols-2 max-narrow:grid-cols-1"
       onSubmit={(event) => {
         event.preventDefault();
-        const details = { treatment: booking.treatment || "", location: booking.location || "", consultation, doctor: booking.doctor };
-        open({ title: "Your appointment enquiry", content: <AppointmentEnquiry details={details} /> });
+        open({
+          title: "Your appointment enquiry",
+          content: <EnquirySummary details={{ Speciality: speciality || "Not specified", Centre: centre, "Preferred date": date || "Not specified", Mobile: mobile || "Not specified" }} />,
+        });
       }}
     >
-      <h3 className="text-[23px] mb-6 max-narrow:text-xl">♙ &nbsp; What do you need help with?</h3>
-      <label className="block min-w-0 text-[13px] font-bold">
-        <span className="sr-only">Concern or treatment</span>
-        <select className="w-full border border-[#d6e0eb] rounded-xl px-3.5 py-4.25 bg-[#f6f8fb] text-[#294563] text-[15px] font-normal" name="treatment" required value={booking.treatment || ""} onChange={(event) => selectBooking({ treatment: event.target.value })}>
-          <option value="" disabled>Choose a concern or treatment</option>
-          {concerns.map((item) => <option key={item}>{item}</option>)}
+      <label className="block min-w-0 rounded-[18px] bg-[#f0f3f7] px-5 py-3">
+        <span className="mb-1 block text-[11px] font-bold uppercase tracking-[.16em] text-[#7d899c]">Speciality</span>
+        <select required value={speciality} onChange={(event) => setSpeciality(event.target.value)} className="w-full border-0 bg-transparent p-0 text-[15px] font-normal text-navy outline-none">
+          <option value="" disabled>Select a speciality</option>
+          {specialities.map((item) => <option key={item}>{item}</option>)}
         </select>
       </label>
-      <div className="grid grid-cols-2 gap-4 mt-4 max-narrow:grid-cols-1">
-        <label className="block min-w-0 text-[13px] font-bold">
-          <span className="block mb-2">Preferred location</span>
-          <select className="w-full border border-[#d6e0eb] rounded-xl px-3.5 py-4.25 bg-[#f6f8fb] text-[#294563] text-[15px] font-normal" name="location" required value={booking.location || ""} onChange={(event) => selectBooking({ location: event.target.value })}>
-            <option value="" disabled>Choose a branch</option>
-            {hospitalNames.map((item) => <option key={item}>{item}</option>)}
-          </select>
-        </label>
-        <label className="block min-w-0 text-[13px] font-bold">
-          <span className="block mb-2">Type of consultation</span>
-          <select className="w-full border border-[#d6e0eb] rounded-xl px-3.5 py-4.25 bg-[#f6f8fb] text-[#294563] text-[15px] font-normal" name="consultation" required value={consultation} onChange={(event) => setConsultation(event.target.value)}>
-            <option value="" disabled>Select consultation type</option>
-            <option>In-person</option>
-            <option>Video consultation</option>
-          </select>
-        </label>
-      </div>
-      {booking.doctor && <p className="mt-4.5 mb-0 text-navy text-[13px]">Preferred doctor: {booking.doctor} <button type="button" className={`${textButtonClass} ml-2 text-[#be4e00] underline`} onClick={() => selectBooking({ doctor: undefined })}>Clear</button></p>}
-      <button type="submit" className="block w-fit max-w-full mx-auto mt-4 px-[45px] py-4.25 border-0 rounded-full bg-orange shadow-[0_12px_20px_#ff690030] text-white text-lg font-bold [@media(hover:hover)]:hover:bg-[#d95300] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[0_8px_18px_#ff69002b] active:translate-y-px transition-[background-color,transform,box-shadow] duration-200 motion-reduce:transition-none max-narrow:w-full max-narrow:px-2.5 max-narrow:py-4 max-narrow:text-base">▣ &nbsp; Enquire about appointments</button>
+      <label className="block min-w-0 rounded-[18px] bg-[#f0f3f7] px-5 py-3">
+        <span className="mb-1 block text-[11px] font-bold uppercase tracking-[.16em] text-[#7d899c]">Centre</span>
+        <select required value={centre} onChange={(event) => setCentre(event.target.value)} className="w-full border-0 bg-transparent p-0 text-[15px] font-normal text-navy outline-none">
+          {centres.map((item) => <option key={item}>{item}</option>)}
+        </select>
+      </label>
+      <label className="block min-w-0 rounded-[18px] bg-[#f0f3f7] px-5 py-3">
+        <span className="mb-1 block text-[11px] font-bold uppercase tracking-[.16em] text-[#7d899c]">Preferred date</span>
+        <input type="date" required value={date} onChange={(event) => setDate(event.target.value)} className="w-full border-0 bg-transparent p-0 text-[15px] font-normal text-navy outline-none" />
+      </label>
+      <label className="block min-w-0 rounded-[18px] bg-[#f0f3f7] px-5 py-3">
+        <span className="mb-1 block text-[11px] font-bold uppercase tracking-[.16em] text-[#7d899c]">Mobile number</span>
+        <input type="tel" required placeholder="+91" value={mobile} onChange={(event) => setMobile(event.target.value)} className="w-full border-0 bg-transparent p-0 text-[15px] font-normal text-navy outline-none placeholder:text-navy/80" />
+      </label>
+      <button type="submit" className="flex min-h-[64px] items-center justify-between gap-3 rounded-full bg-orange py-1.5 pl-6 pr-1.5 text-[14px] font-normal text-white whitespace-nowrap transition-[background-color,transform] hover:bg-[#d95300] hover:-translate-y-0.5 max-wide:col-span-2 max-narrow:col-span-1">
+        Book appointment
+        <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-navy" aria-hidden="true"><PlusIcon className="h-5 w-5 stroke-[2]" /></span>
+      </button>
+    </form>
+  );
+}
+
+function FindDoctorPanel() {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#e3e8ee] bg-[#f6f8fb] px-5 py-5">
+      <p className="m-0 text-[15px] text-[#4a5a6b]">Browse specialists by condition, then enquire with your preferred doctor.</p>
+      <a href="#doctors" className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-bold text-white whitespace-nowrap">Find a doctor →</a>
+    </div>
+  );
+}
+
+function CallbackPanel() {
+  const { open } = useInteractions();
+  const [mobile, setMobile] = useState("");
+  return (
+    <form
+      className="flex flex-wrap items-end gap-3.5"
+      onSubmit={(event) => { event.preventDefault(); open({ title: "Callback requested", content: <EnquirySummary details={{ Mobile: mobile || "Not specified" }} /> }); }}
+    >
+      <label className="block min-w-0 flex-1 rounded-xl border border-[#e3e8ee] bg-[#f6f8fb] px-4 py-2.5">
+        <span className="block text-[11px] font-bold uppercase tracking-[.06em] text-[#8795a6]">Mobile number</span>
+        <input type="tel" required placeholder="+91" value={mobile} onChange={(event) => setMobile(event.target.value)} className="w-full border-0 bg-transparent p-0 text-[15px] font-semibold text-navy placeholder:text-navy/60" />
+      </label>
+      <button type="submit" className="rounded-full bg-orange px-7 py-3.5 text-[15px] font-bold text-white whitespace-nowrap transition-[background-color,transform] hover:bg-[#d95300] hover:-translate-y-0.5">Request callback</button>
     </form>
   );
 }
 
 export function Appointment() {
+  const [active, setActive] = useState<(typeof tabs)[number]>("Book an appointment");
+  const base = useId();
   return (
-    <section className="grid grid-cols-[1fr_1.12fr] gap-9 lg:py-16.5 py-12 px-[var(--page-gutter)] bg-navy text-white max-tablet:grid-cols-1 scroll-mt-6" id="appointment">
-      <div className="self-center min-w-0">
-        <Eyebrow>Appointments</Eyebrow>
-        <h2 className="text-[clamp(28px,2.85vw,40px)]">Book With the Eye Specialist<br />In a Few Simple Steps.</h2>
-        <p className="text-base text-[#dbe4ec] max-w-[530px] max-tablet:max-w-none">Cataract, LASIK, retina, glaucoma, cornea or children&apos;s eye care. Choose the specialist, the branch and a time that suits you.</p>
-        {/* <div className="flex gap-3.5 items-center mt-5 pt-4.5 border-t border-[#ffffff20] text-[#44caca]">ⓘ <span className="text-xs leading-[1.45] text-[#92a9bc]">Choose your preferences to prepare an enquiry. The care team will confirm availability and your appointment.</span></div> */}
+    <section className="relative z-2 mt-8 scroll-mt-6" id="appointment">
+      <div className="rounded-[30px] bg-white px-[50px] py-8 shadow-[0_18px_50px_#06234410] max-tablet:px-7 max-narrow:rounded-[26px] max-narrow:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <div className="min-w-0">
+            <h2 className="mb-1 text-[clamp(27px,2.2vw,32px)] font-normal text-navy">Book an appointment</h2>
+            <p className="mb-0 text-[16px] text-[#667489]">Choose a speciality and centre. We&apos;ll confirm your slot by phone.</p>
+          </div>
+          <div role="tablist" aria-label="Appointment options" className="flex rounded-full bg-[#eef1f5] p-1 max-narrow:w-full max-narrow:flex-wrap">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                id={`${base}-${tab}`}
+                aria-selected={active === tab}
+                onClick={() => setActive(tab)}
+                className={`rounded-full px-5 py-2.5 text-[14px] font-normal whitespace-nowrap transition-colors ${active === tab ? "bg-[#263b8d] text-white shadow-sm" : "text-[#273757] hover:text-navy"}`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-6">
+          {active === "Book an appointment" && <BookingPanel />}
+          {active === "Find a doctor" && <FindDoctorPanel />}
+          {active === "Request a callback" && <CallbackPanel />}
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#53617a]">
+          <ul className="flex flex-wrap gap-5 list-none p-0 m-0">
+            <li className="flex items-center gap-2"><CheckIcon className="h-4 w-4 shrink-0 stroke-[2.5] text-[#1484d1]" /> ₹100 one-time registration for new patients</li>
+            <li className="flex items-center gap-2"><CheckIcon className="h-4 w-4 shrink-0 stroke-[2.5] text-[#1484d1]" /> Cashless insurance accepted</li>
+            <li className="flex items-center gap-2"><CheckIcon className="h-4 w-4 shrink-0 stroke-[2.5] text-[#1484d1]" /> Open 7 days a week</li>
+          </ul>
+          <p className="m-0 whitespace-nowrap">
+            Prefer to talk? <a className="inline-flex items-center gap-1.5 font-bold text-navy" href="tel:+918026088000"><PhoneIcon className="h-4 w-4 text-[#1484d1]" />080 2608 8000</a>
+            {" "}·{" "}
+            <a className="inline-flex items-center gap-1.5 font-bold text-navy" href="https://wa.me/919900242824" target="_blank" rel="noreferrer"><ChatBubbleOvalLeftEllipsisIcon className="h-4 w-4 text-[#1484d1]" />WhatsApp</a>
+          </p>
+        </div>
       </div>
-      <AppointmentForm />
     </section>
   );
 }
