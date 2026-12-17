@@ -3,23 +3,30 @@ import Link from "next/link";
 import { InstitutionalHero } from "@/components/shared/institutional-hero";
 
 const diagnostic = [
-  ["OCT Imaging", "High-resolution retinal and optic-nerve scans that support early, detailed diagnosis.", "/images/about/tech-centra700.webp"],
-  ["Corneal Topography", "A precise map of the corneal surface used for refractive and corneal-care planning.", "/images/about/tech-lensar-laser.webp"],
-  ["Optical Biometry", "Accurate eye measurements that help specialists select an appropriate intraocular lens.", "/images/cataract/lens-iol.png"],
-  ["Digital Fundus Imaging", "Detailed photographs that help document and monitor retinal health over time.", "/images/insight-eye.webp"],
+  ["OCT Imaging", "High-resolution retinal and optic-nerve scans that support early, detailed diagnosis.", "/images/equipment/topcon-oct.png"],
+  ["Corneal Topography", "A precise map of the corneal surface used for refractive and corneal-care planning.", "/images/equipment/pentacam.png"],
+  ["Optical Biometry", "Accurate eye measurements that help specialists select an appropriate intraocular lens.", "/images/equipment/zeiss-iolmaster.png"],
+  ["Digital Fundus Imaging", "Detailed photographs that help document and monitor retinal health over time.", "/images/equipment/topcon-ffa.png"],
+  ["Quantel B-scan", "Ophthalmic B-scan ultrasound system.", "/images/equipment/quantel-bscan.png"],
+  ["Tomey Pachymeter", "Corneal thickness measurement.", "/images/equipment/tomey-pachymeter.png"],
+  ["Tomey Specular Microscope", "Corneal endothelial imaging.", "/images/equipment/tomey-specular.png"],
+  ["Zeiss Humphrey Field Analyzer", "Visual field testing system.", "/images/equipment/zeiss-humphrey.png"],
 ] as const;
 
 const treatment = [
-  ["Phacoemulsification System", "Micro-incision cataract technology designed for controlled, efficient lens removal.", "/images/about/tech-alcon-centurion.webp"],
+  ["Phacoemulsification System", "Micro-incision cataract technology designed for controlled, efficient lens removal.", "/images/equipment/legion-phaco.png"],
   ["Femtosecond Laser", "Image-guided laser precision for selected cataract and vision-correction procedures.", "/images/about/tech-lensar-laser.webp"],
   ["Advanced Operating Microscope", "Enhanced visualisation supports accuracy throughout delicate eye procedures.", "/images/cataract/procedure-micro-incision.jpg"],
+  ["Dorc Vitrectomy Machine", "Vitreoretinal surgery system.", "/images/equipment/dorc-vitrectomy.png"],
+  ["Zeiss Green Laser with LIO", "Green laser system with indirect ophthalmoscope.", "/images/equipment/zeiss-green-laser.png"],
+  ["Zeiss YAG Laser", "Ophthalmic YAG laser system.", "/images/equipment/zeiss-yag.png"],
 ] as const;
 
 function EquipmentCard({ item, index }: { item: (typeof diagnostic)[number] | (typeof treatment)[number]; index: number }) {
   return (
     <article className="group overflow-hidden rounded-[20px] border border-[#dce4eb] bg-white shadow-[0_10px_30px_#0623440b] transition-[transform,box-shadow] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_18px_40px_#0623441a]">
       <div className="relative h-52 overflow-hidden bg-[#eef3f7]">
-        <Image src={item[2]} alt={item[0]} fill className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105" sizes="(min-width: 900px) 30vw, 90vw" />
+        <Image src={item[2]} alt={item[0]} fill className="object-contain p-5 transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105" sizes="(min-width: 900px) 30vw, 90vw" />
         <span className="absolute left-4 top-4 grid size-10 place-items-center rounded-full bg-orange font-bold text-white">{String(index + 1).padStart(2, "0")}</span>
       </div>
       <div className="p-6">

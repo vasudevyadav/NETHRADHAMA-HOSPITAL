@@ -4,61 +4,59 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { arrowButtonClass } from "@/components/shared/arrow-button";
+import { ArrowUpRightIcon, PhoneIcon } from "@heroicons/react/24/outline";
+import { InfoButton, InsuranceButton, ContactLinks } from "@/components/shared/interaction-provider";
 
-type MenuItem = { label: string; href: string };
+type NavItem = { label: string; href: string };
 
-const menuGroups: { label: string; href: string; items: MenuItem[] }[] = [
-  { label: "Treatments", href: "/treatments", items: [
-    { label: "All Treatments", href: "/treatments" },
-    { label: "Cataract Surgery", href: "/treatments/cataract-surgery" },
-    { label: "LASIK & SMILE", href: "/treatments/lasik-smile" },
-    { label: "Retina", href: "/treatments/retina" },
-    { label: "Glaucoma", href: "/treatments/glaucoma" },
-  ] },
-  { label: "Patient Services", href: "/suman-pharma", items: [
-    { label: "Suman Pharma", href: "/suman-pharma" },
-    { label: "Suman Opticals", href: "/suman-opticals" },
-    { label: "Laboratory", href: "/laboratory" },
-    { label: "Insurance & Cashless", href: "/insurance-cashless" },
-    { label: "International Patients", href: "/international-patients" },
-    { label: "Send a Query", href: "/queries" },
-  ] },
-  { label: "About", href: "/about", items: [
-    { label: "About Nethradhama", href: "/about" },
-    { label: "Education & Training", href: "/education" },
-    { label: "Our Equipment", href: "/equipment" },
-    { label: "News & Media", href: "/news-media" },
-    { label: "Careers", href: "/careers" },
-    { label: "Annual Reports", href: "/annual-report" },
-    { label: "CME Events", href: "/cme-events" },
-    { label: "Eye Donation", href: "/eye-donation" },
-    { label: "Contact Us", href: "/contact-us" },
-  ] },
+const navItems: NavItem[] = [
+  { label: "Home", href: "/#top" },
+  { label: "About us", href: "/about" },
+  { label: "Treatments & Specialties", href: "/treatments" },
+  { label: "Services", href: "/equipment" },
+  { label: "Find a Doctor", href: "/#doctors" },
+  { label: "Locations / Eye Hospitals", href: "/#centres" },
+  { label: "Academics & Training", href: "/education" },
 ];
 
-const primaryLinks: MenuItem[] = [
-  { label: "Doctors", href: "/doctors" },
-  { label: "Locations", href: "/locations" },
-  { label: "Blog", href: "/blog" },
-];
-
-const desktopLinkClass = "border-b-2 px-0 pt-4.5 pb-3.5 text-base font-semibold text-[#252d3c] transition-colors hover:border-orange hover:text-orange max-wide:text-xs";
-
-function DesktopDropdown({ group, pathname }: { group: (typeof menuGroups)[number]; pathname: string }) {
-  const active = pathname === group.href || group.items.some((item) => pathname === item.href);
+function UtilityBar() {
   return (
-    <div className="group/nav relative">
-      <Link href={group.href} className={`${desktopLinkClass} flex items-center gap-1 ${active ? "border-orange text-orange" : "border-transparent"}`} aria-current={pathname === group.href ? "page" : undefined}>
-        {group.label}<span className="text-[10px] transition-transform group-hover/nav:rotate-180" aria-hidden="true">▼</span>
-      </Link>
-      <div className="invisible absolute left-1/2 top-[calc(100%-2px)] z-40 w-64 -translate-x-1/2 translate-y-2 rounded-2xl border border-[#e1e7ed] bg-white p-2 opacity-0 shadow-[0_18px_50px_#00244325] transition-all duration-200 group-hover/nav:visible group-hover/nav:translate-y-0 group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:translate-y-0 group-focus-within/nav:opacity-100">
-        {group.items.map((item) => (
-          <Link key={item.href} href={item.href} className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-[#fff0e6] hover:text-orange ${pathname === item.href ? "bg-[#fff0e6] text-orange" : "text-navy"}`}>
-            {item.label}<span aria-hidden="true">→</span>
-          </Link>
-        ))}
-      </div>
+    <div className="flex items-center gap-5 min-h-10 px-[var(--page-gutter)] bg-orange text-white text-[13px] font-semibold max-wide:gap-3.5 max-tablet:hidden">
+      <a className="flex items-center gap-2 shrink-0" href="tel:+919845195898">
+        <PhoneIcon className="h-4 w-4" aria-hidden="true" /> Emergency Line · 98451 95898
+      </a>
+      <nav className="flex items-center gap-5 ml-auto max-wide:gap-3.5 max-wide:text-[12px]" aria-label="Patient services">
+        <Link className="hover:underline underline-offset-4" href="/#appointment">Book Appointment</Link>
+        <InfoButton
+          className="hover:underline underline-offset-4"
+          title="Pledge Eyes / Eye Donation"
+          content={<><p>Pledging your eyes with Shraddha Eye Bank can help restore someone&apos;s sight through corneal transplant.</p><ContactLinks /></>}
+        >
+          Pledge Eyes / Eye Donation
+        </InfoButton>
+        <InsuranceButton className="hover:underline underline-offset-4">Insurance &amp; Cashless</InsuranceButton>
+        <InfoButton
+          className="hover:underline underline-offset-4"
+          title="International Patients"
+          content={<><p>Our international patient desk assists with travel planning, treatment estimates and visa documentation.</p><ContactLinks /></>}
+        >
+          International Patients
+        </InfoButton>
+        <InfoButton
+          className="hover:underline underline-offset-4"
+          title="Order Spectacles Online"
+          content={<><p>Browse and order eyewear through Suman Opticals.</p><ContactLinks /></>}
+        >
+          Order Spectacles Online
+        </InfoButton>
+      </nav>
+      <InfoButton
+        className="shrink-0 rounded-full border border-white/50 px-3 py-1 text-[12px] font-bold"
+        title="Choose your language"
+        content={<p>Kannada and other regional languages are not available on this page yet. Contact the care team for assistance in your preferred language.</p>}
+      >
+        EN · ಕನ್ನಡ ▾
+      </InfoButton>
     </div>
   );
 }
@@ -115,14 +113,8 @@ function MobileMenu() {
           aria-label="Mobile navigation"
           className={`absolute right-0 top-0 flex h-full w-[min(88vw,370px)] flex-col overflow-y-auto bg-[#f8fafc] shadow-[-20px_0_60px_#001a3540] transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"}`}
         >
-          <div className="relative flex items-center justify-between overflow-hidden bg-white px-5 py-5 shadow-[0_1px_0_#dfe7ee] before:absolute before:inset-x-0 before:bottom-0 before:h-0.5 before:bg-[linear-gradient(90deg,#fe6700_0_28%,#002345_28%_100%)]">
-            <Image
-              src="/images/logo.webp"
-              alt="Nethradhama"
-              width={430}
-              height={62}
-              className="h-auto w-[176px]"
-            />
+          <div className="relative flex items-center justify-between overflow-hidden bg-white px-5 py-5 shadow-[0_1px_0_#dfe7ee]">
+            <Image src="/images/logo.webp" alt="Nethradhama" width={430} height={62} className="h-auto w-[176px]" />
             <button
               ref={closeButton}
               type="button"
@@ -133,71 +125,36 @@ function MobileMenu() {
               ×
             </button>
           </div>
-          <nav
-            className="flex flex-1 flex-col px-4 py-5"
-            aria-label="Mobile navigation"
-          >
-            <p className="mb-3 px-2 text-[10px] font-bold uppercase tracking-[.18em] text-orange">
-              Explore Nethradhama
-            </p>
-            <div className="grid gap-2">
-              {primaryLinks.map(({ label, href }, index) => (
-                <Link
-                  key={href}
-                  className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
-                  href={href}
-                  onClick={() => setOpen(false)}
-                >
-                  <span className="flex items-center">
-                    <small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">
-                      0{index + 1}
-                    </small>
-                    {label}
-                  </span>
-                  <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">
-                    →
-                  </span>
-                </Link>
-              ))}
-              {menuGroups.map((group) => (
-                <details key={group.label} className="group rounded-xl border border-[#e4eaf0] bg-white shadow-[0_4px_12px_#00244308]">
-                  <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-3 text-[15px] font-bold text-navy [&::-webkit-details-marker]:hidden">
-                    {group.label}
-                    <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-xs transition-transform group-open:rotate-180">▼</span>
-                  </summary>
-                  <div className="grid gap-1 border-t border-[#e8edf2] p-2">
-                    {group.items.map((item) => (
-                      <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-[#4b5c6d] hover:bg-[#fff0e6] hover:text-orange">
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </details>
-              ))}
-            </div>
+          <nav className="flex flex-1 flex-col gap-2 px-4 py-5" aria-label="Mobile navigation">
+            {navItems.map((item, index) => (
+              <Link
+                key={item.href}
+                className="group flex min-h-13 items-center justify-between rounded-xl border border-[#e4eaf0] bg-white px-3.5 py-3 text-[15px] font-bold text-navy shadow-[0_4px_12px_#00244308] transition-[transform,border-color,box-shadow] hover:translate-x-0.5 hover:border-[#ffc39c] hover:shadow-[0_7px_16px_#00244312]"
+                href={item.href}
+                onClick={() => setOpen(false)}
+              >
+                <span className="flex items-center">
+                  <small className="mr-3 grid h-6 w-6 place-items-center rounded-lg bg-[#fff0e6] text-[9px] font-bold text-orange">
+                    0{index + 1}
+                  </small>
+                  {item.label}
+                </span>
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-ice text-sm transition-colors group-hover:bg-orange group-hover:text-white">→</span>
+              </Link>
+            ))}
             <Link
-              className="mt-5 flex items-center justify-center rounded-xl bg-orange px-5 py-3.5 text-[14px] font-bold text-white shadow-[0_10px_24px_#ff690035] transition-transform hover:-translate-y-0.5"
+              className="mt-3 flex items-center justify-center rounded-xl bg-orange px-5 py-3.5 text-[14px] font-bold text-white shadow-[0_10px_24px_#ff690035] transition-transform hover:-translate-y-0.5"
               href="/#appointment"
               onClick={() => setOpen(false)}
             >
-              ▣ &nbsp; Book an appointment
+              Book a visit
             </Link>
             <div className="mt-auto pt-7">
-              <p className="mb-2 px-1 text-[10px] font-bold uppercase tracking-[.15em] text-[#7d8c9c]">
-                24-hour eye emergency
-              </p>
-              <a
-                href="tel:+919845195898"
-                className="flex items-center justify-between rounded-xl bg-[linear-gradient(135deg,#002345,#0c3b63)] px-4 py-3.5 text-[14px] font-bold text-white shadow-[0_10px_24px_#00234524]"
-              >
+              <p className="mb-2 px-1 text-[10px] font-bold uppercase tracking-[.15em] text-[#7d8c9c]">24-hour eye emergency</p>
+              <a href="tel:+919845195898" className="flex items-center justify-between rounded-xl bg-[linear-gradient(135deg,#002345,#0c3b63)] px-4 py-3.5 text-[14px] font-bold text-white shadow-[0_10px_24px_#00234524]">
                 <span>☎ &nbsp; +91 98451 95898</span>
-                <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/10">
-                  →
-                </span>
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/10">→</span>
               </a>
-              <p className="mb-0 mt-4 px-1 text-[11px] leading-[1.55] text-[#7d8c9c]">
-                Specialist eye care across Karnataka since 1994.
-              </p>
             </div>
           </nav>
         </aside>
@@ -209,50 +166,31 @@ function MobileMenu() {
 function MainNavigation() {
   const pathname = usePathname();
   return (
-    <nav
-      aria-label="Main navigation"
-      className="flex items-center gap-7 ml-auto max-tablet:hidden"
-    >
-      <DesktopDropdown group={menuGroups[0]} pathname={pathname} />
-      {primaryLinks.slice(0, 2).map(({ label, href }) => (
-        <Link
-          key={href}
-          className={`${desktopLinkClass} ${pathname === href ? "border-orange text-orange" : "border-transparent"}`}
-          href={href}
-          aria-current={pathname === href ? "page" : undefined}
-        >
-          {label}
-        </Link>
-      ))}
-      <DesktopDropdown group={menuGroups[1]} pathname={pathname} />
-      <Link
-        className={`${desktopLinkClass} ${pathname.startsWith("/blog") ? "border-orange text-orange" : "border-transparent"}`}
-        href="/blog"
-        aria-current={pathname.startsWith("/blog") ? "page" : undefined}
-      >
-        Blog
-      </Link>
-      <DesktopDropdown group={menuGroups[2]} pathname={pathname} />
+    <nav aria-label="Main navigation" className="ml-9 flex items-center gap-6 [font-family:Arial,sans-serif] max-wide:ml-5 max-wide:gap-4 max-wide:text-[13px] max-tablet:hidden">
+      {navItems.map((item) => {
+        const active = pathname === item.href || (item.href.startsWith("/") && !item.href.includes("#") && pathname.startsWith(item.href) && item.href !== "/");
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            className={`whitespace-nowrap border-b-2 pb-1 text-[14px] font-normal transition-colors hover:border-orange hover:text-orange ${active ? "border-orange text-orange" : "border-transparent text-[#252d3c]"}`}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
     </nav>
   );
 }
 
 export function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   return (
     <>
-      <div className="flex items-center justify-between gap-5 min-h-9 px-[var(--page-gutter)] bg-navy-deep text-[#bfcbd7] text-sm max-narrow:flex-wrap max-narrow:justify-center max-narrow:gap-1.5 max-narrow:py-1.5 max-narrow:text-[9px]">
-        <span>Vision care par excellence · Serving patients since 1994</span>
-        <span className="ml-auto max-narrow:ml-0 max-narrow:hidden">
-          Enquiry: 080 2608 8000
-        </span>
-        <a
-          className="self-stretch flex items-center px-4.5 bg-orange text-white font-bold max-narrow:px-2.5 max-narrow:py-[5px] max-narrow:rounded"
-          href="tel:+919845195898"
-        >
-          ☎ &nbsp; Eye emergency: +91 98451 95898
-        </a>
-      </div>
-      <header className="relative z-5 flex h-18 items-center justify-between gap-6 bg-white px-[var(--page-gutter)] max-narrow:min-h-[66px] max-narrow:h-auto max-narrow:py-2.5">
+      <UtilityBar />
+      <header className={`${isHome ? "absolute left-[max(64px,calc((100vw-1312px)/2))] right-[max(64px,calc((100vw-1312px)/2))] top-[76px] rounded-full pl-7 pr-3 shadow-[0_12px_34px_#001a3526] max-tablet:left-9 max-tablet:right-9 max-tablet:top-[70px] max-narrow:left-5 max-narrow:right-5 max-narrow:top-[66px]" : "relative px-[var(--page-gutter)] shadow-[0_1px_0_#e7ecf1]"} z-20 flex h-16 items-center justify-between gap-5 bg-white max-narrow:min-h-[60px] max-narrow:h-auto max-narrow:px-4 max-narrow:py-2.5`}>
         <Link className="inline-flex shrink-0" href="/#top">
           <Image
             src="/images/logo.webp"
@@ -260,15 +198,14 @@ export function Header() {
             width={302}
             height={44}
             priority
-            className="w-[214px] h-auto max-wide:w-[185px]"
+            className="h-auto w-[170px] max-wide:w-[150px] max-narrow:w-[166px]"
+            style={{ width: 170, height: "auto" }}
           />
         </Link>
         <MainNavigation />
-        <Link
-          className={`${arrowButtonClass(false)} whitespace-nowrap ml-5.5 max-wide:text-xs max-wide:px-4 max-wide:ml-0 max-tablet:hidden`}
-          href="/#appointment"
-        >
-          ▣ &nbsp; Book an appointment
+        <Link className="ml-auto inline-flex h-11 items-center gap-3 whitespace-nowrap rounded-full bg-orange py-1.5 pl-5 pr-1.5 text-[14px] font-normal text-white max-tablet:hidden" href="/#appointment">
+          Book a visit
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-navy" aria-hidden="true"><ArrowUpRightIcon className="h-4 w-4 stroke-[2]" /></span>
         </Link>
         <MobileMenu />
       </header>

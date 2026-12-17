@@ -4,7 +4,7 @@
   --color-navy: #062344;
   --color-navy-deep: #112744;
   --color-orange: #fe6601;
-  --color-ice: #f2f5f9;
+  --color-ice: #f4f0eb;
   --color-cream: #f3ebe8;
   --color-ink: #082946;
   --color-muted: #798698;
@@ -50,6 +50,17 @@
 .chairman-stars { display: inline-block; animation: star-shimmer 1800ms 1400ms ease-in-out infinite; }
 
 html { scroll-behavior: smooth; }
+
+@keyframes technology-ring-pulse {
+  0%, 100% { scale: 1; opacity: .78; }
+  30% { scale: 1.025; opacity: 1; }
+  65% { scale: 1.045; opacity: .55; }
+}
+
+@keyframes treatment-card-rise {
+  from { translate: 0 100%; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
 
 .hospital-card-deck {
   display: grid;
@@ -156,6 +167,9 @@ html { scroll-behavior: smooth; }
   filter: blur(0);
   transform: translate3d(0, 0, 0);
 }
+
+/* The home header sits inside the rounded hero canvas. */
+body:has(#hero-title) { background: #f4f0eb; }
 
 .motion-reveal-item {
   opacity: 0;

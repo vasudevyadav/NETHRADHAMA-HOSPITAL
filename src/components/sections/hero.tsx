@@ -1,41 +1,87 @@
+import Image from "next/image";
+import { ArrowButton } from "@/components/shared/arrow-button";
+import { CountUp } from "@/components/shared/count-up";
+import { CameraIcon, MapPinIcon, PlayIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
+
+const stats: [number, string, string][] = [
+  [31, "+", "years of eye care"],
+  [5, " lakh+", "cataract surgeries"],
+  [2, " lakh+", "refractive surgeries"],
+];
 
 export function Hero() {
   return (
     <section
-      className="relative lg:min-h-[670px] min-h-[500px] w-full bg-[url('/Eye-care-hero.jpg')] bg-cover bg-center bg-no-repeat p-0 max-narrow:min-h-[670px] max-narrow:bg-[position:68%_center]"
+      className="motion-hero relative mt-6 min-h-[780px] overflow-hidden rounded-[42px] bg-navy max-tablet:min-h-[720px] max-tablet:rounded-[34px] max-narrow:mt-3 max-narrow:min-h-[760px] max-narrow:rounded-[28px]"
       aria-labelledby="hero-title"
     >
-      <div className="relative z-1 flex lg:min-h-[670px] min-h-[500px] w-[52%] flex-col justify-center px-[var(--page-gutter)] py-16 [text-shadow:0_1px_10px_#fff,0_1px_4px_#fff] max-tablet:w-[65%] max-narrow:min-h-[670px] max-narrow:w-full max-narrow:justify-end max-narrow:bg-[#eef5fadd] max-narrow:pb-20">
-        <p className="mb-5 text-base font-bold uppercase tracking-[.12em] text-orange">
-          Trusted for 31+ Years ·
-        </p>
-        <h1
-          id="hero-title"
-          className="mb-7 text-[clamp(40px,4vw,45px)] leading-[1.14] text-[#112d56]"
-        >
-          Super Speciality Eye <em>Hospital in Bangalore </em> And Across
-          Karnataka
-        </h1>
-        <p className="mb-2 text-[18px] font-bold text-navy">
-          Your Vision, Restored. Your Fears, Answered.
-        </p>
-        <p className="max-w-[680px] text-[14.8px] font-medium text-[#294563]">
-          Same-Day Consultation | Cashless Approval Under 2 Hours Since 1994.
-        </p>
-        <p className="max-w-[680px] text-[15px] font-medium text-[#294563]">
-          {" "}
-          8 Hospitals in Karnataka. 10 Vision Centers.
-        </p>
-        <p className="max-w-[680px] text-[15px]  font-medium text-[#294563]">
-          {" "}
-          60+ National &amp; International Awards.
-        </p>
+      <div className="absolute inset-y-0 right-0 w-[85%] [mask-image:linear-gradient(to_right,transparent_0%,#000_34%)] max-tablet:w-full max-tablet:[mask-image:none]">
+        <Image
+          src="/images/supplied/blue-eye-hero.jpg"
+          alt=""
+          fill
+          preload
+          sizes="(max-width: 900px) 100vw, 85vw"
+          className="object-cover object-left"
+        />
+      </div>
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,#082342_0%,#082342f7_29%,#082342c4_46%,#08234252_67%,transparent_90%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(0deg,#051b33aa_0%,transparent_35%,transparent_75%,#051b334d_100%)]" />
 
-        {/* <ArrowButton light href="#appointment" className="mt-7 w-fit">
-          Book An Appointment
-        </ArrowButton> */}
+      <div className="absolute right-5 top-[170px] z-1 flex items-center gap-3 rounded-full border border-white/30 bg-[#263b518f] py-2.5 pl-3 pr-5 text-white shadow-[0_10px_30px_#00162b33] backdrop-blur-md max-tablet:hidden">
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-navy" aria-hidden="true"><ShieldCheckIcon className="h-5 w-5 stroke-[1.8]" /></span>
+        <span className="text-[14px] font-semibold">First NABH-accredited hospital in India</span>
+      </div>
+
+      <div className="relative z-1 flex min-h-[780px] w-[68%] -translate-y-2 flex-col justify-center gap-5 px-[72px] pb-10 pt-28 text-white max-tablet:min-h-[720px] max-tablet:w-[80%] max-tablet:px-10 max-narrow:min-h-[760px] max-narrow:w-full max-narrow:translate-y-0 max-narrow:px-6 max-narrow:pb-8 max-narrow:pt-28">
+        <p className="motion-hero-item motion-hero-eyebrow inline-flex w-fit items-center rounded-full border border-white/60 px-4 py-1.5 text-[12px] font-normal" style={{ "--motion-index": 0 } as React.CSSProperties}>
+          Super speciality eye hospital · Bengaluru
+        </p>
+        <h1 id="hero-title" className="motion-hero-item motion-hero-title max-w-[980px] [font-family:Arial,sans-serif] text-[clamp(50px,6vw,86px)] font-normal leading-[1.03] tracking-normal max-narrow:text-[clamp(40px,12vw,58px)]" style={{ "--motion-index": 1 } as React.CSSProperties}>
+          <span className="block origin-left scale-x-[1.055]">Where Karnataka</span>
+          <span className="block origin-left scale-x-[1.075]">comes to see clearly.</span>
+        </h1>
+        <p className="motion-hero-item max-w-[540px] [font-family:Arial,sans-serif] text-[20px] leading-[1.45] text-[#e1e9f0] max-narrow:text-[17px]" style={{ "--motion-index": 2 } as React.CSSProperties}>
+          Cataract, refractive, retina, glaucoma, cornea and children&apos;s eye care across 8 centres in Karnataka.
+        </p>
+        <div className="motion-hero-item mt-2 flex flex-wrap items-center gap-4" style={{ "--motion-index": 3 } as React.CSSProperties}>
+          <ArrowButton
+            href="#appointment"
+            className="bg-white! text-navy! [@media(hover:hover)]:hover:bg-[#eef2f6]!"
+          >
+            Book a visit
+          </ArrowButton>
+          <a
+            href="#treatments"
+            className="inline-flex items-center gap-3 rounded-full border border-white/50 px-6 py-3.5 text-[15px] font-bold text-white transition-colors hover:bg-white/10"
+          >
+            Explore treatments <b className="text-xl font-normal leading-none">↗</b>
+          </a>
+        </div>
+        <div className="motion-hero-item mt-7 flex flex-wrap gap-14 max-narrow:gap-7" style={{ "--motion-index": 4 } as React.CSSProperties}>
+          {stats.map(([value, suffix, label]) => (
+            <div key={label}>
+              <strong className="block text-[38px] font-normal leading-none max-narrow:text-[30px]">
+                <CountUp value={value} suffix={suffix} />
+              </strong>
+              <small className="mt-1.5 block text-[14px] text-[#b9c8d6]">{label}</small>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="absolute bottom-[194px] right-[72px] z-1 flex items-center gap-3 max-tablet:hidden">
+        <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/15"><CameraIcon className="h-4 w-4" /></a>
+        <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube" className="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/15"><PlayIcon className="h-4 w-4" /></a>
+        <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/15">f</a>
+      </div>
+      <div className="absolute bottom-[112px] right-[72px] z-1 flex items-center gap-3 rounded-2xl border border-white/25 bg-[#263b518f] px-5 py-3.5 text-white shadow-[0_10px_30px_#00162b26] backdrop-blur-md max-tablet:hidden">
+        <MapPinIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span className="text-[13px] leading-[1.35]">
+          <b className="block font-bold">Centre of Excellence, Jayanagar</b>
+          #256/14 Kanakapura Main Rd, Bengaluru 560070
+        </span>
       </div>
     </section>
   );
 }
- 
