@@ -79,7 +79,7 @@ function MobileMenu() {
     };
   }, [open]);
   return (
-    <div className="hidden max-tablet:block">
+    <div className="hidden max-[1199px]:block">
       <button
         type="button"
         aria-label="Open navigation menu"
@@ -166,7 +166,7 @@ function MobileMenu() {
 function MainNavigation() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main navigation" className="ml-9 flex items-center gap-6 [font-family:Arial,sans-serif] max-wide:ml-5 max-wide:gap-4 max-wide:text-[13px] max-tablet:hidden">
+    <nav aria-label="Main navigation" className="ml-9 flex items-center gap-6 [font-family:Arial,sans-serif] max-wide:ml-5 max-wide:gap-4 max-wide:text-[13px] max-[1199px]:hidden">
       {navItems.map((item) => {
         const active = pathname === item.href || (item.href.startsWith("/") && !item.href.includes("#") && pathname.startsWith(item.href) && item.href !== "/");
         return (
@@ -199,11 +199,10 @@ export function Header() {
             height={44}
             priority
             className="h-auto w-[170px] max-wide:w-[150px] max-narrow:w-[166px]"
-            style={{ width: 170, height: "auto" }}
           />
         </Link>
         <MainNavigation />
-        <Link className="ml-auto inline-flex h-11 items-center gap-3 whitespace-nowrap rounded-full bg-orange py-1.5 pl-5 pr-1.5 text-[14px] font-normal text-white max-tablet:hidden" href="/#appointment">
+        <Link className="ml-auto inline-flex h-11 items-center gap-3 whitespace-nowrap rounded-full bg-orange py-1.5 pl-5 pr-1.5 text-[14px] font-normal text-white max-[1199px]:hidden" href="/#appointment">
           Book a visit
           <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-navy" aria-hidden="true"><ArrowUpRightIcon className="h-4 w-4 stroke-[2]" /></span>
         </Link>

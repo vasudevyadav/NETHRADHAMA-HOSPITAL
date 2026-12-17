@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { ArrowUpRightIcon, ClockIcon, MapPinIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import { BookingLink } from "@/components/shared/interaction-provider";
 
 type Centre = { title: string; tag: string; address: string; hours: string; phone: string; image: string };
@@ -21,14 +22,14 @@ export function Locations() {
   const [active, setActive] = useState(0);
   const centre = centres[active];
   return (
-    <section className="bg-white py-16 px-[var(--page-gutter)] scroll-mt-6" id="centres">
+    <section className="my-4 rounded-[40px] bg-white px-[clamp(20px,5vw,72px)] py-[clamp(28px,3.35vw,48px)] [font-family:system-ui,sans-serif] text-[#243675] max-narrow:rounded-[28px] scroll-mt-6" id="centres">
       <div className="flex flex-wrap items-end justify-between gap-5">
-        <h2 className="text-[clamp(26px,3vw,40px)] leading-[1.15] text-navy">8 centres.<br />One standard of care.</h2>
+        <h2 className="text-[clamp(30px,3.9vw,56px)] font-medium! leading-[1.08] tracking-[-.04em]">8 centres.<br />One standard of care.</h2>
         <p className="text-[14px] text-[#6b7a89]">Bengaluru · Mysuru · Mangaluru · Davangere</p>
       </div>
 
-      <div className="mt-8 grid grid-cols-[1fr_1.7fr] gap-6 max-tablet:grid-cols-1">
-        <div className="grid gap-2.5" role="tablist" aria-label="Centres">
+      <div className="mt-9 grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-start gap-4 max-tablet:mt-8 max-tablet:grid-cols-1">
+        <div className="grid gap-2" role="tablist" aria-label="Centres">
           {centres.map((item, index) => (
             <button
               type="button"
@@ -36,55 +37,51 @@ export function Locations() {
               role="tab"
               aria-selected={active === index}
               onClick={() => setActive(index)}
-              className={`flex items-center justify-between gap-3 rounded-2xl px-5 py-4 text-left transition-colors ${active === index ? "bg-[#fde3cf]" : "bg-ice hover:bg-[#e7edf3]"}`}
+              className={`flex items-center justify-between gap-3 min-h-20 rounded-[20px] px-[22px] pr-4 text-left transition-colors ${active === index ? "bg-[#ffe2cc] min-h-[84px]" : "bg-[#ebeff4] hover:bg-[#e3eaf1]"}`}
             >
               <span>
-                <b className={`block text-[17px] ${active === index ? "text-orange" : "text-navy"}`}>{item.title}</b>
-                <small className="block text-[13px] text-[#6b7a89]">{item.tag}</small>
+                <b className={`block text-[20px] font-medium ${active === index ? "text-orange" : "text-navy"}`}>{item.title}</b>
+                <small className="block text-[14px] text-[#505c73]">{item.tag}</small>
               </span>
-              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${active === index ? "bg-orange text-white" : "bg-white text-navy"}`}>↗</span>
+              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${active === index ? "bg-orange text-white" : "bg-white text-navy"}`}><ArrowUpRightIcon aria-hidden="true" className="size-4 stroke-2" /></span>
             </button>
           ))}
         </div>
 
         <div>
-          <article className="relative h-[280px] w-full overflow-hidden rounded-[20px]">
+          <article className="relative h-[300px] w-full overflow-hidden rounded-[28px] max-narrow:h-[210px]">
             <Image src={centre.image} alt={`Nethradhama ${centre.title}`} fill className="object-cover" sizes="(max-width: 900px) 100vw, 60vw" key={centre.image} />
           </article>
-          <div className="mt-4 grid grid-cols-3 gap-5 rounded-2xl bg-ice p-6 max-narrow:grid-cols-1">
+          <div className="mt-4 grid min-h-[198px] grid-cols-3 gap-6 rounded-[28px] bg-[#ebeff4] p-6 max-narrow:grid-cols-1">
             <div>
-              <p className="m-0 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[.08em] text-[#8795a6]"><span aria-hidden="true">📍</span> Address</p>
-              <p className="mt-2 whitespace-pre-line text-[14px] leading-[1.5] text-navy">{centre.address}</p>
+              <p className="m-0 flex flex-col items-start gap-1.5 text-[16px] font-medium uppercase tracking-[.11em] text-[#8795a6]"><MapPinIcon aria-hidden="true" className="size-4 text-[#126dbf]" /> Address</p>
+              <p className="mt-2 whitespace-pre-line wrap-anywhere text-[16px] leading-[1.5]">{centre.address}</p>
             </div>
             <div>
-              <p className="m-0 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[.08em] text-[#8795a6]"><span aria-hidden="true">◷</span> Hours</p>
-              <p className="mt-2 whitespace-pre-line text-[14px] leading-[1.5] text-navy">{centre.hours}</p>
+              <p className="m-0 flex flex-col items-start gap-1.5 text-[16px] font-medium uppercase tracking-[.11em] text-[#8795a6]"><ClockIcon aria-hidden="true" className="size-4 text-[#126dbf]" /> Hours</p>
+              <p className="mt-2 whitespace-pre-line wrap-anywhere text-[16px] leading-[1.5]">{centre.hours}</p>
             </div>
             <div>
-              <p className="m-0 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[.08em] text-[#8795a6]"><span aria-hidden="true">☎</span> Phone</p>
-              <p className="mt-2 whitespace-pre-line text-[14px] leading-[1.5] text-navy">
-                <a href={`tel:${centre.phone.split("\n")[0].replace(/\s/g, "")}`}>{centre.phone}</a>
+              <p className="m-0 flex flex-col items-start gap-1.5 text-[16px] font-medium uppercase tracking-[.11em] text-[#8795a6]"><PhoneIcon aria-hidden="true" className="size-4 text-[#126dbf]" /> Phone</p>
+              <p className="mt-2 whitespace-pre-line wrap-anywhere text-[16px] leading-[1.5]">
+                {centre.phone.split("\n").map((phone) => <a className="block" key={phone} href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a>)}
               </p>
             </div>
           </div>
-          <article className="relative mt-4 h-[220px] w-full overflow-hidden rounded-[20px]">
-            <Image src="/images/home/centres-map.jpg" alt="Map of Nethradhama centres across Bengaluru" fill className="object-cover" sizes="(max-width: 900px) 100vw, 60vw" />
+          <article className="relative mt-4 h-[240px] w-full overflow-hidden rounded-[28px]">
+            <Image src="/images/home/centres-map.jpg" alt="Map of Nethradhama centres across Bengaluru" fill className="object-fill" sizes="(max-width: 900px) 100vw, 50vw" />
             <div className="absolute bottom-4 left-4">
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Nethradhama ${centre.title} ${centre.address}`)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full bg-white px-4 py-2.5 text-[13px] font-bold text-navy shadow-[0_6px_16px_#06234425]"
+                className="rounded-full bg-white px-4 py-2.5 text-[14px] font-normal text-[#243675] shadow-[0_6px_16px_#06234425]"
               >
                 Open in Google Maps ↗
               </a>
             </div>
-            <div className="absolute bottom-4 right-4">
-              <BookingLink location={centre.title} className="rounded-full bg-orange px-4 py-2.5 text-[13px] font-bold text-white shadow-[0_6px_16px_#ff690040]">
-                Book at {centre.title}
-              </BookingLink>
-            </div>
           </article>
+          {active !== 0 && <BookingLink location={centre.title} className="mt-3 inline-flex rounded-full bg-orange px-4 py-2 text-sm text-white">Book at {centre.title}</BookingLink>}
         </div>
       </div>
     </section>

@@ -13,9 +13,9 @@ export function Technology() {
   return (
     <section className="relative isolate overflow-hidden rounded-[40px] bg-white px-[5.1%] py-[6.25%] font-[system-ui,sans-serif] text-[#505c73] scroll-mt-6 tablet:aspect-[1.45] max-tablet:py-10 max-narrow:rounded-[28px]" id="technology">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 max-tablet:hidden">
-        {[40, 60, 80].map((width, index) => (
-          <div key={width} className="absolute left-1/2 top-[58.3%] aspect-square -translate-x-1/2 -translate-y-1/2 animate-none!" style={{ width: `${width}%` }}>
-            <div className="h-full rounded-full border border-[#efe3db] motion-safe:animate-[technology-ring-pulse_6s_ease-in-out_infinite]" style={{ animationDelay: `${index * 700}ms` }} />
+        {["w-2/5", "w-3/5", "w-4/5"].map((width, index) => (
+          <div key={width} className={`absolute left-1/2 top-[58.3%] aspect-square -translate-x-1/2 -translate-y-1/2 ${width}`}>
+            <div className={`h-full rounded-full border border-[#efe3db] motion-safe:animate-[technology-ring-pulse_6s_ease-in-out_infinite] ${["", "[animation-delay:700ms]", "[animation-delay:1400ms]"][index]}`} />
           </div>
         ))}
       </div>

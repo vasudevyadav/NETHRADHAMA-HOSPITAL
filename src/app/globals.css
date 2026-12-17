@@ -58,8 +58,8 @@ html { scroll-behavior: smooth; }
 }
 
 @keyframes treatment-card-rise {
-  from { translate: 0 100%; opacity: 0; }
-  to { translate: 0 0; opacity: 1; }
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 .hospital-card-deck {
