@@ -66,7 +66,7 @@ export function Treatments() {
           {paused ? "Resume autoplay" : "Pause autoplay"}
         </button>
       </div>
-      <div onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={() => setHovered(false)} className="relative mx-auto mt-[92px] flex h-[500px] max-w-[1200px] items-start justify-center max-tablet:mt-16 max-[767px]:mt-8 max-[767px]:h-[320px]">
+      <div onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocus={() => setHovered(true)} onBlur={() => setHovered(false)} className="relative mx-auto mt-[92px] flex h-[500px] max-w-[1200px] items-start justify-center max-tablet:mt-16 max-[767px]:mt-8 max-[767px]:h-[clamp(300px,95vw,520px)]">
         {cards.map((card, index) => {
           const offset = (index - slide.active + cards.length + 2) % cards.length - 2;
           const isActive = offset === 0;
@@ -75,10 +75,10 @@ export function Treatments() {
             <BookingLink
               key={card.tag}
               treatment={card.treatment}
-              className={`absolute block h-[342px] w-[300px] overflow-hidden rounded-[32px] duration-500 max-tablet:h-[300px] max-tablet:w-[260px] max-[767px]:h-[320px] max-[767px]:w-[min(100%,280px)] max-[767px]:rounded-[24px] max-[767px]:rotate-none ${fanPositions[offset + 2]} ${entering ? "transition-none motion-safe:animate-[treatment-card-rise_550ms_ease-out_both]" : "transition-[translate,rotate,filter]"} ${isActive ? "max-[767px]:motion-safe:animate-[treatment-card-rise_550ms_ease-out_both]" : "max-[767px]:hidden"}`}
+              className={`absolute block h-[342px] w-[300px] overflow-hidden rounded-[32px] duration-500 max-tablet:h-[300px] max-tablet:w-[260px] max-[767px]:h-full max-[767px]:w-full max-[767px]:rounded-[24px] max-[767px]:rotate-none ${fanPositions[offset + 2]} ${entering ? "transition-none motion-safe:animate-[treatment-card-rise_550ms_ease-out_both]" : "transition-[translate,rotate,filter]"} ${isActive ? "max-[767px]:motion-safe:animate-[treatment-card-rise_550ms_ease-out_both]" : "max-[767px]:hidden"}`}
             >
               <article className="contents">
-                <Image src={card.image} alt="" fill className="object-cover" sizes="(max-width: 619px) 280px, (max-width: 899px) 260px, 300px" />
+                <Image src={card.image} alt="" fill className="object-cover" sizes="(max-width: 767px) 92vw, (max-width: 899px) 260px, 300px" />
                 <span aria-hidden="true" className="absolute inset-0 bg-[#112744]/15" />
                 <span className={`absolute top-4 inline-flex items-center rounded-[16px] border border-white/40 bg-white/20 px-3.5 py-2.5 text-[15px] font-normal text-white backdrop-blur-md max-[767px]:text-xs ${offset > 0 ? "right-4" : "left-4"}`}>
                   {card.tag}

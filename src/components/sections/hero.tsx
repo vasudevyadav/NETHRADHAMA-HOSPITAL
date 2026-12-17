@@ -33,7 +33,7 @@ export function Hero() {
         <span className="text-[14px] font-semibold">First NABH-accredited hospital in India</span>
       </div>
 
-      <div className="relative z-1 flex min-h-[780px] w-[68%] -translate-y-2 flex-col justify-center gap-5 px-[72px] pb-10 pt-28 text-white max-tablet:min-h-[720px] max-tablet:w-[80%] max-tablet:px-10 max-narrow:min-h-[760px] max-narrow:w-full max-narrow:translate-y-0 max-narrow:px-6 max-narrow:pb-8 max-narrow:pt-28">
+      <div className="relative z-1 flex min-h-[780px] w-[68%] -translate-y-2 flex-col justify-center gap-5 px-[72px] pb-10 pt-28 text-white max-tablet:min-h-[720px] max-tablet:w-[80%] max-tablet:px-10 max-narrow:min-h-[760px] max-narrow:w-full max-narrow:translate-y-0 max-narrow:px-6 max-narrow:pb-8 max-narrow:pt-36">
         <p className="motion-hero-item motion-hero-eyebrow inline-flex w-fit items-center rounded-full border border-white/60 px-4 py-1.5 text-[12px] font-normal">
           Super speciality eye hospital · Bengaluru
         </p>
@@ -44,27 +44,27 @@ export function Hero() {
         <p className="motion-hero-item max-w-[540px] [font-family:Arial,sans-serif] text-[20px] leading-[1.45] text-[#e1e9f0] max-narrow:text-[17px]">
           Cataract, refractive, retina, glaucoma, cornea and children&apos;s eye care across 8 centres in Karnataka.
         </p>
-        <div className="motion-hero-item mt-2 flex flex-wrap items-center gap-4">
+        <div className="motion-hero-item mt-2 flex flex-wrap items-center gap-4 max-narrow:grid max-narrow:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] max-narrow:gap-2">
           <ArrowButton
             href="#appointment"
-            className="bg-white! text-navy! [@media(hover:hover)]:hover:bg-[#eef2f6]!"
+            className="bg-white! text-navy! max-narrow:min-h-11 max-narrow:gap-1.5 max-narrow:px-2 max-narrow:py-2 max-narrow:text-xs max-narrow:[&_b]:text-base [@media(hover:hover)]:hover:bg-[#eef2f6]!"
           >
             Book a visit
           </ArrowButton>
           <a
             href="#treatments"
-            className="inline-flex items-center gap-3 rounded-full border border-white/50 px-6 py-3.5 text-[15px] font-bold text-white transition-colors hover:bg-white/10"
+            className="inline-flex items-center gap-3 rounded-full border border-white/50 px-6 py-3.5 text-[15px] font-bold text-white transition-colors hover:bg-white/10 max-narrow:min-h-11 max-narrow:justify-center max-narrow:gap-1.5 max-narrow:px-2 max-narrow:py-2 max-narrow:text-xs max-narrow:[&_b]:text-base"
           >
             Explore treatments <b className="text-xl font-normal leading-none">↗</b>
           </a>
         </div>
-        <div className="motion-hero-item mt-7 flex flex-wrap gap-14 max-narrow:gap-7">
+        <div className="motion-hero-item mt-7 flex flex-wrap gap-14 max-narrow:grid max-narrow:grid-cols-3 max-narrow:gap-2">
           {stats.map(([value, suffix, label]) => (
             <div key={label}>
-              <strong className="block text-[38px] font-normal leading-none max-narrow:text-[30px]">
+              <strong className="block text-[38px] font-normal leading-none max-narrow:text-[clamp(19px,5.3vw,25px)]">
                 <CountUp value={value} suffix={suffix} />
               </strong>
-              <small className="mt-1.5 block text-[14px] text-[#b9c8d6]">{label}</small>
+              <small className="mt-1.5 block text-[14px] text-[#b9c8d6] max-narrow:text-[11px]">{label}</small>
             </div>
           ))}
         </div>

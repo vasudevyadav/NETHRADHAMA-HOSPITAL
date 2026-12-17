@@ -83,11 +83,11 @@ export function Testimonials({ stories = [] }: { stories?: Card[] }) {
         <h2 className="mx-auto mt-4 max-w-[760px] text-[clamp(28px,3.65vw,54px)] font-medium! leading-[1.1] tracking-[-.035em]">What Patients Say About <br className="max-narrow:hidden" />Their Care &amp; Experience.</h2>
         <p className="mx-auto mt-3.5 max-w-[550px] text-[clamp(14px,1.15vw,16px)] leading-[1.55] text-[#505c73]">Real patients, shared with their permission. Every eye is different, and so is every experience.</p>
       </div>
-      <div className="mt-9 grid grid-cols-4 gap-6 max-narrow:mt-7 max-[1099px]:grid-cols-2 max-narrow:grid-cols-1">
+      <div data-no-scroll-reveal className="mt-9 grid grid-cols-4 gap-6 max-narrow:mt-7 max-[1099px]:grid-cols-2 max-narrow:grid-flow-col max-narrow:grid-cols-none max-narrow:auto-cols-[88%] max-narrow:snap-x max-narrow:snap-mandatory max-narrow:gap-3 max-narrow:overflow-x-auto max-narrow:overscroll-x-contain max-narrow:pb-3 max-narrow:[&>div>div]:snap-start">
         {visibleColumns.map((column, index) => (
-          <div className="grid min-w-0 gap-6" key={index}>
+          <div className="grid min-w-0 gap-6 max-narrow:contents" key={index}>
             {column.map((card) => (
-              <div key={card.kind} className={card.kind === "video" ? "h-[clamp(350px,36vw,523px)]" : "h-[300px]"}>
+              <div key={card.kind} className={`max-narrow:h-[clamp(320px,103vw,400px)] ${card.kind === "video" ? "h-[clamp(350px,36vw,523px)]" : "h-[300px]"}`}>
                 {card.kind === "video" ? <VideoThumb card={card} /> : <QuoteCard card={card} />}
               </div>
             ))}

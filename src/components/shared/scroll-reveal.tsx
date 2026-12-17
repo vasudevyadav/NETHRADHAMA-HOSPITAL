@@ -43,6 +43,7 @@ export function ScrollReveal() {
 
       const items = candidates.filter((item, index, all) => {
         if (all.indexOf(item) !== index) return false;
+        if (item.closest("[data-no-scroll-reveal]") || getComputedStyle(item).display === "contents") return false;
         const article = item.closest("article");
         if (article && article !== item) return false;
         const cardParent = item.parentElement?.closest<HTMLElement>("article");
