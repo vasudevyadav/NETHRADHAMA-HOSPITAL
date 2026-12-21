@@ -62,15 +62,18 @@ export function ScrollReveal() {
       });
     }
 
+    // Images start fully clipped (clip-path), and Chrome reports a fully clipped
+    // target as never intersecting, so watch the image's wrapper instead.
+    const revealTargets = new Map<Element, HTMLElement>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          const element = entry.target as HTMLElement;
+          const element = revealTargets.get(entry.target) ?? (entry.target as HTMLElement);
           requestAnimationFrame(() => {
             element.classList.add("motion-visible");
           });
-          observer.unobserve(element);
+          observer.unobserve(entry.target);
         }
       },
       { threshold: 0.08, rootMargin: "0px 0px -7% 0px" },
@@ -81,8 +84,10 @@ export function ScrollReveal() {
         element.classList.add("motion-visible");
         continue;
       }
+      const target = element.tagName === "IMG" && element.parentElement ? element.parentElement : element;
+      revealTargets.set(target, element);
       observed.push(element);
-      observer.observe(element);
+      observer.observe(target);
     }
 
     const heroImage = hero?.querySelector<HTMLElement>("img");

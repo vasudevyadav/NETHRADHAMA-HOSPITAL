@@ -5,25 +5,29 @@ import { useRef, useState } from "react";
 import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import { InfoButton, BookingLink } from "@/components/shared/interaction-provider";
 
-const left = [
-  { name: "Dr. Sushmitha Sriganesh", role: "Cornea, Phaco & Refractive Surgeon", image: "/reference/assets/doctors/sushmitha.jpg", treatment: "Cornea & Dry Eye" },
-  { name: "Dr. Mamtha N", role: "Vitreo Retina Surgeon", image: "/reference/assets/doctors/mamtha.jpg", treatment: "Retina & Uvea" },
-  { name: "Dr. Asha M.S", role: "Glaucoma Surgeon", image: "/reference/assets/doctors/asha.jpg", treatment: "Glaucoma" },
-];
-const right = [
-  { name: "Dr. Samhitha H.R", role: "Oculoplasty, Paediatric & Squint", image: "/images/home/doc-samhitha.jpg", treatment: "Children's Eye Care & Squint" },
-  { name: "Dr. Vineeta Pai Hegde", role: "General Ophthalmology & Cornea", image: "/images/home/doc-vineeta.jpg", treatment: "Cornea & Dry Eye" },
-  { name: "Dr. Chetan Anand R", role: "Cornea, Cataract & Refractive · Mysuru", image: "/images/home/doc-chetan.jpg", treatment: "Cataract" },
-];
+type Doctor = { name: string; role: string; image?: string; treatment: string };
 
-const chairman = {
+const chairman: Doctor = {
   name: "Prof. Dr. Sri Ganesh",
-  role: "Chairman & Managing Director · Phaco & Refractive",
+  role: "Chairman & MD · Phaco & Refractive Consultant",
   image: "/images/about/chairman-portrait.webp",
   treatment: "Cataract",
 };
 
-type Doctor = typeof chairman;
+const left: Doctor[] = [
+  chairman,
+  { name: "Dr. Suman Shree Ramaswamy", role: "CEO & Director · Head of Anaesthesiology", image: "/images/doctor-suman.webp", treatment: "I am not sure" },
+  { name: "Dr. Supriya Sriganesh", role: "Executive Director · Phaco & Refractive Surgeon", image: "/reference/assets/doctors/supriya.jpg", treatment: "LASIK & Refractive Surgery" },
+];
+const right: Doctor[] = [
+  { name: "Dr. Savitha Arun", role: "Director · Medical Superintendent & Quality Assurance Coordinator", treatment: "I am not sure" },
+  { name: "Dr. Sushmitha Sriganesh", role: "Shraddha Eye Bank · Executive Director | Cornea, Phaco & Refractive Surgeon", image: "/reference/assets/doctors/sushmitha.jpg", treatment: "Cornea & Dry Eye" },
+  { name: "Dr. Namita C. Anagol", role: "Consultant · General Ophthalmology & Uvea Consultant", image: "/reference/assets/doctors/namita.jpg", treatment: "Retina & Uvea" },
+];
+
+function initials(name: string) {
+  return name.replace(/^(Prof\.\s*)?Dr\.\s*/, "").split(/\s+/).filter((part) => /^[A-Z]/.test(part)).slice(0, 2).map((part) => part[0]).join("");
+}
 
 function DoctorRow({ doctor, align, selected, onSelect }: { doctor: Doctor; align: "left" | "right"; selected: boolean; onSelect: () => void }) {
   return (
@@ -36,7 +40,11 @@ function DoctorRow({ doctor, align, selected, onSelect }: { doctor: Doctor; alig
       className={`flex items-center gap-3.5 rounded-xl text-left aria-pressed:ring-2 aria-pressed:ring-[#243675] max-narrow:shrink-0 ${align === "left" ? "tablet:flex-row-reverse tablet:text-right" : ""}`}
     >
       <span className="relative size-14 shrink-0 overflow-hidden rounded-full max-narrow:size-11">
-        <Image src={doctor.image} alt="" fill unoptimized className="object-cover" sizes="56px" />
+        {doctor.image ? (
+          <Image src={doctor.image} alt="" fill unoptimized className="object-cover" sizes="56px" />
+        ) : (
+          <span className="grid size-full place-items-center bg-[#e7edf6] text-[15px] font-semibold text-[#243675]" aria-hidden="true">{initials(doctor.name)}</span>
+        )}
       </span>
       <span className="max-narrow:hidden">
         <b className="block text-[clamp(16px,1.3vw,20px)] font-medium leading-[1.2] tracking-[-.02em] text-[#243675]">{doctor.name}</b>
@@ -59,15 +67,18 @@ export function Doctors() {
 
   return (
     <section className="mt-4 rounded-[40px] bg-white px-[5.1%] py-[clamp(42px,5.7vw,88px)] font-[system-ui,sans-serif] text-[#505c73] scroll-mt-6 text-center max-narrow:rounded-[28px]" id="doctors">
-      <h2 className="text-[clamp(32px,3.9vw,56px)] font-medium! leading-[1.08] tracking-[-.035em] text-[#243675]">Specialists for every<br />part of the eye</h2>
-      <p className="mx-auto mt-5 max-w-[510px] text-[16px] leading-[1.5] tracking-[-.015em]">Consultants across cataract, refractive, retina, glaucoma, cornea, oculoplasty and paediatric eye care.</p>
+      <h2 className="text-[clamp(32px,3.9vw,56px)] font-medium! leading-[1.08] tracking-[-.035em] text-[#243675]">Experts for All Your Eye Concerns,<br />Under One Roof!</h2>
 
       <div className="mx-auto mt-14 grid max-w-[1248px] grid-cols-[minmax(0,1fr)_35%_minmax(0,1fr)] items-center gap-[clamp(16px,2.6vw,40px)] max-tablet:mt-8 text-left max-tablet:grid-cols-1 max-tablet:max-w-[420px]">
         <div className="grid gap-7 tablet:justify-items-end max-tablet:order-2 max-narrow:hidden">
           {left.map((doctor) => <DoctorRow doctor={doctor} selected={featured.name === doctor.name} onSelect={() => selectDoctor(doctor)} align="left" key={doctor.name} />)}
         </div>
         <article ref={featuredCard} id="featured-doctor" aria-live="polite" className="relative mx-auto aspect-[22/27] w-full max-w-[440px] overflow-hidden rounded-[32px] max-tablet:order-1">
-          <Image src={featured.image} alt={featured.name} fill className="object-cover" sizes="(max-width: 899px) 90vw, 32vw" />
+          {featured.image ? (
+            <Image src={featured.image} alt={featured.name} fill className="object-cover" sizes="(max-width: 899px) 90vw, 32vw" />
+          ) : (
+            <span className="absolute inset-0 grid place-items-center bg-linear-to-b from-[#e7edf6] to-[#c9d6e8] pb-24 text-[clamp(64px,7vw,110px)] font-medium text-[#243675]" aria-hidden="true">{initials(featured.name)}</span>
+          )}
           <InfoButton
             className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-2 rounded-[24px] border border-white/20 bg-[#243b57a6] py-3.5 pl-5 pr-3.5 text-left text-white backdrop-blur-md max-narrow:pl-3"
             title={featured.name}
@@ -81,7 +92,7 @@ export function Doctors() {
           </InfoButton>
         </article>
         <div data-no-scroll-reveal className="order-2 hidden min-w-0 items-center gap-2 overflow-x-auto p-1.5 max-narrow:flex" role="group" aria-label="Choose a doctor">
-          {[chairman, ...left, ...right].map((doctor) => (
+          {[...left, ...right].map((doctor) => (
             <DoctorRow key={doctor.name} doctor={doctor} align="right" selected={featured.name === doctor.name} onSelect={() => selectDoctor(doctor)} />
           ))}
         </div>

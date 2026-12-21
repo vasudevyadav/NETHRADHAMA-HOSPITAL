@@ -4,9 +4,9 @@ import { CountUp } from "@/components/shared/count-up";
 import { CameraIcon, MapPinIcon, PlayIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
 
 const stats: [number, string, string][] = [
-  [31, "+", "years of eye care"],
-  [5, " lakh+", "cataract surgeries"],
-  [2, " lakh+", "refractive surgeries"],
+  [31, "+", "Years of Experience"],
+  [5, "L+", "Cataract Surgeries"],
+  [1, "L+", "Refractive Surgeries"],
 ];
 
 export function Hero() {
@@ -35,14 +35,14 @@ export function Hero() {
 
       <div className="relative z-1 flex min-h-[780px] w-[68%] -translate-y-2 flex-col justify-center gap-5 px-[72px] pb-10 pt-28 text-white max-tablet:min-h-[720px] max-tablet:w-[80%] max-tablet:px-10 max-narrow:min-h-[760px] max-narrow:w-full max-narrow:translate-y-0 max-narrow:px-6 max-narrow:pb-8 max-narrow:pt-36">
         <p className="motion-hero-item motion-hero-eyebrow inline-flex w-fit items-center rounded-full border border-white/60 px-4 py-1.5 text-[12px] font-normal">
-          Super speciality eye hospital · Bengaluru
+          Trusted for 31+ Years · Bangalore &amp; Karnataka
         </p>
         <h1 id="hero-title" className="motion-hero-item motion-hero-title max-w-[980px] [font-family:Arial,sans-serif] text-[clamp(50px,6vw,86px)] font-normal leading-[1.03] tracking-normal max-narrow:text-[clamp(32px,10vw,58px)]">
-          <span className="block origin-left scale-x-[1.055] max-narrow:scale-x-100">Where Karnataka</span>
-          <span className="block origin-left scale-x-[1.075] max-narrow:scale-x-100">comes to see clearly.</span>
+          <span className="block origin-left scale-x-[1.055] max-narrow:scale-x-100">Super Speciality</span>
+          <span className="block origin-left scale-x-[1.075] max-narrow:scale-x-100">Eye Hospital.</span>
         </h1>
         <p className="motion-hero-item max-w-[540px] [font-family:Arial,sans-serif] text-[20px] leading-[1.45] text-[#e1e9f0] max-narrow:text-[17px]">
-          Cataract, refractive, retina, glaucoma, cornea and children&apos;s eye care across 8 centres in Karnataka.
+          Cataract · LASIK &amp; SMILE Pro · Paediatric &amp; Squint · Glaucoma · Cornea · Uvea · Retina across 8 Hospitals &amp; 10 Vision Centers.
         </p>
         <div className="motion-hero-item mt-2 flex flex-wrap items-center gap-4 max-narrow:grid max-narrow:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] max-narrow:gap-2">
           <ArrowButton

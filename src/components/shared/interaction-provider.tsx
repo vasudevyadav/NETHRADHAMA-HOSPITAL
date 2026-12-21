@@ -7,7 +7,7 @@ import { Eyebrow } from "./eyebrow";
 import { outlineButtonClass } from "./outline-button";
 
 export type Booking = { treatment?: string; location?: string; doctor?: string };
-type DialogData = { title: string; content: ReactNode };
+type DialogData = { title: string; content: ReactNode; variant?: "default" | "video" };
 const InteractionContext = createContext<{
   open: (data: DialogData) => void;
   close: () => void;
@@ -49,7 +49,7 @@ export function HomeInteractions({ children }: { children: ReactNode }) {
     {children}
     <dialog
       ref={dialog}
-      className="fixed inset-0 m-auto w-[min(680px,calc(100vw-32px))] max-h-[min(85dvh,850px)] border-0 p-9.5 max-narrow:px-5.5 max-narrow:py-7.5 rounded-[22px] text-ink bg-white shadow-[0_30px_100px_#001b4260] overscroll-contain backdrop:bg-[#03182bb3] backdrop:backdrop-blur-[5px]"
+      className={`fixed inset-0 m-auto border-0 rounded-[22px] shadow-[0_30px_100px_#001b4260] overscroll-contain backdrop:bg-[#03182bb3] backdrop:backdrop-blur-[5px] ${data?.variant === "video" ? "w-fit max-w-[calc(100vw-32px)] overflow-hidden bg-black p-0" : "w-[min(680px,calc(100vw-32px))] max-h-[min(85dvh,850px)] p-9.5 max-narrow:px-5.5 max-narrow:py-7.5 text-ink bg-white"}`}
       aria-labelledby={titleId}
       onCancel={(event) => { event.preventDefault(); close(); }}
       onClose={() => { setData(null); lastTrigger.current?.focus(); }}
@@ -59,9 +59,9 @@ export function HomeInteractions({ children }: { children: ReactNode }) {
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) close();
       }}
     >
-      <button type="button" className="absolute top-4 right-4 grid place-items-center w-9 h-9 border-0 rounded-full bg-ice text-navy text-2xl [@media(hover:hover)]:hover:bg-navy [@media(hover:hover)]:hover:text-white" aria-label="Close dialog" onClick={close}>×</button>
-      <h2 id={titleId} className="text-[clamp(25px,3vw,34px)] pr-7">{data?.title}</h2>
-      <div className="[&_p]:text-base [&_p]:text-[#526579]">{data?.content}</div>
+      <button type="button" className={`absolute top-4 right-4 z-10 grid place-items-center w-9 h-9 border-0 rounded-full text-2xl [@media(hover:hover)]:hover:bg-navy [@media(hover:hover)]:hover:text-white ${data?.variant === "video" ? "bg-white/90 text-navy shadow-[0_4px_14px_#0006]" : "bg-ice text-navy"}`} aria-label="Close dialog" onClick={close}>×</button>
+      <h2 id={titleId} className={data?.variant === "video" ? "sr-only" : "text-[clamp(25px,3vw,34px)] pr-7"}>{data?.title}</h2>
+      {data?.variant === "video" ? data.content : <div className="[&_p]:text-base [&_p]:text-[#526579]">{data?.content}</div>}
     </dialog>
   </InteractionContext.Provider>;
 }
@@ -73,9 +73,9 @@ export function ContactLinks() {
   </div>;
 }
 
-export function InfoButton({ title, children, content, className = textButtonClass }: { title: string; children: ReactNode; content: ReactNode; className?: string }) {
+export function InfoButton({ title, children, content, className = textButtonClass, variant }: { title: string; children: ReactNode; content: ReactNode; className?: string; variant?: DialogData["variant"] }) {
   const { open } = useInteractions();
-  return <button type="button" className={className} onClick={() => open({ title, content })}>{children}</button>;
+  return <button type="button" className={className} onClick={() => open({ title, content, variant })}>{children}</button>;
 }
 
 export function ContactButton({ title = "Contact Nethradhama", children, className }: { title?: string; children: ReactNode; className?: string }) {

@@ -24,8 +24,8 @@ export function Locations() {
   return (
     <section className="my-4 rounded-[40px] bg-white px-[clamp(20px,5vw,72px)] py-[clamp(28px,3.35vw,48px)] [font-family:system-ui,sans-serif] text-[#243675] max-narrow:rounded-[28px] scroll-mt-6" id="centres">
       <div className="flex flex-wrap items-end justify-between gap-5 max-narrow:flex-col max-narrow:items-center max-narrow:gap-3 max-narrow:text-center">
-        <h2 className="text-[clamp(30px,3.9vw,56px)] font-medium! leading-[1.08] tracking-[-.04em]">8 centres.<br />One standard of care.</h2>
-        <p className="text-[14px] text-[#6b7a89]">Bengaluru · Mysuru · Mangaluru · Davangere</p>
+        <h2 className="text-[clamp(30px,3.9vw,56px)] font-medium! leading-[1.08] tracking-[-.04em]">Find Nethradhama<br />Near You.</h2>
+        <p className="max-w-[420px] text-[15px] leading-[1.5] text-[#6b7a89]">Visit us in Jayanagar, Rajajinagar, Indiranagar, Whitefield, Yelahanka, Mysuru, Mangaluru or Davangere.</p>
       </div>
 
       <div className="mt-9 grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-start gap-4 max-tablet:mt-8 max-tablet:grid-cols-[minmax(0,1fr)]">
