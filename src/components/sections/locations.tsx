@@ -5,15 +5,15 @@ import { useState } from "react";
 import { ArrowUpRightIcon, ChevronLeftIcon, ChevronRightIcon, ClockIcon, MapPinIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import { BookingLink } from "@/components/shared/interaction-provider";
 
-type Centre = { title: string; tag: string; address: string; hours: string; phone: string; image: string };
+type Centre = { title: string; tag: string; address: string; hours: string; phone: string; image: string; position?: string };
 
 const centres: Centre[] = [
-  { title: "Jayanagar", tag: "Centre of Excellence · Bengaluru", address: "#256/14 Kanakapura Main Rd, 7th Block, Jayanagar, Bengaluru 560070", hours: "Mon–Sat 8 AM – 9 PM\nSun 8 AM – 1 PM", phone: "+91 94480 71816\n080 2608 8000", image: "/images/home/centres-walking.jpg" },
+  { title: "Jayanagar", tag: "Centre of Excellence · Bengaluru", address: "#256/14 Kanakapura Main Rd, 7th Block, Jayanagar, Bengaluru 560070", hours: "Mon–Sat 8 AM – 9 PM\nSun 8 AM – 1 PM", phone: "+91 94480 71816\n080 2608 8000", image: "/images/home/jayanagar-hospital.jpg", position: "center 58%" },
   { title: "Rajajinagar", tag: "Bengaluru", address: "#30, 19th Main Road, 2nd Block, Rajajinagar, Bengaluru 560010", hours: "Mon–Sat 9 AM – 8 PM\nSun 9 AM – 1 PM", phone: "+91 99728 53918", image: "/images/rajajinagar.webp" },
   { title: "Indiranagar", tag: "Bengaluru", address: "#29, 80 Feet Road, HAL 3rd Stage, Indiranagar, Bengaluru 560075", hours: "Mon–Sat 8:30 AM – 8 PM\nSun 9 AM – 1 PM", phone: "+91 81973 51609", image: "/images/indiranagar.webp" },
   { title: "Whitefield", tag: "Bengaluru", address: "Prasad Technology Park, Tower A, EPIP Industrial Area, Whitefield, Bengaluru 560066", hours: "Mon–Sat 8:30 AM – 8 PM\nSun 9 AM – 1 PM", phone: "+91 99000 08083", image: "/images/whitefield.webp" },
   { title: "Yelahanka", tag: "Bengaluru", address: "94, 1st A Main Road, Sector A, Yelahanka Satellite Town, Bengaluru 560064", hours: "Mon–Sat 8:30 AM – 8 PM\nSun 9 AM – 1 PM", phone: "+91 99007 77567", image: "/images/jayanagar.webp" },
-  { title: "Mysuru", tag: "Chamarajapuram", address: "No. 1118, Geetha Road, Chamarajapuram, Mysuru 570005", hours: "Mon–Sat 8:30 AM – 8 PM\nSun 9 AM – 1 PM", phone: "+91 99024 12131", image: "/images/home/centres-walking.jpg" },
+  { title: "Mysuru", tag: "Chamarajapuram", address: "No. 1118, Geetha Road, Chamarajapuram, Mysuru 570005", hours: "Mon–Sat 8:30 AM – 8 PM\nSun 9 AM – 1 PM", phone: "+91 99024 12131", image: "/images/home/mysuru-hospital.jpg", position: "center 52%" },
   { title: "Mangaluru", tag: "Coastal Karnataka", address: "Jugul Towers, Sim Center, 2nd Floor, Mallikatte, Kadri, Mangaluru 575002", hours: "Mon–Sat 8:30 AM – 8 PM\nSun 9 AM – 1 PM", phone: "+91 97410 26389", image: "/images/whitefield.webp" },
   { title: "Davangere", tag: "Central Karnataka", address: "#2791, L.S. Arcade, 3rd Main, 3rd Cross, MCC 'B' Block, Davangere 577004", hours: "Mon–Sat 8:30 AM – 8 PM\nSun 9 AM – 1 PM", phone: "+91 94820 01795", image: "/images/rajajinagar.webp" },
 ];
@@ -58,7 +58,7 @@ export function Locations() {
 
         <div>
           <article className="relative h-[300px] w-full overflow-hidden rounded-[28px] max-narrow:hidden">
-            <Image src={centre.image} alt={`Nethradhama ${centre.title}`} fill className="object-cover" sizes="(max-width: 900px) 100vw, 60vw" key={centre.image} />
+            <Image src={centre.image} alt={`Nethradhama ${centre.title}`} fill className="object-cover" style={{ objectPosition: centre.position }} sizes="(max-width: 900px) 100vw, 60vw" key={centre.image} />
           </article>
           <div className="mt-4 grid min-h-[198px] grid-cols-3 gap-6 rounded-[28px] bg-[#ebeff4] p-6 max-narrow:mt-0 max-narrow:min-h-0 max-narrow:grid-cols-1 max-narrow:gap-4 max-narrow:p-4">
             <div>
