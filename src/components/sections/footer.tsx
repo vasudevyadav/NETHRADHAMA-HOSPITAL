@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CameraIcon, PlayIcon } from "@heroicons/react/24/outline";
 import { BookingLink, ContactButton, InsuranceButton, PolicyButton, textButtonClass } from "@/components/shared/interaction-provider";
+import { SocialLinks } from "@/components/shared/social-links";
 
 const footerLinkClass = `${textButtonClass} block w-fit max-w-full mb-3.5 wrap-anywhere text-left max-narrow:mb-2`;
 
@@ -14,12 +14,7 @@ export function Footer() {
             <Image src="/images/logo-white.webp" alt="Nethradhama Super Speciality Eye Hospital" width={362} height={49} className="w-[200px]" />
           </Link>
           <p className="leading-[1.5] mt-5">Super speciality eye hospital, caring for Karnataka&apos;s eyes for over 31 years.</p>
-          <div className="flex gap-2.5 mt-5">
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white hover:bg-orange"><CameraIcon className="size-4" aria-hidden="true" /></a>
-            <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube" className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white hover:bg-orange"><PlayIcon className="size-4" aria-hidden="true" /></a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white hover:bg-orange">f</a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white hover:bg-orange">in</a>
-          </div>
+          <SocialLinks className="flex flex-wrap gap-2.5 mt-5" linkClassName="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-orange" />
         </div>
         <div className="min-w-0">
           <h3 className="text-white text-[15px] font-medium uppercase tracking-[.1em] mb-4.5">Treatments</h3>
