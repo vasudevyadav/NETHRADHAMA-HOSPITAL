@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { ArrowButton } from "@/components/shared/arrow-button";
 import { CountUp } from "@/components/shared/count-up";
-import { CameraIcon, MapPinIcon, PlayIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
+import { SocialLinks } from "@/components/shared/social-links";
+import { MapPinIcon, ShieldCheckIcon } from "@heroicons/react/24/outline";
 
 const stats: [number, string, string][] = [
   [31, "+", "Years of Experience"],
@@ -72,11 +73,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-[194px] right-[72px] z-1 flex items-center gap-3 max-tablet:hidden">
-        <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/15"><CameraIcon className="h-4 w-4" /></a>
-        <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube" className="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/15"><PlayIcon className="h-4 w-4" /></a>
-        <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/15">f</a>
-      </div>
+      <SocialLinks className="absolute bottom-[194px] right-[72px] z-1 flex items-center gap-3 max-tablet:hidden" linkClassName="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/15" />
       <div className="absolute bottom-[112px] right-[72px] z-1 flex items-center gap-3 rounded-2xl border border-white/25 bg-[#263b518f] px-5 py-3.5 text-white shadow-[0_10px_30px_#00162b26] backdrop-blur-md max-tablet:hidden">
         <MapPinIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
         <span className="text-[13px] leading-[1.35]">
