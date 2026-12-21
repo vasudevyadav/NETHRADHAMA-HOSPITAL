@@ -30,7 +30,7 @@ export function Hero() {
 
       <div className="absolute right-5 top-[170px] z-1 flex items-center gap-3 rounded-full border border-white/30 bg-[#263b518f] py-2.5 pl-3 pr-5 text-white shadow-[0_10px_30px_#00162b33] backdrop-blur-md max-tablet:hidden">
         <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-navy" aria-hidden="true"><ShieldCheckIcon className="h-5 w-5 stroke-[1.8]" /></span>
-        <span className="text-[14px] font-semibold">First NABH-accredited hospital in India</span>
+        <span className="text-[14px] font-semibold">First NABH-Accredited Hospital In India</span>
       </div>
 
       <div className="relative z-1 flex min-h-[780px] w-[68%] -translate-y-2 flex-col justify-center gap-5 px-[72px] pb-10 pt-28 text-white max-tablet:min-h-[720px] max-tablet:w-[80%] max-tablet:px-10 max-narrow:min-h-[760px] max-narrow:w-full max-narrow:translate-y-0 max-narrow:px-6 max-narrow:pb-8 max-narrow:pt-36">
