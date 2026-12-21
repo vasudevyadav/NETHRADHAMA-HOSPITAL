@@ -127,7 +127,7 @@ export function Testimonials({ stories = [] }: { stories?: Card[] }) {
       <div className="text-center">
         <span className="inline-flex rounded-full bg-white px-3.5 py-1.5 text-[12px]">Patient Stories</span>
         <h2 className="mx-auto mt-4 max-w-[760px] text-[clamp(28px,3.65vw,54px)] font-medium! leading-[1.1] tracking-[-.035em]">What Patients Say About <br className="max-narrow:hidden" />Their Care &amp; Experience</h2>
-        <p className="mx-auto mt-3.5 max-w-[550px] text-[clamp(14px,1.15vw,16px)] leading-[1.55] text-[#505c73]">Real patients, shared with their permission. Every eye is different, and so is every experience.</p>
+        
       </div>
       <div data-no-scroll-reveal className="mt-9 grid grid-cols-4 gap-6 max-narrow:mt-7 max-[1099px]:grid-cols-2 max-narrow:grid-flow-col max-narrow:grid-cols-none max-narrow:auto-cols-[88%] max-narrow:snap-x max-narrow:snap-mandatory max-narrow:gap-3 max-narrow:overflow-x-auto max-narrow:overscroll-x-contain max-narrow:pb-3 max-narrow:[&>div>div]:snap-start">
         {visibleColumns.map((column, index) => (

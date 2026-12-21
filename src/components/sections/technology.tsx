@@ -4,9 +4,9 @@ import { TechnologyEye } from "./technology-eye";
 
 const points: { title: string; device: string; copy: string; position: string }[] = [
   { title: "Cataract Lens Power Test", device: "Zeiss IOLMaster 700", copy: "Measures every cataract eye, precise lens power calculation, fewer glasses after surgery, non-contact, quick scan.", position: "left-[18%] top-[37.5%] w-[18%]" },
-  { title: "Bladeless Laser Cataract Surgery", device: "Lensar Femtosecond Laser", copy: "Bladeless cataract steps, laser-precise lens opening, gentler lens fragmentation, suits premium IOL planning.", position: "left-[12%] top-[73%] w-[18%]" },
+  { title: "Bladeless Laser Cataract Surgery", device: "Lensar Femtosecond Laser", copy: "Bladeless cataract steps, laser-precise lens opening, gentler lens fragmentation, suits premium IOL planning.", position: "left-[11%] top-[70%] w-[22%]" },
   { title: "Flapless Glasses Removal Surgery", device: "Zeiss VisuMax 800", copy: "Flapless laser vision correction, small keyhole incision, quick return to routine, lower dry-eye risk than LASIK.", position: "left-[66%] top-[31%] w-[26%]" },
-  { title: "Cornea Mapping & Strength Test", device: "Pentacam AXL Wave + Corvis ST", copy: "Checks LASIK/SMILE suitability, maps full cornea shape, measures corneal strength, flags keratoconus risk early.", position: "left-[69%] top-[73%] w-[19%]" },
+  { title: "Cornea Mapping & Strength Test", device: "Pentacam AXL Wave + Corvis ST", copy: "Checks LASIK/SMILE suitability, maps full cornea shape, measures corneal strength, flags keratoconus risk early.", position: "left-[67%] top-[70%] w-[24%]" },
 ];
 
 export function Technology() {
@@ -36,7 +36,7 @@ export function Technology() {
               <span className="size-2 shrink-0 self-center rounded-full bg-orange" aria-hidden="true" />
               {point.title}
             </h3>
-            <p className="mt-2 text-[clamp(13px,1vw,15px)] leading-[1.45]">{point.copy}</p>
+            <p className="mt-2 text-[clamp(13px,1vw,15px)] leading-[1.45]"><b className="font-semibold text-[#233981]">{point.device}</b> - {point.copy}</p>
             <InfoButton className="mt-2 inline-flex items-center gap-1 text-[14px] text-[#233981]" title={point.title} content={<p><b>{point.device}</b> – {point.copy}</p>}>
               Learn more <PlusIcon aria-hidden="true" className="size-3.5 stroke-[2.5]" />
             </InfoButton>

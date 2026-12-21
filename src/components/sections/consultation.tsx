@@ -12,7 +12,7 @@ export function Consultation() {
         <span className="flex items-center gap-4">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#fde3cf] text-orange" aria-hidden="true"><ClockIcon className="size-5" /></span>
           <span className="text-left">
-            <b className="block text-[14px] font-medium">24-hour emergency eye care</b>
+            <b className="block text-[14px] font-medium">24-Hour Emergency Eye Care</b>
             <small className="block text-[13px] text-[#6b7a89]">We&rsquo;re open 24 hours, 7 days a week for all your immediate eye concerns.</small>
           </span>
         </span>
