@@ -37,9 +37,9 @@ function DoctorRow({ doctor, align, selected, onSelect }: { doctor: Doctor; alig
       aria-pressed={selected}
       aria-controls="featured-doctor"
       onClick={onSelect}
-      className={`flex items-center gap-3.5 rounded-xl text-left aria-pressed:ring-2 aria-pressed:ring-[#243675] max-narrow:shrink-0 ${align === "left" ? "tablet:flex-row-reverse tablet:text-right" : ""}`}
+      className={`group/doc flex items-center gap-3.5 rounded-2xl p-2.5 text-left outline-none transition-colors duration-300 hover:bg-[#f3f6fb] focus-visible:ring-2 focus-visible:ring-[#243675] aria-pressed:bg-[#eef3fb] max-narrow:shrink-0 max-narrow:rounded-full max-narrow:p-1 ${align === "left" ? "tablet:flex-row-reverse tablet:text-right" : ""}`}
     >
-      <span className="relative size-14 shrink-0 overflow-hidden rounded-full max-narrow:size-11">
+      <span className="relative size-14 shrink-0 overflow-hidden rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-[#eef3fb] transition-[box-shadow] duration-300 group-aria-pressed/doc:ring-orange max-narrow:size-11">
         {doctor.image ? (
           <Image src={doctor.image} alt="" fill unoptimized className="object-cover" sizes="56px" />
         ) : (
@@ -47,7 +47,7 @@ function DoctorRow({ doctor, align, selected, onSelect }: { doctor: Doctor; alig
         )}
       </span>
       <span className="max-narrow:hidden">
-        <b className="block text-[clamp(16px,1.3vw,20px)] font-medium leading-[1.2] tracking-[-.02em] text-[#243675]">{doctor.name}</b>
+        <b className="block text-[clamp(16px,1.3vw,20px)] font-medium leading-[1.2] tracking-[-.02em] text-[#243675] transition-colors duration-300 group-aria-pressed/doc:text-orange">{doctor.name}</b>
         <small className="mt-1.5 block text-[14px] leading-[1.35]">{doctor.role}</small>
       </span>
     </button>
