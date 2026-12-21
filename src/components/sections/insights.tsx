@@ -12,7 +12,7 @@ export function Insights() {
   return (
     <section className="mx-auto max-w-[1248px] py-[clamp(26px,3.4vw,52px)] font-[system-ui,sans-serif] text-[#243675] scroll-mt-6 max-tablet:px-4" id="insights">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <h2 className="text-[clamp(28px,3.3vw,48px)] font-normal! leading-[1.08] tracking-[-.035em]">Eye Health<br />Resources</h2>
+        <h2 className="text-[clamp(28px,3.3vw,48px)] font-normal! leading-[1.08] tracking-[-.035em]">Eye Health Resources</h2>
         <InfoButton
           className="inline-flex items-center gap-3 rounded-full border border-[#243675] py-1.5 pl-5 pr-1.5 text-[13px] font-normal"
           title="All articles"

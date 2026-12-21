@@ -42,7 +42,9 @@ export function Hero() {
           <span className="block origin-left scale-x-[1.075] max-narrow:scale-x-100">Eye Hospital.</span>
         </h1>
         <p className="motion-hero-item max-w-[540px] [font-family:Arial,sans-serif] text-[20px] leading-[1.45] text-[#e1e9f0] max-narrow:text-[17px]">
-          Cataract · LASIK &amp; SMILE Pro · Paediatric &amp; Squint · Glaucoma · Cornea · Uvea · Retina across 8 Hospitals &amp; 10 Vision Centers.
+          <span className="block">Cataract · LASIK &amp; SMILE Pro · Paediatric &amp; Squint</span>
+          <span className="block">Glaucoma · Cornea · Uvea · Retina</span>
+          <span className="block font-bold text-white">8 Hospitals &amp; 10 Vision Centers</span>
         </p>
         <div className="motion-hero-item mt-2 flex flex-wrap items-center gap-4 max-narrow:grid max-narrow:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] max-narrow:gap-2">
           <ArrowButton

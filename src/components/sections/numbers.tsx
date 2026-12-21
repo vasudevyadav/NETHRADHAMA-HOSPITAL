@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ShieldCheckIcon } from "@heroicons/react/24/outline";
 import { CountUp } from "@/components/shared/count-up";
 
 export function Numbers() {
@@ -26,9 +25,8 @@ export function Numbers() {
           <strong className="mt-auto block text-[clamp(32px,3.9vw,60px)] max-narrow:text-[clamp(24px,6vw,32px)] font-medium leading-none tracking-[-.04em] text-[#13458a]"><CountUp value={1} suffix="L+" /></strong>
           <p className="mt-3 text-[14px] leading-[1.4] text-[#526078]">Refractive Surgeries</p>
         </article>
-        <article className="flex flex-col justify-center rounded-[26px] bg-orange p-6 text-white">
-          <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-white text-orange"><ShieldCheckIcon className="size-5" /></span>
-          <strong className="mt-5 block max-w-[230px] text-[20px] max-narrow:text-[15px] font-medium leading-[1.3]">The first NABH-accredited hospital in India</strong>
+        <article className="relative min-h-[120px] overflow-hidden rounded-[26px]">
+          <Image src="/images/home/numbers-eye.jpg" alt="Close-up of an eye" fill className="object-cover" sizes="(max-width: 900px) 50vw, 25vw" />
         </article>
         <article className="flex flex-col rounded-[26px] bg-white p-[clamp(16px,1.55vw,24px)]">
           <span className="mb-3 self-end rounded-full bg-[#edf0f5] px-3 py-1.5 text-[12px] text-[#526078]">Cataract</span>
