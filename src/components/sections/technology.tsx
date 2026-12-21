@@ -1,12 +1,12 @@
-import Image from "next/image";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import { InfoButton } from "@/components/shared/interaction-provider";
+import { TechnologyEye } from "./technology-eye";
 
-const points: { title: string; copy: string; position: string }[] = [
-  { title: "SMILE Pro", copy: "Laser vision correction through a small incision. An alternative to LASIK for suitable eyes.", position: "left-[18%] top-[37.5%] w-[18%]" },
-  { title: "MICS", copy: "Micro-incision cataract surgery, performed through a very small opening.", position: "left-[12%] top-[73%] w-[18%]" },
-  { title: "Laser-assisted cataract surgery", copy: "Laser assistance for key steps of cataract surgery, alongside conventional techniques.", position: "left-[66%] top-[31%] w-[26%]" },
-  { title: "Shraddha Eye Bank", copy: "Donated corneal tissue that makes corneal transplant surgery possible.", position: "left-[69%] top-[77%] w-[19%]" },
+const points: { title: string; device: string; copy: string; position: string }[] = [
+  { title: "Cataract Lens Power Test", device: "Zeiss IOLMaster 700", copy: "Measures every cataract eye, precise lens power calculation, fewer glasses after surgery, non-contact, quick scan.", position: "left-[18%] top-[37.5%] w-[18%]" },
+  { title: "Bladeless Laser Cataract Surgery", device: "Lensar Femtosecond Laser", copy: "Bladeless cataract steps, laser-precise lens opening, gentler lens fragmentation, suits premium IOL planning.", position: "left-[12%] top-[73%] w-[18%]" },
+  { title: "Flapless Glasses Removal Surgery", device: "Zeiss VisuMax 800", copy: "Flapless laser vision correction, small keyhole incision, quick return to routine, lower dry-eye risk than LASIK.", position: "left-[66%] top-[31%] w-[26%]" },
+  { title: "Cornea Mapping & Strength Test", device: "Pentacam AXL Wave + Corvis ST", copy: "Checks LASIK/SMILE suitability, maps full cornea shape, measures corneal strength, flags keratoconus risk early.", position: "left-[69%] top-[73%] w-[19%]" },
 ];
 
 export function Technology() {
@@ -21,13 +21,13 @@ export function Technology() {
       </div>
       <div className="flex items-start justify-between gap-3.5 tablet:gap-6 max-tablet:flex-wrap">
         <h2 className="text-[clamp(32px,3.9vw,58px)] font-medium! leading-[1.08] tracking-[-.04em] text-[#131e39]">
-          Technology for<br />
-          <span className="text-[#d67437]">every kind of eye</span>
+          Technology that<br />
+          <span className="text-[#d67437]">Shapes Your Eye Treatment</span>
         </h2>
-        <p className="w-[27%] pt-2 text-[clamp(14px,1.2vw,17px)] leading-[1.45] max-tablet:w-full max-tablet:max-w-[420px]">From laser vision correction to micro-incision cataract surgery, our operating theatres are equipped for the full range of eye care.</p>
+        <p className="w-[27%] pt-2 text-[clamp(14px,1.2vw,17px)] leading-[1.45] max-tablet:w-full max-tablet:max-w-[420px]">From the first test to the final surgery, each step of your treatment relies on equipment chosen for accuracy and safety.</p>
       </div>
       <div className="relative mx-auto mt-6 aspect-[4/5] w-[min(68%,250px)] max-narrow:w-[min(58%,180px)] tablet:absolute tablet:left-1/2 tablet:top-[57.4%] tablet:mt-0 tablet:w-[26%] tablet:-translate-x-1/2 tablet:-translate-y-1/2">
-        <Image src="/images/home/iol-lens.jpg" alt="Intraocular lens" fill sizes="(min-width: 900px) 26vw, 250px" className="object-contain [mask-image:radial-gradient(ellipse_68%_64%_at_center,#000_70%,transparent_95%)]" />
+        <TechnologyEye />
       </div>
       <div className="grid gap-6 max-narrow:gap-4 max-tablet:mt-4 max-tablet:grid-cols-2 max-narrow:grid-cols-1">
         {points.map((point) => (
@@ -37,7 +37,7 @@ export function Technology() {
               {point.title}
             </h3>
             <p className="mt-2 text-[clamp(13px,1vw,15px)] leading-[1.45]">{point.copy}</p>
-            <InfoButton className="mt-2 inline-flex items-center gap-1 text-[14px] text-[#233981]" title={point.title} content={<p>{point.copy}</p>}>
+            <InfoButton className="mt-2 inline-flex items-center gap-1 text-[14px] text-[#233981]" title={point.title} content={<p><b>{point.device}</b> – {point.copy}</p>}>
               Learn more <PlusIcon aria-hidden="true" className="size-3.5 stroke-[2.5]" />
             </InfoButton>
           </div>

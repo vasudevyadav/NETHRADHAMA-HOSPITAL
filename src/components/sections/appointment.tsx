@@ -12,6 +12,8 @@ const specialities = [
   "Cornea & Dry Eye",
   "Children's Eye Care & Squint",
   "Glaucoma",
+  "Eyelid, Orbit & Aesthetics",
+  "Neuro-Ophthalmology",
   "I am not sure",
 ];
 const centres = ["Jayanagar, Bengaluru", "Rajajinagar, Bengaluru", "Indiranagar, Bengaluru", "Whitefield, Bengaluru", "Yelahanka, Bengaluru", "Mysuru", "Mangaluru", "Davangere"];
