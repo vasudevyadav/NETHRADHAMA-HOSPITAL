@@ -10,6 +10,7 @@ type Card = {
   title: string;
   copy: string;
   image: string;
+  position?: string;
   alt: string;
   stats: [Stat, Stat];
   button: string;
@@ -22,7 +23,8 @@ const cards: Card[] = [
     tag: "Our Milestones",
     title: "From 1 Clinic to 8 Hospitals",
     copy: "Since 1994, we have built every part of eye care ourselves: a super speciality hospital, an eye bank for corneal transplants, and training for the next generation of eye surgeons.",
-    image: "/images/jayanagar.webp",
+    image: "/images/home/jayanagar-hospital.jpg",
+    position: "center 55%",
     alt: "Nethradhama Super Speciality Eye Hospital, Jayanagar",
     stats: [
       { icon: ClockIcon, value: "1994", label: "Founded in Jayanagar" },
@@ -74,7 +76,7 @@ export function About() {
         {cards.map((card) => (
           <article key={card.tag} className={`flex flex-col overflow-hidden rounded-[32px] ${card.theme.card}`}>
             <div className="relative aspect-[2.04] w-full">
-              <Image src={card.image} alt={card.alt} fill className="object-cover" sizes="(max-width: 900px) 100vw, 33vw" />
+              <Image src={card.image} alt={card.alt} fill className="object-cover" style={{ objectPosition: card.position }} sizes="(max-width: 900px) 100vw, 33vw" />
             </div>
             <div className="flex flex-1 flex-col items-start p-[clamp(20px,2.2vw,32px)] max-narrow:p-4">
               <span className={`inline-block rounded-full px-3.5 py-1.5 text-[12px] font-medium ${card.theme.tag}`}>{card.tag}</span>
