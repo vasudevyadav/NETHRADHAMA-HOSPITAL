@@ -18,11 +18,11 @@ const cards: { tag: string; image: string; conditions: string; treatment: string
   { tag: "Cataract", image: "/images/supplied/eye-examination.jpg", conditions: "Cataract Surgery, Lens / IOL Options, Laser Cataract Surgery", treatment: "Cataract" },
   { tag: "LASIK & Refractive Surgery", image: "/images/home/treat-lasik.jpg", conditions: "Procedures: LASIK, SMILE / SMILE Pro, ICL, PRK. Conditions: Myopia, Astigmatism", treatment: "LASIK & Refractive Surgery" },
   { tag: "Retina & Uvea", image: "/images/supplied/eye-scan.jpg", conditions: "Diabetic Retinopathy, Floaters, Eye Injections, Retinal Laser, Macular Degeneration, Retinal Detachment, Vitrectomy, Uveitis", treatment: "Retina & Uvea" },
-  { tag: "Cornea & Dry Eye", image: "/images/cornea.webp", conditions: "Dry Eye Clinic, Corneal Ulcer, Keratoconus, Advanced Dry Eye Therapies (IPL / LipiFlow), Specialty Contact Lenses (Scleral), Corneal Transplant", treatment: "Cornea & Dry Eye" },
+  { tag: "Cornea & Dry Eye", image: "/images/home/treat-cornea.jpg", conditions: "Dry Eye Clinic, Corneal Ulcer, Keratoconus, Advanced Dry Eye Therapies (IPL / LipiFlow), Specialty Contact Lenses (Scleral), Corneal Transplant", treatment: "Cornea & Dry Eye" },
   { tag: "Children's Eye Care & Squint", image: "/images/supplied/brown-eye.jpg", conditions: "Paediatric Eye Checkup, Myopia Control, Squint, Lazy Eye, Paediatric Cataract", treatment: "Children's Eye Care & Squint" },
-  { tag: "Glaucoma", image: "/images/supplied/digital-eye.jpg", conditions: "Glaucoma Diagnosis & Care, Glaucoma Symptoms, Glaucoma Surgery", treatment: "Glaucoma" },
-  { tag: "Eyelid, Orbit & Aesthetics", image: "/images/home/hero-eye.jpg", conditions: "Oculoplasty: Watering Eyes, Droopy Eyelids, Eyelid Surgery, Orbital Tumours, Custom Ocular Prosthetics. Aesthetic Clinic: Botox & Fillers", treatment: "Eyelid, Orbit & Aesthetics" },
-  { tag: "Neuro-Ophthalmology", image: "/images/supplied/diagnostic-equipment.jpg", conditions: "Double Vision, Vision Loss, Optic Nerve Disorders, Eye Stroke", treatment: "Neuro-Ophthalmology" },
+  { tag: "Glaucoma", image: "/images/home/hero-eye.jpg", conditions: "Glaucoma Diagnosis & Care, Glaucoma Symptoms, Glaucoma Surgery", treatment: "Glaucoma" },
+  { tag: "Eyelid, Orbit & Aesthetics", image: "/images/supplied/diagnostic-equipment.jpg", conditions: "Oculoplasty: Watering Eyes, Droopy Eyelids, Eyelid Surgery, Orbital Tumours, Custom Ocular Prosthetics. Aesthetic Clinic: Botox & Fillers", treatment: "Eyelid, Orbit & Aesthetics" },
+  { tag: "Neuro-Ophthalmology", image: "/images/home/treat-retina.jpg", conditions: "Double Vision, Vision Loss, Optic Nerve Disorders, Eye Stroke", treatment: "Neuro-Ophthalmology" },
 ];
 
 export function Treatments() {
