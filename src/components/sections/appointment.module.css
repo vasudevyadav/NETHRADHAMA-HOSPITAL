@@ -1,0 +1,319 @@
+.card {
+  display: grid;
+  grid-template-columns: clamp(294px, 32%, 430px) minmax(0, 1fr);
+  max-width: 1380px;
+  margin: auto;
+  border: 1px solid #e1e7f0;
+  border-radius: 28px;
+  background: white;
+  color: #10294c;
+  box-shadow: 0 16px 46px #0c29500d;
+  overflow: hidden;
+}
+.card :is(button, select, label, b, a) {
+  font-weight: 400;
+}
+.rail {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 360px;
+  padding: clamp(24px, 2.4vw, 36px);
+  background: #071e41;
+  color: white;
+}
+.rail::before,
+.rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.rail::before {
+  bottom: 19%;
+  background: url("/images/insight-consultation.webp") center 38% / cover
+    no-repeat;
+}
+.rail[data-team="true"]::before,
+.success::before {
+  background-image: url("/images/about/doctors-corridor.webp");
+  background-position: center 13%;
+}
+.rail::after {
+  background: linear-gradient(
+    180deg,
+    #06234905 10%,
+    #071e4140 30%,
+    #071e41ef 60%,
+    #071e41 81%
+  );
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #e5f5ff;
+}
+.kicker:before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: #ff883f;
+}
+.rail h2 {
+  font-size: clamp(25px, 2.15vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin: 0;
+}
+.guidance {
+  font-size: 15px;
+  color: #deebfa;
+  line-height: 1.45;
+  margin: 10px 0 0;
+  max-width: 40ch;
+}
+.steps {
+  display: flex;
+  gap: 6px;
+  padding: 0;
+  margin: 21px 0 0;
+  list-style: none;
+}
+.steps li {
+  flex: 1;
+  height: 3px;
+  background: #ffffff40;
+  border-radius: 8px;
+  transition: background 0.25s;
+}
+.steps [data-filled="true"] {
+  background: #ff883f;
+}
+.notice {
+  font-size: 13px;
+  color: #526681;
+  margin: 0 0 16px;
+}
+.body {
+  min-width: 0;
+  padding: 22px clamp(24px, 3vw, 48px) 26px;
+  align-self: center;
+}
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  border-bottom: 1px solid #e3e8f1;
+  margin-bottom: 22px;
+}
+.tabs :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #526681;
+  font-size: 15px;
+  padding: 10px 0 14px;
+  position: relative;
+  transition: color 0.2s;
+}
+.tabs a {
+  margin-left: auto;
+}
+.tabs svg {
+  width: 18px;
+  height: 18px;
+}
+.tabs :is(button, a):hover,
+.tabs [aria-pressed="true"] {
+  color: #243e95;
+}
+.tabs button:after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #ff710d;
+  border-radius: 3px;
+  transform: scaleX(0);
+  transition: transform 0.22s;
+}
+.tabs [aria-pressed="true"]:after {
+  transform: scaleX(1);
+}
+.next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 5px 5px 5px 22px;
+  background: #254290;
+  border-radius: 999px;
+  color: white;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+.next svg {
+  background: white;
+  border-radius: 50%;
+  padding: 9px;
+  width: 36px;
+  height: 36px;
+  color: #243f91;
+  transition: transform 0.2s;
+}
+.next:hover:enabled {
+  background: #142d72;
+}
+.next:hover:enabled svg {
+  transform: rotate(-32deg);
+}
+.next:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 899px) {
+  .card {
+    grid-template-columns: 100%;
+    border-radius: 22px;
+  }
+  .rail {
+    min-height: 195px;
+    padding: 26px 20px 18px;
+    align-items: center;
+    text-align: center;
+  }
+  .rail::before {
+    bottom: 0;
+    background-position: center 33%;
+  }
+  .rail::after {
+    background: linear-gradient(180deg, #071e4138, #071e41ce 46%, #071e41 100%);
+  }
+  .steps {
+    width: min(100%, 340px);
+    margin-top: 15px;
+  }
+  .guidance {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .kicker {
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
+  .body {
+    padding: 10px 20px 20px;
+  }
+}
+@media (max-width: 480px) {
+  .rail {
+    padding: 24px 16px 18px;
+  }
+  .body {
+    padding: 8px 16px 18px;
+  }
+  .tabs {
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 16px;
+  }
+  .tabs :is(button, a) {
+    font-size: 13px;
+    gap: 4px;
+    margin: 0;
+  }
+  .tabs svg {
+    width: 15px;
+  }
+}
+@media (max-width: 365px) {
+  .tabs svg {
+    display: none;
+  }
+}
+
+.success {
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.success h2 {
+  max-width: 100%;
+}
+.tick {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 0 20px;
+  border-radius: 50%;
+  background: #c4f7e9;
+  color: #095f56;
+  box-shadow:
+    0 0 0 9px #abf6e523,
+    0 0 0 18px #abf6e510;
+}
+.tick svg {
+  width: 36px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tick {
+    animation: arrive 0.44s ease-out both;
+  }
+  .tick path {
+    stroke-dasharray: 32;
+    animation: drawCheck 0.42s 0.22s ease-out both;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (max-width: 899px) {
+  .success {
+    padding: 26px 20px 18px;
+    align-items: center;
+  }
+  .tick {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 17px;
+  }
+  .tick svg {
+    width: 26px;
+  }
+  .success p {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+  .success + .body {
+    padding-block: 20px;
+  }
+}

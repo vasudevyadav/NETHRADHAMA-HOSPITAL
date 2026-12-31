@@ -11,8 +11,6 @@ type DialogData = { title: string; content: ReactNode; variant?: "default" | "vi
 const InteractionContext = createContext<{
   open: (data: DialogData) => void;
   close: () => void;
-  booking: Booking;
-  selectBooking: (selection: Booking) => void;
 } | null>(null);
 export function useInteractions() {
   const context = useContext(InteractionContext);
@@ -24,7 +22,6 @@ export const textButtonClass = "inline p-0 border-0 bg-transparent text-inherit 
 
 export function HomeInteractions({ children }: { children: ReactNode }) {
   const [data, setData] = useState<DialogData | null>(null);
-  const [booking, setBooking] = useState<Booking>({});
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const lastTrigger = useRef<HTMLElement | null>(null);
@@ -44,7 +41,7 @@ export function HomeInteractions({ children }: { children: ReactNode }) {
   }
   return <InteractionContext.Provider value={{
     open: (value) => { if (!dialog.current?.open) lastTrigger.current = document.activeElement as HTMLElement; setData(value); },
-    close, booking, selectBooking: (selection) => setBooking((current) => ({ ...current, ...selection })),
+    close,
   }}>
     {children}
     <dialog
@@ -83,8 +80,12 @@ export function ContactButton({ title = "Contact Nethradhama", children, classNa
 }
 
 export function BookingLink({ children, className, style, treatment, location, doctor }: Booking & { children: ReactNode; className?: string; style?: CSSProperties }) {
-  const { selectBooking, close } = useInteractions();
-  return <Link className={className} style={style} href="/#appointment" onClick={() => { selectBooking({ ...(treatment ? { treatment } : {}), ...(location ? { location } : {}), ...(doctor ? { doctor } : {}) }); close(); }}>{children}</Link>;
+  const { close } = useInteractions();
+  const params = new URLSearchParams();
+  if (doctor) params.set("doctor", doctor);
+  if (treatment) params.set("specialty", treatment);
+  if (location) params.set("branch", location);
+  return <Link className={className} style={style} href={`/${params.size ? "?" + params : ""}#appointment`} onClick={close}>{children}</Link>;
 }
 
 export function AppDetailsButton({ children, className, platform }: { children: ReactNode; className?: string; platform?: string }) {
@@ -100,7 +101,7 @@ export function ArticleButton({ title, children, className }: { title: string; c
 }
 
 export function PolicyButton({ policy, className }: { policy: "Privacy" | "Terms"; className?: string }) {
-  return <InfoButton title={policy === "Privacy" ? "Privacy policy" : "Terms of use"} className={className} content={<><p>The hospital&apos;s {policy === "Privacy" ? "privacy policy" : "terms of use"} has not been supplied for this prototype.</p><p>The appointment enquiry form does not submit a booking to a server. Email and telephone actions open your device&apos;s corresponding app.</p><ContactLinks /></>}>{policy}</InfoButton>;
+  return <InfoButton title={policy === "Privacy" ? "Privacy policy" : "Terms of use"} className={className} content={<><p>The hospital&apos;s {policy === "Privacy" ? "privacy policy" : "terms of use"} has not been supplied for this prototype.</p><p>Appointment details are used to coordinate your visit. Email and telephone actions open your device&apos;s corresponding app.</p><ContactLinks /></>}>{policy}</InfoButton>;
 }
 
 export function DetailDirectory({ children }: { children: ReactNode }) {

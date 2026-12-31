@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { MobileAutoSlider } from "@/components/shared/mobile-auto-slider";
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${asap.variable} h-full antialiased scroll-smooth motion-reduce:scroll-auto`}
     >
       <body className="min-h-full flex flex-col">
+        <Script src="/reference/attribution.js" strategy="beforeInteractive" />
         <MobileAutoSlider />
         {children}
       </body>
